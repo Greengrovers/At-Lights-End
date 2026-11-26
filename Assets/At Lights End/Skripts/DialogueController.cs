@@ -99,7 +99,12 @@ namespace AtLightsEnd
             hovered = null;
             if (inspection != null) { inspection.EndInspection(); inspectionWasEnabled = inspection.enabled; inspection.enabled = false; }
             if (navigation != null) { navigationWasEnabled = navigation.enabled; navigation.enabled = false; }
-            if (hints != null) { hintsWereEnabled = hints.enabled; hints.enabled = false; }
+            if (hints != null)
+            {
+                hintsWereEnabled = hints.enabled;
+                hints.HideRevealForDialogue();
+                hints.enabled = false;
+            }
             if (explorationUI != null)
             {
                 uiAlpha = explorationUI.alpha; uiInteractable = explorationUI.interactable; uiBlocks = explorationUI.blocksRaycasts;
@@ -168,7 +173,11 @@ namespace AtLightsEnd
             hiddenActors.Clear();
             if (inspection != null) inspection.enabled = inspectionWasEnabled;
             if (navigation != null) navigation.enabled = navigationWasEnabled;
-            if (hints != null) hints.enabled = hintsWereEnabled;
+            if (hints != null)
+            {
+                hints.RestoreRevealAfterDialogue();
+                hints.enabled = hintsWereEnabled;
+            }
             if (explorationUI != null)
             { explorationUI.alpha = uiAlpha; explorationUI.interactable = uiInteractable; explorationUI.blocksRaycasts = uiBlocks; }
         }

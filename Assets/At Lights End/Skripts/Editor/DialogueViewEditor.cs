@@ -187,7 +187,7 @@ namespace AtLightsEnd.Editor
             }
             var paper = new VisualElement();
             paper.style.backgroundColor = thoughts ? new Color(0.73f, 0.85f, 0.95f) : serializedObject.FindProperty("paperColor").colorValue;
-            Place(paper, new Rect(0.06f, 0.045f, 0.88f, thoughts ? 0.265f : 0.22f), width, height);
+            Place(paper, DialogueView.PaperBounds, width, height);
             var text = new Label(PlayerSession.ResolveText(line.text)); text.style.fontSize = Mathf.Max(8, width / 64);
             text.style.whiteSpace = WhiteSpace.Normal; text.style.color = thoughts ? new Color(0.39f, 0.20f, 0.55f) : new Color(0.2f, 0.15f, 0.14f);
             text.style.marginLeft = width * 0.025f; text.style.marginTop = 5; text.style.marginRight = 8;
@@ -195,7 +195,7 @@ namespace AtLightsEnd.Editor
             string speaker = narrator ? "Narrator" : thoughts ? "Spielername" : conversation.CharacterFor(line.speaker)?.DisplayName ?? "Kein Sprecher zugewiesen";
             var name = new Label(speaker); name.style.backgroundColor = new Color(0.45f, 0.36f, 0.35f); name.style.color = Color.white;
             name.style.fontSize = Mathf.Max(8, width / 64);
-            Place(name, new Rect(0.08f, thoughts ? 0.31f : 0.265f, 0.24f, 0.05f), width, height); preview.Add(name);
+            Place(name, DialogueView.NameTabBounds, width, height); preview.Add(name);
         }
     }
 }

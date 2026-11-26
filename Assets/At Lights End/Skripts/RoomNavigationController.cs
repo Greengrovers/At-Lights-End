@@ -49,6 +49,7 @@ namespace AtLightsEnd
             : null;
         private bool GateNightRooms => PlayerSession.IsNight && !IsOpening;
         private bool HasActiveRoom => ActiveRoomIndex >= 0 && ActiveRoomIndex < rooms.Length;
+        internal GameObject ActiveRoomRoot => HasActiveRoom ? rooms[ActiveRoomIndex].root : null;
         public DialogueActor ActiveRoomCompletionDialogue => HasActiveRoom ? rooms[ActiveRoomIndex].completionSource : null;
         public bool ActiveGroupCollected => GateNightRooms && HasActiveRoom &&
             GroupCollected(rooms[ActiveRoomIndex].progressGroup);

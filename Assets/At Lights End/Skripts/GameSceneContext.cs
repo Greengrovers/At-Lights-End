@@ -20,6 +20,7 @@ namespace AtLightsEnd
         [SerializeField] private DialogueActor dayThreeCafeteriaFollowUp;
         public static GameSceneContext Current { get; private set; }
         public bool IsNight => night;
+        internal bool HasActiveDialogue => dialogue != null && dialogue.IsOpen;
         public bool IsOpening => navigation != null && navigation.IsOpening;
         private int startedOpeningRoom = -1;
         private HashSet<DialogueAsset> requiredHints;

@@ -31,6 +31,8 @@ namespace AtLightsEnd
         public static bool HasPlayerName => !string.IsNullOrWhiteSpace(PlayerName);
         public static bool IsNight { get; internal set; }
         public static bool InventoryOpen { get; internal set; }
+        internal static Sprite EquipmentButtonSprite { get; set; }
+        internal static Sprite RevealButtonSprite { get; set; }
         public static bool NotebookOpen { get; internal set; }
         public static bool IsLoading { get; internal set; }
         public static bool CinematicPlaying { get; internal set; }
@@ -45,6 +47,8 @@ namespace AtLightsEnd
         {
             inventory.Clear(); collected.Clear(); visited.Clear();
             notebookHints.Clear();
+            EquipmentButtonSprite = null;
+            RevealButtonSprite = null;
             completedDialogues.Clear();
             Day = 1;
             roomVisits.Clear();

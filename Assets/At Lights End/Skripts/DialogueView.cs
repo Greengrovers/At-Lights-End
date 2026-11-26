@@ -5,6 +5,9 @@ namespace AtLightsEnd
 {
     public sealed class DialogueView : MonoBehaviour
     {
+        internal const int SortingOrder = 300;
+        public static readonly Rect PaperBounds = UnityEngine.Rect.MinMaxRect(0.06f, 0.045f, 0.94f, 0.31f);
+        public static readonly Rect NameTabBounds = UnityEngine.Rect.MinMaxRect(0.08f, PaperBounds.yMax, 0.32f, 0.36f);
         [SerializeField] private TMP_FontAsset font;
         [SerializeField] private Sprite paperSprite;
         [SerializeField] private Sprite thoughtSymbol;
@@ -68,7 +71,7 @@ namespace AtLightsEnd
             if (font == null) font = TMP_Settings.defaultFontAsset;
             root = new GameObject("Dialogue Overlay", typeof(RectTransform), typeof(Canvas), typeof(UnityEngine.UI.CanvasScaler), typeof(UnityEngine.UI.GraphicRaycaster));
             root.transform.SetParent(transform, false);
-            var canvas = root.GetComponent<Canvas>(); canvas.renderMode = RenderMode.ScreenSpaceOverlay; canvas.sortingOrder = 300;
+            var canvas = root.GetComponent<Canvas>(); canvas.renderMode = RenderMode.ScreenSpaceOverlay; canvas.sortingOrder = SortingOrder;
             var scaler = root.GetComponent<UnityEngine.UI.CanvasScaler>();
             scaler.uiScaleMode = UnityEngine.UI.CanvasScaler.ScaleMode.ScaleWithScreenSize;
             scaler.referenceResolution = new Vector2(1920, 1080); scaler.matchWidthOrHeight = 0.5f;
@@ -77,8 +80,9 @@ namespace AtLightsEnd
             right = Portrait("Right Character", new Vector2(0.52f, 0.20f), new Vector2(0.96f, 0.98f));
             middle = Portrait("Middle Character", new Vector2(0.35f, 0.28f), new Vector2(0.65f, 0.98f));
             paperRoot = Rect("Conversation Presentation", root.transform, Vector2.zero, Vector2.one);
-            Image("Paper Shadow", paperRoot, new Vector2(0.065f, 0.035f), new Vector2(0.945f, 0.255f), new Color(0.08f, 0.06f, 0.06f, 0.9f), false);
-            var paper = Image("Dialogue Paper", paperRoot, new Vector2(0.06f, 0.045f), new Vector2(0.94f, 0.265f), paperColor, true);
+            var shadowOffset = new Vector2(0.005f, -0.01f);
+            Image("Paper Shadow", paperRoot, PaperBounds.min + shadowOffset, PaperBounds.max + shadowOffset, new Color(0.08f, 0.06f, 0.06f, 0.9f), false);
+            var paper = Image("Dialogue Paper", paperRoot, PaperBounds.min, PaperBounds.max, paperColor, true);
             if (paperSprite != null) { paper.sprite = paperSprite; paper.type = UnityEngine.UI.Image.Type.Sliced; }
             for (int i = 1; i <= 3; i++)
             {
@@ -88,7 +92,7 @@ namespace AtLightsEnd
             var margin = Image("Paper Margin", paper.transform, new Vector2(0.045f, 0.03f), new Vector2(0.045f, 0.97f), new Color(0.65f, 0.35f, 0.33f, 0.3f), false);
             margin.rectTransform.sizeDelta = new Vector2(2, 0);
             for (int i = 0; i < 3; i++) Text("Binding", paper.transform, "•", new Vector2(0.006f, 0.18f + i * 0.25f), new Vector2(0.04f, 0.38f + i * 0.25f), 32, TextAlignmentOptions.Center);
-            var tab = Image("Name Tab", paperRoot, new Vector2(0.08f, 0.265f), new Vector2(0.32f, 0.315f), new Color(0.64f, 0.53f, 0.5f, 1), false);
+            var tab = Image("Name Tab", paperRoot, NameTabBounds.min, NameTabBounds.max, new Color(0.64f, 0.53f, 0.5f, 1), false);
             speaker = Text("Speaker", tab.transform, "", new Vector2(0.06f, 0), new Vector2(0.96f, 1), 29, TextAlignmentOptions.MidlineLeft);
             speaker.color = Color.white;
             body = Text("Dialogue Text", paper.transform, "", new Vector2(0.07f, 0.27f), new Vector2(0.96f, 0.90f), 30, TextAlignmentOptions.TopLeft);
@@ -184,7 +188,7 @@ namespace AtLightsEnd
             Color blue = new Color(0.73f, 0.85f, 0.95f, 1);
             Color tabColor = new Color(0.52f, 0.63f, 0.85f, 1);
             thoughtRoot = Rect("Player Thoughts", root.transform, Vector2.zero, Vector2.one);
-            var paper = Image("Blue Notebook Paper", thoughtRoot, new Vector2(0.06f, 0.045f), new Vector2(0.94f, 0.31f), blue, true);
+            var paper = Image("Blue Notebook Paper", thoughtRoot, PaperBounds.min, PaperBounds.max, blue, true);
             for (int i = 1; i <= 3; i++)
             {
                 var rule = Image("Notebook Rule", paper.transform, new Vector2(0.065f, i * 0.23f), new Vector2(0.98f, i * 0.23f), new Color(0.46f, 0.53f, 0.77f, 0.55f), false);
@@ -195,7 +199,7 @@ namespace AtLightsEnd
             }
             var margin = Image("Notebook Margin", paper.transform, new Vector2(0.052f, 0.04f), new Vector2(0.052f, 0.96f), new Color(0.5f, 0.45f, 0.75f, 0.6f), false);
             margin.rectTransform.sizeDelta = new Vector2(2, 0);
-            var tab = Image("Thought Name Tab", thoughtRoot, new Vector2(0.08f, 0.31f), new Vector2(0.32f, 0.36f), tabColor, false);
+            var tab = Image("Thought Name Tab", thoughtRoot, NameTabBounds.min, NameTabBounds.max, tabColor, false);
             thoughtSpeaker = Text("Thought Speaker", tab.transform, "", new Vector2(0.06f, 0), new Vector2(0.96f, 1), 29, TextAlignmentOptions.MidlineLeft);
             thoughtBody = Text("Thought Text", paper.transform, "", new Vector2(0.075f, 0.25f), new Vector2(0.96f, 0.92f), 29, TextAlignmentOptions.TopLeft);
             thoughtBody.overflowMode = TextOverflowModes.Page;
