@@ -20,6 +20,8 @@ namespace AtLightsEnd
             public DialogueActor firstVisitSource;
             public DialogueActor completionSource;
             [Min(0)] public int progressGroup;
+            [Tooltip("Show the final artwork over black with exploration disabled.")]
+            public bool isEndScreen;
             [NonSerialized] public InventoryPickup[] requiredPickups = Array.Empty<InventoryPickup>();
         }
 
@@ -49,6 +51,7 @@ namespace AtLightsEnd
             : null;
         private bool GateNightRooms => PlayerSession.IsNight && !IsOpening;
         private bool HasActiveRoom => ActiveRoomIndex >= 0 && ActiveRoomIndex < rooms.Length;
+        public bool IsEndScreen => HasActiveRoom && rooms[ActiveRoomIndex].isEndScreen;
         internal GameObject ActiveRoomRoot => HasActiveRoom ? rooms[ActiveRoomIndex].root : null;
         public DialogueActor ActiveRoomCompletionDialogue => HasActiveRoom ? rooms[ActiveRoomIndex].completionSource : null;
         public bool ActiveGroupCollected => GateNightRooms && HasActiveRoom &&
@@ -58,6 +61,7 @@ namespace AtLightsEnd
             GroupComplete(rooms[ActiveRoomIndex].progressGroup);
         private Coroutine transition;
         private float previousAspect;
+        private Color roomBackgroundColor;
         private bool resumeInspection;
 
         private void OnEnable()
@@ -80,6 +84,7 @@ namespace AtLightsEnd
                 enabled = false;
                 return;
             }
+            roomBackgroundColor = roomCamera.backgroundColor;
             if (GateNightRooms)
                 foreach (var room in rooms)
                     room.requiredPickups = Array.FindAll(room.root.GetComponentsInChildren<InventoryPickup>(true),
@@ -213,10 +218,11 @@ namespace AtLightsEnd
                 yield return null;
             }
             SetCover(1f);
-            Vector3 fromPosition = roomCamera.transform.position;
-            float fromSize = roomCamera.orthographicSize;
             // Disable the old room before activating the new one; never show both.
             ActivateOnly(index);
+            if (IsEndScreen) ApplyFraming();
+            Vector3 fromPosition = roomCamera.transform.position;
+            float fromSize = roomCamera.orthographicSize;
             float moveDuration = Mathf.Max(0.01f, transitionDuration - fadeOutDuration);
             for (float elapsed = 0; elapsed < moveDuration; elapsed += Time.unscaledDeltaTime)
             {
@@ -247,6 +253,7 @@ namespace AtLightsEnd
             for (int i = 0; i < rooms.Length; i++) rooms[i].root.SetActive(false);
             rooms[index].root.SetActive(true);
             ActiveRoomIndex = index;
+            roomCamera.backgroundColor = IsEndScreen ? Color.black : roomBackgroundColor;
         }
 
         private void CalculateFraming(out Vector3 position, out float size)

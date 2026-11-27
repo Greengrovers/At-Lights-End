@@ -124,6 +124,8 @@ namespace AtLightsEnd
 
         private void Update()
         {
+            if (hintButton != null && navigation != null && navigation.IsEndScreen)
+                hintButton.gameObject.SetActive(false);
             InspectableObject target = GetAvailableTarget();
             if (hintButton != null) hintButton.interactable = target != null;
             if (target == null || target != textShownFor) CloseDialogue();

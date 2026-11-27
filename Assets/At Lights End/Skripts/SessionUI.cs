@@ -96,10 +96,10 @@ namespace AtLightsEnd
             bool ready = context != null && context.CanExplore && !PlayerSession.InventoryOpen && !PlayerSession.NotebookOpen;
             timeButton.gameObject.SetActive(context.CanSwitchTime);
             notebookButton.gameObject.SetActive(ready);
-            inventoryButton.gameObject.SetActive(context.IsNight && PlayerSession.HasPlayerName && !context.HasActiveDialogue);
+            inventoryButton.gameObject.SetActive(context.IsNight && !context.IsEndScreen && PlayerSession.HasPlayerName && !context.HasActiveDialogue);
             inventoryButton.interactable = ready;
             if (NamePromptVisible) UpdatePaperZoom();
-            if (itemAddedText.transform.parent.gameObject.activeSelf && Time.unscaledTime >= itemAddedUntil)
+            if (itemAddedText.transform.parent.gameObject.activeSelf && (context.IsEndScreen || Time.unscaledTime >= itemAddedUntil))
                 itemAddedText.transform.parent.gameObject.SetActive(false);
             if (InventoryVisible && (!context.IsNight || !context.CanExplore)) CloseInventory();
 #if ENABLE_INPUT_SYSTEM

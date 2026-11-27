@@ -17,6 +17,7 @@ namespace AtLightsEnd.Editor
             public Renderer Background;
             public string Label;
             public bool IsOpening;
+            public bool IsEndScreen;
         }
 
         private RoomNavigationController navigation;
@@ -34,6 +35,7 @@ namespace AtLightsEnd.Editor
         private AnimationClip frame;
         private PreviewRoom activeRoom;
         private float lastAspect;
+        private Color previewBackgroundColor;
 
         [MenuItem("Tools/At Lights End/Raumvorschau")]
         private static void Open() => GetWindow<RoomPreviewWindow>("Raumvorschau");
@@ -133,7 +135,8 @@ namespace AtLightsEnd.Editor
                             Root = room,
                             Background = entry.FindPropertyRelative("background").objectReferenceValue as Renderer,
                             Label = $"{prefix} / {i + 1} / {room.name.Trim()}",
-                            IsOpening = field == "openingRooms"
+                            IsOpening = field == "openingRooms",
+                            IsEndScreen = entry.FindPropertyRelative("isEndScreen").boolValue
                         };
                         rooms.Add(row);
                         labels.Add(row.Label);
@@ -177,7 +180,11 @@ namespace AtLightsEnd.Editor
                 deactivate = MakeActiveClip(false);
                 frame = new AnimationClip { hideFlags = HideFlags.HideAndDontSave };
             }
-            if (!AnimationMode.InAnimationMode(driver)) AnimationMode.StartAnimationMode(driver);
+            if (!AnimationMode.InAnimationMode(driver))
+            {
+                previewBackgroundColor = roomCamera.backgroundColor;
+                AnimationMode.StartAnimationMode(driver);
+            }
             activeRoom = selected;
             try
             {
@@ -221,6 +228,10 @@ namespace AtLightsEnd.Editor
                 frame.SetCurve("", typeof(Transform), "m_LocalPosition.y", Constant(local.y));
                 frame.SetCurve("", typeof(Transform), "m_LocalPosition.z", Constant(local.z));
                 if (roomCamera.orthographic) frame.SetCurve("", typeof(Camera), "orthographic size", Constant(size));
+                Color background = activeRoom.IsEndScreen ? Color.black : previewBackgroundColor;
+                frame.SetCurve("", typeof(Camera), "m_BackGroundColor.r", Constant(background.r));
+                frame.SetCurve("", typeof(Camera), "m_BackGroundColor.g", Constant(background.g));
+                frame.SetCurve("", typeof(Camera), "m_BackGroundColor.b", Constant(background.b));
                 AnimationMode.SampleAnimationClip(roomCamera.gameObject, frame, 0f);
                 lastAspect = roomCamera.aspect;
             }

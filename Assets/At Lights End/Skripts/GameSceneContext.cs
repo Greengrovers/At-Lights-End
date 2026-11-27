@@ -22,9 +22,10 @@ namespace AtLightsEnd
         public bool IsNight => night;
         internal bool HasActiveDialogue => dialogue != null && dialogue.IsOpen;
         public bool IsOpening => navigation != null && navigation.IsOpening;
+        internal bool IsEndScreen => navigation != null && navigation.IsEndScreen;
         private int startedOpeningRoom = -1;
         private HashSet<DialogueAsset> requiredHints;
-        public bool CanExplore => !IsOpening && PlayerSession.HasPlayerName && !PlayerSession.IsLoading && !PlayerSession.CinematicPlaying &&
+        public bool CanExplore => !IsOpening && !IsEndScreen && PlayerSession.HasPlayerName && !PlayerSession.IsLoading && !PlayerSession.CinematicPlaying &&
             (dialogue == null || !dialogue.IsOpen) && (navigation == null || !navigation.IsTransitioning) &&
             (inspection == null || !inspection.IsInspecting);
         public bool CanSwitchTime
