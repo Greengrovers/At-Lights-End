@@ -4191,6 +4191,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 814209ace20a7be478e9c3d189555768, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::AtLightsEnd.HintController
+  defaultMessage: "Der Pflanztopf soll in der N\xE4he des Globus sein, hat Mia gesagt."
   hints:
   - roomRoot: {fileID: 427665110}
     target: {fileID: 0}
@@ -12259,7 +12260,7 @@ Transform:
   m_GameObject: {fileID: 2109100500}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: 4.15}
+  m_LocalPosition: {x: -1, y: 0, z: 4.15}
   m_LocalScale: {x: 5, y: 5, z: 5}
   m_ConstrainProportionsScale: 0
   m_Children: []
