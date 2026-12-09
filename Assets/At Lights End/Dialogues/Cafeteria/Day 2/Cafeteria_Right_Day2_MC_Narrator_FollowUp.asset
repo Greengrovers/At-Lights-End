@@ -51,17 +51,16 @@ MonoBehaviour:
     threePersonLeftScale: 1
     threePersonMiddleScale: 1
     threePersonRightScale: 1
-  leftCharacter: {fileID: 0}
+  leftCharacter: {fileID: 11400000, guid: 35b3862c7a99b7943befeb5d72936a30, type: 2}
   rightCharacter: {fileID: 0}
   middleCharacter: {fileID: 0}
   narrator: 0
   playerThoughts: 0
   lines:
   - speaker: 0
-    kind: 1
-    text: '[Placeholder: Main Character thought]'
-    videoEventId: 
-  - speaker: 0
-    kind: 2
-    text: '[Placeholder: Cafeteria follow-up narration]'
+    kind: 0
+    text: "That seemed to be all the info the other students know. I\u2019m tired,
+      I think I\u2019ll go take another nap until night. Then, I should take a look
+      at the locker rooms. If there really is a key to Bradley\u2019s room in there
+      I should definitely go see what I can find in there as well."
     videoEventId: 

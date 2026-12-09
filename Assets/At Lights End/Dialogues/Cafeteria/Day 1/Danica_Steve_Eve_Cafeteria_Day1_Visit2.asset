@@ -13,11 +13,7 @@ MonoBehaviour:
   m_Name: Danica_Steve_Eve_Cafeteria_Day1_Visit2
   m_EditorClassIdentifier: Assembly-CSharp::AtLightsEnd.DialogueAsset
   hintDialog: 1
-  hintText: 'Lacey. The third person of Bradley''s bully friends.
-
-    The fight
-    in the cafeteria was between Dee and Veronica. Veronica is absent today and isn''t
-    answering her phone.'
+  hintText: Lacey. The third of Bradley's bully friends.
   hasPortraitLayout: 1
   portraitLayout:
     twoPersonLeft:

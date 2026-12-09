@@ -65,7 +65,7 @@ MonoBehaviour:
     videoEventId: 
   - speaker: 1
     kind: 0
-    text: ...
+    text: ---
     videoEventId: 
   - speaker: 0
     kind: 0

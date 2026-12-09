@@ -89,3 +89,8 @@ MonoBehaviour:
     kind: 0
     text: "Ah, uhmm\u2026 A- alright\u2026 "
     videoEventId: 
+  - speaker: 2
+    kind: 2
+    text: "You sneakily back away a bit more, trying not to draw their attention.
+      You really don\u2019t want to be next. "
+    videoEventId: 

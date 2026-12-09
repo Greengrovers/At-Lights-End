@@ -59,6 +59,11 @@ MonoBehaviour:
   lines:
   - speaker: 0
     kind: 1
+    text: 'Alright, this is it. Time to end this investigation and find out what
+      happened once and for all. '
+    videoEventId: 
+  - speaker: 0
+    kind: 1
     text: "That must be the universal key there were talking about. Why is it here
       though? Well, whatever. Let\u2019s just head up to the second floor and investigate
       that smell."

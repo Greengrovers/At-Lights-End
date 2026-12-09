@@ -60,11 +60,16 @@ MonoBehaviour:
   - speaker: 0
     kind: 2
     text: 'You stand there in silence for quite a while, brain struggling to comprehend
-      what you just learned. It has never occurred to you that Bradley may have his
-      own problems. He always seemed like a guy who treats other people like dirt
-      just because he can, purely out of enjoyment for being an asshole. Never once
-      did you think that maybe it was some sort of fucked up coping mechanism for
-      the shit going on in his own life. '
+      what you just learned. Your clammy hands clutch your camera to your body tightly,
+      a small comfort to finally hold it again.  '
+    videoEventId: 
+  - speaker: 0
+    kind: 2
+    text: It has never occurred to you that Bradley may have his own problems. He
+      always seemed like a guy who treats other people like dirt just because he
+      can, purely out of enjoyment for being an asshole. Never once did you think
+      that maybe it was some sort of fucked up coping mechanism for the shit going
+      on in his own life.
     videoEventId: 
   - speaker: 0
     kind: 2
@@ -86,7 +91,8 @@ MonoBehaviour:
     text: 'A roaring headache was beginning to build behind your eyes, your stomach
       rolling with nausea from how intense your emotions are. A thunderous noise
       abruptly snaps you out of your rage, a few books had fallen off the desk and
-      slammed onto the ground. '
+      slammed onto the ground. Your camera almost slipped out of your grip, but you
+      recovered last second.  '
     videoEventId: 
   - speaker: 0
     kind: 2
@@ -95,6 +101,10 @@ MonoBehaviour:
       sign that you were on the right track, that your deduction of suicide due to
       Bradley\u2019s bullying had something to back it up. You wipe the tears \u2013
       you hadn\u2019t even noticed you started crying \u2013 from your cheeks and
-      march to your own dorm. It was time to put an end to this tomorrow, to finally
-      let this poor soul rest in peace. "
+      march to your own dorm. "
+    videoEventId: 
+  - speaker: 0
+    kind: 2
+    text: It was time to put an end to this tomorrow, to finally let this poor soul
+      rest in peace.
     videoEventId: 

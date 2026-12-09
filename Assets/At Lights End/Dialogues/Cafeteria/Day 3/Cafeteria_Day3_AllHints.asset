@@ -56,8 +56,4 @@ MonoBehaviour:
   middleCharacter: {fileID: 0}
   narrator: 0
   playerThoughts: 0
-  lines:
-  - speaker: 0
-    kind: 1
-    text: '[Placeholder: MC after finding all Day 3 hints]'
-    videoEventId: 
+  lines: []

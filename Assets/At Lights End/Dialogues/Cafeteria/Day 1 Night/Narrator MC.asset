@@ -59,8 +59,8 @@ MonoBehaviour:
   lines:
   - speaker: 0
     kind: 0
-    text: Well, now I just need to find out how those things are relevant, if they
-      even are.
+    text: "Well, now I just need to find out how those things are relevant, if they
+      even are. \n(INVESTIGATION/CLUE GATHERING MECHANIC AFTER THIS BEFORE NEXT LINE!!)"
     videoEventId: 
   - speaker: 0
     kind: 0
@@ -90,15 +90,14 @@ MonoBehaviour:
       targeted, but find that you don\u2019t really remember their names. After all,
       you had your own stuff to deal with and couldn\u2019t really afford the luxury
       to worry too much about the others, not when it could potentially get you into
-      even more trouble. Thus, the first people that come to mind are the people
-      you heard about today."
+      even more trouble. You had to put yourself first. Thus, the first people that
+      come to mind are the people you heard about today."
     videoEventId: 
   - speaker: 0
     kind: 0
     text: "Hmm. So right now, the people on my list are that guy one year under us
-      and.. what was her name? Ah, yeah, Veronica. They both had shit happen to them,
-      and they weren\u2019t in school, which means they could potentially be the
-      ghost..."
+      and.. who else? Ah, yeah, Veronica. They both had shit happen to them, and
+      they weren\u2019t in school, which means they could potentially be the ghost..."
     videoEventId: 
   - speaker: 0
     kind: 0

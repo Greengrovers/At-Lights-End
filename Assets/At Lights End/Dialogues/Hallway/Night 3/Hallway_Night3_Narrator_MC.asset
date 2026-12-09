@@ -59,9 +59,27 @@ MonoBehaviour:
   lines:
   - speaker: 0
     kind: 2
-    text: '[Placeholder: Narrator]'
-    videoEventId:
+    text: "The first thing you notice when you enter the hallway is, indeed, a foul
+      smell which sticks to the roof of your mouth like tar. Well, finding the smell
+      was easy; now you just need to figure out where it\u2019s coming from. "
+    videoEventId: 
   - speaker: 0
-    kind: 1
-    text: '[Placeholder: MC thought]'
-    videoEventId:
+    kind: 2
+    text: "You slowly wander down the hallway, reluctantly taking in the scent of
+      the environment with deep breaths, trying to locate the source. After walking
+      along the length of the hallway, it\u2019s clear that the foul smell was most
+      concentrated along the left wall. "
+    videoEventId: 
+  - speaker: 0
+    kind: 2
+    text: "Swallowing, you stand before the three doors, contemplating which one
+      to open first. A thin thread of dread curls within you, afraid of what you
+      might find behind one of those doors. Until now, the reality that you will
+      likely -- no, definitely -- find a dead body hasn\u2019t sunken in, but now
+      that the moment is here it\u2019s hitting you all at once. "
+    videoEventId: 
+  - speaker: 0
+    kind: 0
+    text: "Let\u2019s just get this over with\u2026 Hey, ghost, you better be ready
+      to move on after this."
+    videoEventId: 

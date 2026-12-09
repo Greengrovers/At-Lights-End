@@ -57,15 +57,218 @@ MonoBehaviour:
   narrator: 0
   playerThoughts: 0
   lines:
-  - speaker: 1
-    kind: 0
-    text: '[Placeholder: Soulfarer]'
-    videoEventId:
   - speaker: 0
     kind: 2
-    text: '[Placeholder: Narrator]'
-    videoEventId:
+    text: You shakily reach out toward the piece of paper, trying hard not to look
+      at the dangling feet in front of you. Nausea roils in your gut as the scent
+      of rot invades your nose. It seems to be a letter.
+    videoEventId: 
   - speaker: 0
-    kind: 1
-    text: '[Placeholder: MC thought]'
-    videoEventId:
+    kind: 2
+    text: 'The note is signed with your name. '
+    videoEventId: 
+  - speaker: 0
+    kind: 0
+    text: "Wh- what? Why is my name on there? That\u2026 It\u2019s written in my
+      handwriting too. How is that possible? I don\u2019t remember writing this!"
+    videoEventId: 
+  - speaker: 1
+    kind: 0
+    text: "Very few people remember the time shortly before their passing. Especially
+      if they\u2019re unable to move on. "
+    videoEventId: 
+  - speaker: 0
+    kind: 2
+    text: 'You turn around, behind you is a looming dark figure. It is so black it
+      seems to suck in all the light around it, making it look like a void in the
+      middle of the room. '
+    videoEventId: 
+  - speaker: 0
+    kind: 0
+    text: "What? Who are you? That voice... I know you, you\u2019re that cat!"
+    videoEventId: 
+  - speaker: 1
+    kind: 0
+    text: 'You may call me the Soul Farer. It is my job to help souls who got stuck
+      in the mortal plane cross over into the afterlife. In this case; it is yours. '
+    videoEventId: 
+  - speaker: 0
+    kind: 0
+    text: "Well you got it wrong then, because I\u2019m clearly not dead! I\u2019m
+      standing right here!"
+    videoEventId: 
+  - speaker: 0
+    kind: 2
+    text: "The figure merely looks at you, and even if you cannot see it\u2019s face
+      you feel it is looking at you in a mix of patient understanding and pity. "
+    videoEventId: 
+  - speaker: 0
+    kind: 0
+    text: "I\u2019m telling you, I\u2019m not dead! I \u2026 I\u2019m\u2026"
+    videoEventId: 
+  - speaker: 0
+    kind: 2
+    text: 'But you are. Deep down, you know it. You feel it in the back of your mind,
+      see it in the scratches on the shoes that were attached to that hanging body,
+      mirroring the ones on your own. You were dead. All along, it was you. '
+    videoEventId: 
+  - speaker: 0
+    kind: 2
+    text: 'You don''t know what to feel; your emotions indeciferable, as if they''re
+      behind a curtain of water. So you turn to the first emotion your frazzled brain
+      manages to turn to: Anger. '
+    videoEventId: 
+  - speaker: 0
+    kind: 0
+    text: "What, so you sent me on a wild goosechase? Did you amuse yourself while
+      making me run around the place? \u2018Oh stupid kid, they don\u2019t even know\u2019?!"
+    videoEventId: 
+  - speaker: 0
+    kind: 2
+    text: 'Once again, the ferrier of souls kept silent. Understanding. As if they
+      have experienced this reaction millions of times before. The reaction takes
+      the winds out of your sails of indignation. She hands you something. Your camera.
+      You take it with shaky fingers, clutching it tightly against your chest. '
+    videoEventId: 
+  - speaker: 1
+    kind: 0
+    text: 'Come along now child, it is time to go. '
+    videoEventId: 
+  - speaker: 0
+    kind: 0
+    text: "But you said a soul needs to fulfil their wishes or get rid of regrets
+      or something, right? I haven\u2019t even done anything yet. What if I\u2019m
+      not ready to move on?"
+    videoEventId: 
+  - speaker: 1
+    kind: 0
+    text: "Aren\u2019t you?"
+    videoEventId: 
+  - speaker: 1
+    kind: 2
+    text: "You fall silent, not knowing what to say to that. After all, what really
+      was left to do? Even if you didn\u2019t really feel ready to go, you were already
+      dead; there\u2019s nothing to change that. You look down at your camera, gazing
+      at the small screen. If nothing else, you\u2019re glad that you at least have
+      your camera back. The camera was with you for years, so it\u2019s a comfort
+      to have it with you. "
+    videoEventId: 
+  - speaker: 1
+    kind: 2
+    text: "You thumb over the buttons, clicking through the photos you took over
+      the past year. Pictures of old, abandoned buildings you went ghost-hunting
+      to, a fat Pidgeon you saw at the park, a sunset with a particularly orange
+      and pink sky\u2026 "
+    videoEventId: 
+  - speaker: 1
+    kind: 2
+    text: 'Your surroundings slowly seem to disappear around you, your focus entirely
+      on your camera. Then, pictures you had never taken appeared on the screen. '
+    videoEventId: 
+  - speaker: 1
+    kind: 2
+    text: 'Memories. '
+    videoEventId: 
+  - speaker: 1
+    kind: 2
+    text: Your camera was showing you the memories of the last few weeks of your
+      death.
+    videoEventId: 
+  - speaker: 1
+    kind: 2
+    text: 'Memories of getting a hot drink poured onto your head out of nowhere while
+      sitting on a bench in the school yard. Lacey cackling as she runs over to where
+      Bradley and Lucas were waiting, giving a triumphant high-five. Like it was
+      a game. '
+    videoEventId: 
+  - speaker: 1
+    kind: 2
+    text: "Of getting stuff thrown at you in class, the trio\u2019s snide snickering
+      barely supressed as they make it a competition of who has the better aim. You
+      desperately hope the teachers step in, that they tell the bullies off and do
+      something \u2013 anything \u2013 to defend you.  They never did. "
+    videoEventId: 
+  - speaker: 1
+    kind: 2
+    text: "Sitting in your dorm and looking out of the window at the sunset, admiring
+      the golden rays and trying to console yourself that at least there\u2019s still
+      something warm on the world. Something that makes life bearable."
+    videoEventId: 
+  - speaker: 1
+    kind: 2
+    text: 'Hacking and coughing out a mouthful of filthy water, desperately trying
+      to get your breath back in your lungs after Bradley forcefully dunked your
+      head into the disgusting school toilet. Lucas cackling along as he recorded,
+      their laughter grating in your ears. You tremble and stare at the cool tiles
+      of the floor blankly as they leave the bathroom, moving on like normal. They
+      always did. '
+    videoEventId: 
+  - speaker: 1
+    kind: 2
+    text: 'Getting locked in the sports equipment room and hoping that someone would
+      finally intervene and put an end to all the bullying. When the janitor eventually
+      finds you, he only lets you out without a word. '
+    videoEventId: 
+  - speaker: 1
+    kind: 2
+    text: 'The memory of looking at that beautiful sunset one last time before signing
+      your letter. '
+    videoEventId: 
+  - speaker: 1
+    kind: 2
+    text: ...
+    videoEventId: 
+  - speaker: 1
+    kind: 2
+    text: 'With a slight feeling of vertigo, you lower your camera. '
+    videoEventId: 
+  - speaker: 0
+    kind: 0
+    text: "This is\u2026 really it, isn\u2019t it? I can\u2019t go back."
+    videoEventId: 
+  - speaker: 1
+    kind: 0
+    text: Yes.
+    videoEventId: 
+  - speaker: 0
+    kind: 2
+    text: 'A whirl of emotions boils within you. Grief, regret, anger. '
+    videoEventId: 
+  - speaker: 0
+    kind: 2
+    text: Anger at Bradley. At Lucas. At Lacey. Anger at the world for not helping
+      you. Anger at your classmates for seeing but staying silent out of fear of
+      being next. Anger at all the adults who, through their actions or deliberate
+      inaction, have allowed things to get this far.
+    videoEventId: 
+  - speaker: 0
+    kind: 2
+    text: 'Regret that you never pushed back harder, that you kept waiting around
+      for someone to act instead of taking action yourself. '
+    videoEventId: 
+  - speaker: 0
+    kind: 2
+    text: Grief about the life you could have had, the person you could have been.
+    videoEventId: 
+  - speaker: 0
+    kind: 2
+    text: 'And eventually, a defeated sense of acceptance grows inside you. Along
+      with it blooms a fragile blossom of bittersweet hope. Hope for peace, even
+      if it had to be in the afterlife. '
+    videoEventId: 
+  - speaker: 0
+    kind: 2
+    text: 'You finally nod at the figure. '
+    videoEventId: 
+  - speaker: 0
+    kind: 2
+    text: 'She opens up her cloak, revealing what appears to be a portal of pure
+      light underneath. You squeeze your eyes shut as the sudden brightness stings
+      your eyes. The Soul Farer keeps looking at you with patient, understanding
+      eyes. '
+    videoEventId: 
+  - speaker: 0
+    kind: 2
+    text: "You hesitantly step into the doorway, wondering what awaits you at Light\u2019s
+      End."
+    videoEventId: 

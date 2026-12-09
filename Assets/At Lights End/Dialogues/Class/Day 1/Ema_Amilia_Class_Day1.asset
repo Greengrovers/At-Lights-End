@@ -53,7 +53,7 @@ MonoBehaviour:
     threePersonRightScale: 1.094
   leftCharacter: {fileID: 11400000, guid: abeded51726329947b51a66cc2c2b276, type: 2}
   rightCharacter: {fileID: 11400000, guid: 47f42149c6719514db801b795a535dc3, type: 2}
-  middleCharacter: {fileID: 0}
+  middleCharacter: {fileID: 11400000, guid: 35b3862c7a99b7943befeb5d72936a30, type: 2}
   narrator: 0
   playerThoughts: 0
   lines:
@@ -84,4 +84,9 @@ MonoBehaviour:
     kind: 0
     text: "What?? That\u2019s wayyy too harsh. Which teach was it, Mr. Dickings?
       That guy\u2019s a major asshole."
+    videoEventId: 
+  - speaker: 2
+    kind: 1
+    text: "Man, I\u2019m glad I got to class late today, or that could\u2019ve been
+      me. "
     videoEventId: 
