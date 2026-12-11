@@ -54,6 +54,7 @@ namespace AtLightsEnd.Editor
             foreach (string name in new[] { "font", "paperSprite", "thoughtSymbol", "paperColor", "inactiveBrightness" })
                 other.Add(new PropertyField(serializedObject.FindProperty(name)));
             root.Add(other);
+            root.Add(new PropertyField(serializedObject.FindProperty("menuText")));
             root.TrackSerializedObjectValue(serializedObject, _ => { foreach (var sync in syncSliders) sync(); DrawPreview(); });
             root.RegisterCallback<AttachToPanelEvent>(_ => { Undo.undoRedoPerformed += RefreshSliders; DrawPreview(); });
             root.RegisterCallback<DetachFromPanelEvent>(_ => Undo.undoRedoPerformed -= RefreshSliders);
@@ -186,7 +187,8 @@ namespace AtLightsEnd.Editor
                 }
             }
             var paper = new VisualElement();
-            paper.style.backgroundColor = thoughts ? new Color(0.73f, 0.85f, 0.95f) : serializedObject.FindProperty("paperColor").colorValue;
+            paper.style.backgroundColor = thoughts ? new Color(0.73f, 0.85f, 0.95f)
+                : narrator ? DialogueView.NarratorPaperColor : serializedObject.FindProperty("paperColor").colorValue;
             Place(paper, DialogueView.PaperBounds, width, height);
             var text = new Label(PlayerSession.ResolveText(line.text)); text.style.fontSize = Mathf.Max(8, width / 64);
             text.style.whiteSpace = WhiteSpace.Normal; text.style.color = thoughts ? new Color(0.39f, 0.20f, 0.55f) : new Color(0.2f, 0.15f, 0.14f);

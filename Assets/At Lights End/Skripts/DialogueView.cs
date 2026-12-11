@@ -8,6 +8,8 @@ namespace AtLightsEnd
         internal const int SortingOrder = 300;
         public static readonly Rect PaperBounds = UnityEngine.Rect.MinMaxRect(0.06f, 0.045f, 0.94f, 0.31f);
         public static readonly Rect NameTabBounds = UnityEngine.Rect.MinMaxRect(0.08f, PaperBounds.yMax, 0.32f, 0.36f);
+        public static readonly Color NarratorPaperColor = new Color32(218, 206, 231, 255);
+        [SerializeField] private MenuText menuText;
         [SerializeField] private TMP_FontAsset font;
         [SerializeField] private Sprite paperSprite;
         [SerializeField] private Sprite thoughtSymbol;
@@ -34,11 +36,12 @@ namespace AtLightsEnd
         private DialogueAsset.Speaker speakingSide;
         private Sprite roundedSprite;
         private Transform paperRoot, thoughtRoot;
-        private UnityEngine.UI.Image backdrop;
+        private UnityEngine.UI.Image backdrop, paperBackground;
         private TMP_Text paperBody, paperSpeaker, paperCounter, paperNext;
         private TMP_Text thoughtBody, thoughtSpeaker, thoughtCounter, thoughtNext;
         public Color LeftTint => left.color;
         public Color RightTint => right.color;
+        private MenuText Labels => MenuText.Resolve(menuText);
         public Rect GetPortraitFrame(DialogueAsset.Speaker side, bool threePeople, DialogueAsset dialogue = null)
         {
             if (dialogue != null && dialogue.hasPortraitLayout) return dialogue.portraitLayout.Frame(side, threePeople);
@@ -83,6 +86,7 @@ namespace AtLightsEnd
             var shadowOffset = new Vector2(0.005f, -0.01f);
             Image("Paper Shadow", paperRoot, PaperBounds.min + shadowOffset, PaperBounds.max + shadowOffset, new Color(0.08f, 0.06f, 0.06f, 0.9f), false);
             var paper = Image("Dialogue Paper", paperRoot, PaperBounds.min, PaperBounds.max, paperColor, true);
+            paperBackground = paper;
             if (paperSprite != null) { paper.sprite = paperSprite; paper.type = UnityEngine.UI.Image.Type.Sliced; }
             for (int i = 1; i <= 3; i++)
             {
@@ -98,10 +102,10 @@ namespace AtLightsEnd
             body = Text("Dialogue Text", paper.transform, "", new Vector2(0.07f, 0.27f), new Vector2(0.96f, 0.90f), 30, TextAlignmentOptions.TopLeft);
             body.overflowMode = TextOverflowModes.Page;
             counter = Text("Progress", paper.transform, "", new Vector2(0.07f, 0.04f), new Vector2(0.3f, 0.22f), 20, TextAlignmentOptions.MidlineLeft);
-            nextLabel = Button("Next", paper.transform, "Weiter  ›", new Vector2(0.77f, 0.035f), new Vector2(0.97f, 0.23f), controller.Advance);
+            nextLabel = Button("Next", paper.transform, Labels.next, new Vector2(0.77f, 0.035f), new Vector2(0.97f, 0.23f), controller.Advance);
             paperBody = body; paperSpeaker = speaker; paperCounter = counter; paperNext = nextLabel;
             InitializeThoughtBubble(controller);
-            closeButton = Button("Close", root.transform, "Schließen ×", new Vector2(0.81f, 0.92f), new Vector2(0.96f, 0.98f), controller.End).transform.parent.gameObject;
+            closeButton = Button("Close", root.transform, Labels.close, new Vector2(0.81f, 0.92f), new Vector2(0.96f, 0.98f), controller.End).transform.parent.gameObject;
             root.SetActive(false);
         }
         public void SetCloseVisible(bool visible) => closeButton.SetActive(visible);
@@ -145,6 +149,7 @@ namespace AtLightsEnd
             bool thoughts = dialogue.IsThought(line);
             bool narration = dialogue.IsNarrator(line);
             bool portraits = !thoughts && !narration;
+            paperBackground.color = narration ? NarratorPaperColor : paperColor;
             paperRoot.gameObject.SetActive(!thoughts);
             thoughtRoot.gameObject.SetActive(thoughts);
             left.transform.parent.gameObject.SetActive(portraits);
@@ -172,7 +177,7 @@ namespace AtLightsEnd
             body.text = resolvedText;
             body.pageToDisplay = 1;
             counter.text = (index + 1) + " / " + dialogue.lines.Length;
-            nextLabel.text = index == dialogue.lines.Length - 1 ? "Ende  ›" : "Weiter  ›";
+            nextLabel.text = index == dialogue.lines.Length - 1 ? Labels.end : Labels.next;
             if (!root.activeSelf)
             {
                 Color dim = new Color(inactiveBrightness, inactiveBrightness, inactiveBrightness, 1);
@@ -204,7 +209,7 @@ namespace AtLightsEnd
             thoughtBody = Text("Thought Text", paper.transform, "", new Vector2(0.075f, 0.25f), new Vector2(0.96f, 0.92f), 29, TextAlignmentOptions.TopLeft);
             thoughtBody.overflowMode = TextOverflowModes.Page;
             thoughtCounter = Text("Thought Progress", paper.transform, "", new Vector2(0.075f, 0.03f), new Vector2(0.3f, 0.20f), 20, TextAlignmentOptions.MidlineLeft);
-            thoughtNext = Button("Next Thought", paper.transform, "Weiter  ›", new Vector2(0.79f, 0.045f), new Vector2(0.97f, 0.22f), controller.Advance);
+            thoughtNext = Button("Next Thought", paper.transform, Labels.next, new Vector2(0.79f, 0.045f), new Vector2(0.97f, 0.22f), controller.Advance);
             var nextBackground = thoughtNext.transform.parent.GetComponent<UnityEngine.UI.Image>();
             nextBackground.color = tabColor;
             roundedSprite = MakeRoundedSprite(); nextBackground.sprite = roundedSprite;

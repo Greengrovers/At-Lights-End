@@ -1,0 +1,29 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2e161355b11a4ef79b5293bfca2867e5, type: 3}
+  m_Name: Menu Text
+  m_EditorClassIdentifier: Assembly-CSharp::AtLightsEnd.MenuText
+  sleep: Sleep till nighttime
+  nextSchoolDay: Next school day
+  hint: Hint
+  next: "Next  \u203A"
+  end: "End  \u203A"
+  close: "Close \xD7"
+  closeHint: "\xD7"
+  notesButton: Notes
+  notesTitle: Notes
+  emptyNotes: No notes added yet.
+  equipmentButton: Ghost Hunting Equipment
+  equipmentTitle: Ghost Hunting Equipment
+  emptyInventory: "No equipment yet.\nPick up items in the room."
+  inspectInstructions: Select an item to inspect it. Press Esc to return it to your inventory.
+  itemAddedMessage: "{itemName} added to inventory"

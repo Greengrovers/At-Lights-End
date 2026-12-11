@@ -2375,6 +2375,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: c3059ed45bd71d9489fe504376ae6e7c, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::AtLightsEnd.DialogueView
+  menuText: {fileID: 0}
   font: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
   paperSprite: {fileID: 0}
   thoughtSymbol: {fileID: 21300000, guid: e92efbcb75f62214f8f1f8a9731b3891, type: 3}
@@ -3228,6 +3229,7 @@ MonoBehaviour:
     firstVisitSource: {fileID: 0}
     completionSource: {fileID: 0}
     progressGroup: 0
+    isEndScreen: 0
   - root: {fileID: 939327848}
     background: {fileID: 1160956217}
     firstVisitDialogue: {fileID: 0}
@@ -3235,6 +3237,7 @@ MonoBehaviour:
     firstVisitSource: {fileID: 0}
     completionSource: {fileID: 0}
     progressGroup: 0
+    isEndScreen: 0
   - root: {fileID: 1353499843}
     background: {fileID: 388301125}
     firstVisitDialogue: {fileID: 0}
@@ -3242,6 +3245,7 @@ MonoBehaviour:
     firstVisitSource: {fileID: 0}
     completionSource: {fileID: 0}
     progressGroup: 0
+    isEndScreen: 0
   openingRooms:
   - root: {fileID: 1521691724}
     background: {fileID: 1821337540}
@@ -3250,6 +3254,7 @@ MonoBehaviour:
     firstVisitSource: {fileID: 0}
     completionSource: {fileID: 0}
     progressGroup: 0
+    isEndScreen: 0
   dayTwoRooms:
   - root: {fileID: 775392219}
     background: {fileID: 534514591}
@@ -3258,6 +3263,7 @@ MonoBehaviour:
     firstVisitSource: {fileID: 1026001682}
     completionSource: {fileID: 0}
     progressGroup: 0
+    isEndScreen: 0
   - root: {fileID: 184901339}
     background: {fileID: 238297560}
     firstVisitDialogue: {fileID: 0}
@@ -3265,6 +3271,7 @@ MonoBehaviour:
     firstVisitSource: {fileID: 1357892756}
     completionSource: {fileID: 0}
     progressGroup: 0
+    isEndScreen: 0
   - root: {fileID: 1747434846}
     background: {fileID: 1461937246}
     firstVisitDialogue: {fileID: 0}
@@ -3272,6 +3279,7 @@ MonoBehaviour:
     firstVisitSource: {fileID: 0}
     completionSource: {fileID: 0}
     progressGroup: 0
+    isEndScreen: 0
   dayThreeRooms:
   - root: {fileID: 366144483}
     background: {fileID: 1027492467}
@@ -3280,6 +3288,7 @@ MonoBehaviour:
     firstVisitSource: {fileID: 1085712788}
     completionSource: {fileID: 0}
     progressGroup: 0
+    isEndScreen: 0
   - root: {fileID: 1524050388}
     background: {fileID: 996108970}
     firstVisitDialogue: {fileID: 0}
@@ -3287,6 +3296,7 @@ MonoBehaviour:
     firstVisitSource: {fileID: 61244797}
     completionSource: {fileID: 0}
     progressGroup: 0
+    isEndScreen: 0
   startingRoom: 0
   transitionDuration: 0.65
   framingPadding: 1.02
@@ -4199,11 +4209,17 @@ MonoBehaviour:
   - roomRoot: {fileID: 1271676385}
     target: {fileID: 0}
     message: "Der Pflanztopf soll in der N\xE4he des Globus sein, hat Mia gesagt."
+  menuText: {fileID: 0}
   navigation: {fileID: 469417857}
   inspection: {fileID: 1954792035}
   hintButton: {fileID: 823713371}
   revealButtonSprite: {fileID: 0}
   revealButtonArt: {fileID: 2109100505}
+  hintButtonLayout:
+    distanceFromSide: 224
+    distanceFromBottom: 26
+    spriteSize: 160
+    fontSize: 36
   closeButton: {fileID: 387032018}
   dialoguePanel: {fileID: 1878520389}
   dialogueText: {fileID: 1865368221}
@@ -4939,9 +4955,15 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::AtLightsEnd.SessionUI
   context: {fileID: 782020911}
+  menuText: {fileID: 0}
   font: {fileID: 0}
   equipmentButtonArt: {fileID: 2109100502}
   equipmentButtonSprite: {fileID: 0}
+  equipmentButtonLayout:
+    distanceFromSide: 224
+    distanceFromBottom: 26
+    spriteSize: 184
+    fontSize: 36
   introFont: {fileID: 0}
   paperTitle: STUDENT PROFILE
   namePrompt: Enter your name

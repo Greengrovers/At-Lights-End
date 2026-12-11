@@ -19,12 +19,14 @@ namespace AtLightsEnd
 
         [SerializeField, TextArea] private string defaultMessage = "Der Pflanztopf soll in der Nähe des Globus sein, hat Mia gesagt.";
         [SerializeField] private Hint[] hints = new Hint[0];
+        [SerializeField] private MenuText menuText;
         [SerializeField] private RoomNavigationController navigation;
         [SerializeField] private ObjectInspectionController inspection;
         [SerializeField] private UnityEngine.UI.Button hintButton;
         [Tooltip("Optional button artwork. Unity uses the button's current background when this field is empty.")]
         [SerializeField] private Sprite revealButtonSprite;
         [SerializeField] private SpriteRenderer revealButtonArt;
+        [SerializeField] private HudButtonLayout hintButtonLayout = new HudButtonLayout(160f);
         [SerializeField] private UnityEngine.UI.Button closeButton;
         [SerializeField] private GameObject dialoguePanel;
         [SerializeField] private TMPro.TMP_Text dialogueText;
@@ -58,15 +60,24 @@ namespace AtLightsEnd
                         Sprite art = revealButtonSprite != null ? revealButtonSprite : PlayerSession.RevealButtonSprite;
                         if (art == null) art = GetRevealSprite();
                         revealHudSprite = SessionUI.CreateHudSprite(art);
-                        SessionUI.ApplySpriteButton(hintButton, revealHudSprite != null ? revealHudSprite : art, rightAligned: true);
+                        SessionUI.ApplySpriteButton(hintButton, revealHudSprite != null ? revealHudSprite : art, hintButtonLayout, rightAligned: true);
                         var caption = hintButton.GetComponentInChildren<TMPro.TMP_Text>(true);
-                        if (caption != null) caption.raycastTarget = true;
+                        if (caption != null)
+                        {
+                            if (menuText != null) caption.text = menuText.hint;
+                            caption.raycastTarget = true;
+                        }
                         revealLayoutApplied = true;
                     }
                     hintButton.onClick.AddListener(RequestHint);
                 }
             }
-            if (closeButton != null) closeButton.onClick.AddListener(CloseDialogue);
+            if (closeButton != null)
+            {
+                if (menuText != null && closeButton.GetComponentInChildren<TMPro.TMP_Text>(true) is TMPro.TMP_Text caption)
+                    caption.text = menuText.closeHint;
+                closeButton.onClick.AddListener(CloseDialogue);
+            }
         }
 
         private Sprite GetRevealSprite()

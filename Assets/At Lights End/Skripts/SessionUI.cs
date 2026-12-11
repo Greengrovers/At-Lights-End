@@ -9,9 +9,11 @@ namespace AtLightsEnd
     public sealed class SessionUI : MonoBehaviour
     {
         [SerializeField] private GameSceneContext context;
+        [SerializeField] private MenuText menuText;
         [SerializeField] private TMP_FontAsset font;
         [SerializeField] private SpriteRenderer equipmentButtonArt;
         [SerializeField] private Sprite equipmentButtonSprite;
+        [SerializeField] private HudButtonLayout equipmentButtonLayout = new HudButtonLayout(184f);
         [Header("Paper Intro")]
         [SerializeField] private TMP_FontAsset introFont;
         [SerializeField] private string paperTitle = "STUDENT PROFILE";
@@ -52,6 +54,7 @@ namespace AtLightsEnd
         private UnityEngine.UI.GridLayoutGroup inventoryGrid;
         public bool NamePromptVisible => namePanel != null && namePanel.activeSelf;
         public bool InventoryVisible => inventoryPanel != null && inventoryPanel.activeSelf;
+        private MenuText Labels => MenuText.Resolve(menuText);
 
         private void Awake()
         {
@@ -68,7 +71,7 @@ namespace AtLightsEnd
             equipmentCanvas.overrideSorting = true;
             equipmentCanvas.sortingOrder = DialogueView.SortingOrder - 1;
             equipmentLayer.gameObject.AddComponent<UnityEngine.UI.GraphicRaycaster>();
-            inventoryButton = Button("Equipment Button", equipmentLayer, "Ghost Hunting Equipment", new Vector2(0.02f, 0.025f), new Vector2(0.27f, 0.095f), OpenInventory);
+            inventoryButton = Button("Equipment Button", equipmentLayer, Labels.equipmentButton, new Vector2(0.02f, 0.025f), new Vector2(0.27f, 0.095f), OpenInventory);
             if (equipmentButtonArt != null && equipmentButtonArt.sprite != null)
                 PlayerSession.EquipmentButtonSprite = equipmentButtonArt.sprite;
             Sprite equipmentArt = PlayerSession.EquipmentButtonSprite;
@@ -76,9 +79,9 @@ namespace AtLightsEnd
             if (equipmentArt != null)
             {
                 equipmentHudSprite = CreateHudSprite(equipmentArt);
-                ApplySpriteButton(inventoryButton, equipmentHudSprite != null ? equipmentHudSprite : equipmentArt, rightAligned: false);
+                ApplySpriteButton(inventoryButton, equipmentHudSprite != null ? equipmentHudSprite : equipmentArt, equipmentButtonLayout, rightAligned: false);
             }
-            timeButton = Button("Progress Button", canvas, context.IsNight ? "Weiter zu Tag " + (PlayerSession.Day + 1) : "Weiter zur Nacht", new Vector2(0.78f, 0.91f), new Vector2(0.98f, 0.98f), context.SwitchTimeOfDay);
+            timeButton = Button("Progress Button", canvas, context.IsNight ? Labels.nextSchoolDay : Labels.sleep, new Vector2(0.78f, 0.91f), new Vector2(0.98f, 0.98f), context.SwitchTimeOfDay);
             BuildInventory();
             BuildNotebook();
             BuildNamePrompt();
@@ -269,23 +272,23 @@ namespace AtLightsEnd
         private void ShowItemAddedNotice(InventoryItem item)
         {
             string itemName = string.IsNullOrWhiteSpace(item.displayName) ? item.name : item.displayName;
-            itemAddedText.text = itemName + " added to inventory";
+            itemAddedText.text = (Labels.itemAddedMessage ?? "").Replace("{itemName}", itemName);
             itemAddedUntil = Time.unscaledTime + 2f;
             itemAddedText.transform.parent.gameObject.SetActive(true);
         }
 
         private void BuildNotebook()
         {
-            notebookButton = Button("Notebook Button", canvas, "Notizbuch",
+            notebookButton = Button("Notebook Button", canvas, Labels.notesButton,
                 new Vector2(0.02f, 0.91f), new Vector2(0.17f, 0.98f), OpenNotebook);
             var overlay = Image("Notebook Screen", canvas, Vector2.zero, Vector2.one, new Color(0.04f, 0.04f, 0.06f, 0.88f));
             notebookPanel = overlay.gameObject;
             var page = Image("Notebook Page", overlay.transform, new Vector2(0.16f, 0.10f), new Vector2(0.84f, 0.90f),
                 new Color(0.94f, 0.89f, 0.78f));
-            var heading = Text("Notebook Title", page.transform, "Notizbuch", new Vector2(0.07f, 0.83f), new Vector2(0.66f, 0.97f), 42);
+            var heading = Text("Notebook Title", page.transform, Labels.notesTitle, new Vector2(0.07f, 0.83f), new Vector2(0.66f, 0.97f), 42);
             heading.alignment = TextAlignmentOptions.MidlineLeft;
             heading.color = Ink;
-            Button("Close Notebook", page.transform, "Schließen ×", new Vector2(0.72f, 0.86f), new Vector2(0.95f, 0.96f), CloseNotebook);
+            Button("Close Notebook", page.transform, Labels.close, new Vector2(0.72f, 0.86f), new Vector2(0.95f, 0.96f), CloseNotebook);
 
             var scrollRoot = Rect("Notebook Scroll", page.transform, new Vector2(0.06f, 0.08f), new Vector2(0.94f, 0.81f));
             notebookScroll = scrollRoot.gameObject.AddComponent<UnityEngine.UI.ScrollRect>();
@@ -315,7 +318,7 @@ namespace AtLightsEnd
         {
             if (!context.CanExplore || PlayerSession.BlocksWorldInput) return;
             var hints = PlayerSession.NotebookHints;
-            notebookText.text = hints.Count == 0 ? "Noch keine Hinweise." : "• " + string.Join("\n\n• ", hints);
+            notebookText.text = hints.Count == 0 ? Labels.emptyNotes : "• " + string.Join("\n\n• ", hints);
             PlayerSession.NotebookOpen = true;
             notebookPanel.SetActive(true);
             Canvas.ForceUpdateCanvases();
@@ -332,8 +335,8 @@ namespace AtLightsEnd
         {
             inventoryPanel = Image("Inventory Screen", canvas, Vector2.zero, Vector2.one, new Color(0.015f, 0.025f, 0.05f, 0.94f)).gameObject;
             var panel = Image("Equipment Panel", inventoryPanel.transform, new Vector2(0.09f, 0.10f), new Vector2(0.91f, 0.90f), new Color(0.08f, 0.13f, 0.20f, 1));
-            Text("Equipment Title", panel.transform, "Ghost Hunting Equipment", new Vector2(0.04f, 0.86f), new Vector2(0.80f, 0.98f), 38).alignment = TextAlignmentOptions.MidlineLeft;
-            Button("Close Inventory", panel.transform, "Schließen ×", new Vector2(0.79f, 0.88f), new Vector2(0.97f, 0.97f), CloseInventory);
+            Text("Equipment Title", panel.transform, Labels.equipmentTitle, new Vector2(0.04f, 0.86f), new Vector2(0.80f, 0.98f), 38).alignment = TextAlignmentOptions.MidlineLeft;
+            Button("Close Inventory", panel.transform, Labels.close, new Vector2(0.79f, 0.88f), new Vector2(0.97f, 0.97f), CloseInventory);
             var scrollRoot = Rect("Equipment Scroll", panel.transform, new Vector2(0.04f, 0.24f), new Vector2(0.96f, 0.84f));
             scroll = scrollRoot.gameObject.AddComponent<UnityEngine.UI.ScrollRect>(); scroll.horizontal = false;
             scroll.movementType = UnityEngine.UI.ScrollRect.MovementType.Clamped;
@@ -349,7 +352,7 @@ namespace AtLightsEnd
             inventoryGrid.cellSize = new Vector2(260, 304);
             content.gameObject.AddComponent<UnityEngine.UI.ContentSizeFitter>().verticalFit = UnityEngine.UI.ContentSizeFitter.FitMode.PreferredSize;
             scroll.viewport = viewport.rectTransform; scroll.content = content;
-            empty = Text("Empty Inventory", viewport.transform, "Noch keine Ausrüstung.\nSammle Gegenstände im Raum ein.", new Vector2(0.05f, 0.30f), new Vector2(0.95f, 0.70f), 30);
+            empty = Text("Empty Inventory", viewport.transform, Labels.emptyInventory, new Vector2(0.05f, 0.30f), new Vector2(0.95f, 0.70f), 30);
             details = Text("Item Details", panel.transform, "", new Vector2(0.05f, 0.03f), new Vector2(0.95f, 0.21f), 26);
             details.alignment = TextAlignmentOptions.TopLeft;
         }
@@ -371,7 +374,7 @@ namespace AtLightsEnd
         {
             foreach (Transform child in content) { child.gameObject.SetActive(false); Destroy(child.gameObject); }
             empty.gameObject.SetActive(PlayerSession.Inventory.Count == 0);
-            details.text = "Wähle einen Gegenstand zum Untersuchen. Mit Escape legst du ihn zurück.";
+            details.text = Labels.inspectInstructions;
             foreach (var entry in PlayerSession.Inventory)
             {
                 var item = entry.Item;
@@ -444,32 +447,13 @@ namespace AtLightsEnd
         {
             if (source == null || source.packed) return null;
 
-            // Fit the button to the imported tight mesh while keeping the source art intact.
-            Texture2D texture = source.texture;
-            Vector2 textureSize = new Vector2(texture.width, texture.height);
-            Vector2 min = textureSize;
-            Vector2 max = Vector2.zero;
-            foreach (Vector2 uv in source.uv)
-            {
-                Vector2 pixel = Vector2.Scale(uv, textureSize);
-                min = Vector2.Min(min, pixel);
-                max = Vector2.Max(max, pixel);
-            }
-
-            const float padding = 4f;
-            float left = Mathf.Max(0f, Mathf.Floor(min.x - padding));
-            float bottom = Mathf.Max(0f, Mathf.Floor(min.y - padding));
-            float right = Mathf.Min(textureSize.x, Mathf.Ceil(max.x + padding));
-            float top = Mathf.Min(textureSize.y, Mathf.Ceil(max.y + padding));
-            if (right <= left || top <= bottom ||
-                (left == 0f && bottom == 0f && right == textureSize.x && top == textureSize.y)) return null;
-
-            var crop = new Rect(left, bottom, right - left, top - bottom);
-            return Sprite.Create(texture, crop, new Vector2(0.5f, 0.5f), source.pixelsPerUnit,
+            Rect crop = HudButtonLayout.VisibleSpriteRect(source);
+            if (crop == source.rect) return null;
+            return Sprite.Create(source.texture, crop, new Vector2(0.5f, 0.5f), source.pixelsPerUnit,
                 0, SpriteMeshType.FullRect);
         }
 
-        internal static void ApplySpriteButton(UnityEngine.UI.Button button, Sprite sprite, bool rightAligned)
+        internal static void ApplySpriteButton(UnityEngine.UI.Button button, Sprite sprite, HudButtonLayout layout, bool rightAligned)
         {
             if (sprite == null || !(button.targetGraphic is UnityEngine.UI.Image image)) return;
             image.enabled = true;
@@ -478,33 +462,26 @@ namespace AtLightsEnd
             image.color = Color.white;
             image.preserveAspect = true;
 
-            float maxIconSide = rightAligned ? 160f : 184f;
-            const float captionHeight = 48f;
-            const float captionGap = 5f;
-            const float bottomMargin = 26f;
-            const float edgeOffset = 224f;
-            float captionWidth = rightAligned ? 204f : 420f;
-            Vector2 naturalSize = sprite.rect.size;
-            Vector2 iconSize = naturalSize * (maxIconSide / Mathf.Max(1f, naturalSize.x, naturalSize.y));
+            Rect icon = layout.IconRect(sprite.rect.size, rightAligned);
             var buttonRect = (RectTransform)button.transform;
             buttonRect.anchorMin = buttonRect.anchorMax = new Vector2(rightAligned ? 1f : 0f, 0f);
             buttonRect.pivot = new Vector2(0.5f, 0f);
-            buttonRect.anchoredPosition = new Vector2(rightAligned ? -edgeOffset : edgeOffset, bottomMargin + captionHeight + captionGap);
-            buttonRect.sizeDelta = iconSize;
+            buttonRect.anchoredPosition = new Vector2(icon.center.x, icon.yMin);
+            buttonRect.sizeDelta = icon.size;
 
             var caption = button.GetComponentInChildren<TMP_Text>(true);
             if (caption == null) return;
             caption.alignment = rightAligned ? TextAlignmentOptions.Right : TextAlignmentOptions.Left;
             caption.raycastTarget = false;
             caption.enableAutoSizing = true;
-            caption.fontSizeMin = 21f;
-            caption.fontSizeMax = 36f;
+            caption.fontSizeMin = layout.fontSize * (21f / 36f);
+            caption.fontSizeMax = layout.fontSize;
             float captionEdge = rightAligned ? 1f : 0f;
             var captionRect = caption.rectTransform;
             captionRect.anchorMin = captionRect.anchorMax = new Vector2(captionEdge, 0f);
             captionRect.pivot = new Vector2(captionEdge, 1f);
-            captionRect.anchoredPosition = new Vector2(0f, -captionGap);
-            captionRect.sizeDelta = new Vector2(captionWidth, captionHeight);
+            captionRect.anchoredPosition = new Vector2(0f, -HudButtonLayout.CaptionGap);
+            captionRect.sizeDelta = layout.CaptionSize(rightAligned);
         }
     }
 }
