@@ -1,6 +1,7 @@
 using System;
 using UnityEngine;
 using UnityEngine.Events;
+using UnityEngine.Serialization;
 
 namespace AtLightsEnd
 {
@@ -8,8 +9,18 @@ namespace AtLightsEnd
     public sealed class DialogueAsset : ScriptableObject
     {
         public bool hintDialog;
-        [TextArea(2, 6), Tooltip("Saved to the notebook after the last line if Hint Dialog is checked.")]
-        public string hintText;
+        [Tooltip("Each entry is saved as a separate note after the last line.")]
+        public string[] hintNotes = Array.Empty<string>();
+        [SerializeField, HideInInspector, FormerlySerializedAs("hintText")] private string legacyHintText;
+
+        internal bool RecordHints()
+        {
+            if (!hintDialog) return false;
+            bool added = PlayerSession.RecordHint(legacyHintText);
+            foreach (string hint in hintNotes ?? Array.Empty<string>())
+                added |= PlayerSession.RecordHint(hint);
+            return added;
+        }
 
         [Serializable] public sealed class PortraitLayout
         {

@@ -13,7 +13,9 @@ MonoBehaviour:
   m_Name: Chris_Sean_Marcie_Cafeteria_Day1_Visit1
   m_EditorClassIdentifier: Assembly-CSharp::AtLightsEnd.DialogueAsset
   hintDialog: 1
-  hintText: Lucas. Part of Bradley's band of bullies.
+  hintNotes:
+  - Lucas. Part of Bradley's band of bullies.
+  legacyHintText: 
   hasPortraitLayout: 1
   portraitLayout:
     twoPersonLeft:

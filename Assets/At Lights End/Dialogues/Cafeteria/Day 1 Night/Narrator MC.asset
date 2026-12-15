@@ -13,7 +13,8 @@ MonoBehaviour:
   m_Name: Narrator MC
   m_EditorClassIdentifier: Assembly-CSharp::AtLightsEnd.DialogueAsset
   hintDialog: 1
-  hintText: The ghost most likely died by suicide after being bullied severely.
+  hintNotes:
+  - The ghost most likely died by suicide after being bullied severely.
   hasPortraitLayout: 1
   portraitLayout:
     twoPersonLeft:

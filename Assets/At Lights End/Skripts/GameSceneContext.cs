@@ -23,6 +23,7 @@ namespace AtLightsEnd
         internal bool HasActiveDialogue => dialogue != null && dialogue.IsOpen;
         public bool IsOpening => navigation != null && navigation.IsOpening;
         internal bool IsEndScreen => navigation != null && navigation.IsEndScreen;
+        internal RoomNavigationController Navigation => navigation;
         private int startedOpeningRoom = -1;
         private HashSet<DialogueAsset> requiredHints;
         public bool CanExplore => !IsOpening && !IsEndScreen && PlayerSession.HasPlayerName && !PlayerSession.IsLoading && !PlayerSession.CinematicPlaying &&

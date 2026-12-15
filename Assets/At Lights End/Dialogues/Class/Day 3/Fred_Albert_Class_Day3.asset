@@ -13,7 +13,8 @@ MonoBehaviour:
   m_Name: Fred_Albert_Class_Day3
   m_EditorClassIdentifier: Assembly-CSharp::AtLightsEnd.DialogueAsset
   hintDialog: 1
-  hintText: A universal key to the storage and electrical rooms has gone missing.
+  hintNotes:
+  - A universal key to the storage and electrical rooms has gone missing.
     Maybe you can try and find it somewhere.
   hasPortraitLayout: 0
   portraitLayout:

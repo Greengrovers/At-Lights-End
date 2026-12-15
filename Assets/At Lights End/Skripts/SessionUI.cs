@@ -43,6 +43,11 @@ namespace AtLightsEnd
         private UnityEngine.UI.Button notebookButton;
         private UnityEngine.UI.ScrollRect notebookScroll;
         private TMP_Text notebookText;
+        private GameObject notebookBadge;
+        private Sprite notebookBadgeSprite;
+        private TMP_Text roomTitle;
+        private CanvasGroup roomTitleGroup;
+        private float roomTitleUntil;
         private TMP_Text itemAddedText;
         private float itemAddedUntil;
         private UnityEngine.UI.Button inventoryButton, timeButton, confirmButton;
@@ -86,6 +91,8 @@ namespace AtLightsEnd
             BuildNotebook();
             BuildNamePrompt();
             BuildItemAddedNotice();
+            BuildRoomTitle();
+            if (context.Navigation != null) context.Navigation.ArrowRoomEntered += ShowRoomTitle;
             inventoryPanel.SetActive(false);
             namePanel.SetActive(!PlayerSession.HasPlayerName);
             if (NamePromptVisible) UpdatePaperZoom();
@@ -99,6 +106,8 @@ namespace AtLightsEnd
             bool ready = context != null && context.CanExplore && !PlayerSession.InventoryOpen && !PlayerSession.NotebookOpen;
             timeButton.gameObject.SetActive(context.CanSwitchTime);
             notebookButton.gameObject.SetActive(ready);
+            notebookBadge.SetActive(ready && PlayerSession.HasUnreadNotes);
+            UpdateRoomTitle();
             inventoryButton.gameObject.SetActive(context.IsNight && !context.IsEndScreen && PlayerSession.HasPlayerName && !context.HasActiveDialogue);
             inventoryButton.interactable = ready;
             if (NamePromptVisible) UpdatePaperZoom();
@@ -277,10 +286,51 @@ namespace AtLightsEnd
             itemAddedText.transform.parent.gameObject.SetActive(true);
         }
 
+        private void BuildRoomTitle()
+        {
+            var panel = Image("Room Arrival", canvas, new Vector2(0.30f, 0.90f), new Vector2(0.70f, 0.97f),
+                new Color32(233, 209, 216, 240));
+            panel.raycastTarget = false;
+            roomTitleGroup = panel.gameObject.AddComponent<CanvasGroup>();
+            roomTitleGroup.blocksRaycasts = false;
+            roomTitle = Text("Room Title", panel.transform, "", new Vector2(0.04f, 0.05f), new Vector2(0.96f, 0.95f), 38);
+            roomTitle.color = new Color32(67, 94, 74, 255);
+            roomTitle.enableAutoSizing = true;
+            roomTitle.fontSizeMin = 22f;
+            roomTitle.fontSizeMax = 38f;
+            roomTitle.richText = false;
+            panel.gameObject.SetActive(false);
+        }
+
+        private void ShowRoomTitle(string title)
+        {
+            roomTitle.text = title;
+            roomTitleUntil = Time.unscaledTime + 2f;
+        }
+
+        private void UpdateRoomTitle()
+        {
+            if (context.Navigation == null || context.Navigation.IsTransitioning || context.IsEndScreen || PlayerSession.BlocksWorldInput)
+                roomTitleUntil = 0f;
+            float remaining = roomTitleUntil - Time.unscaledTime;
+            roomTitleGroup.gameObject.SetActive(remaining > 0f && roomTitle.text.Length > 0);
+            roomTitleGroup.alpha = Mathf.Clamp01(remaining / 0.4f);
+        }
+
         private void BuildNotebook()
         {
             notebookButton = Button("Notebook Button", canvas, Labels.notesButton,
                 new Vector2(0.02f, 0.91f), new Vector2(0.17f, 0.98f), OpenNotebook);
+            var badge = Image("Unread Notes Badge", notebookButton.transform, Vector2.one, Vector2.one,
+                new Color(0.76f, 0.12f, 0.24f));
+            notebookBadgeSprite = DialogueView.MakeRoundedSprite(15.5f);
+            badge.sprite = notebookBadgeSprite;
+            badge.raycastTarget = false;
+            badge.rectTransform.sizeDelta = new Vector2(34f, 34f);
+            badge.rectTransform.anchoredPosition = new Vector2(-4f, -4f);
+            Text("Unread Marker", badge.transform, "!", Vector2.zero, Vector2.one, 26).fontStyle = FontStyles.Bold;
+            notebookBadge = badge.gameObject;
+            notebookBadge.SetActive(false);
             var overlay = Image("Notebook Screen", canvas, Vector2.zero, Vector2.one, new Color(0.04f, 0.04f, 0.06f, 0.88f));
             notebookPanel = overlay.gameObject;
             var page = Image("Notebook Page", overlay.transform, new Vector2(0.16f, 0.10f), new Vector2(0.84f, 0.90f),
@@ -318,7 +368,8 @@ namespace AtLightsEnd
         {
             if (!context.CanExplore || PlayerSession.BlocksWorldInput) return;
             var hints = PlayerSession.NotebookHints;
-            notebookText.text = hints.Count == 0 ? Labels.emptyNotes : "• " + string.Join("\n\n• ", hints);
+            notebookText.text = hints.Count == 0 ? Labels.emptyNotes : "• " + string.Join("\n• ", hints);
+            PlayerSession.MarkNotesRead();
             PlayerSession.NotebookOpen = true;
             notebookPanel.SetActive(true);
             Canvas.ForceUpdateCanvases();
@@ -397,7 +448,13 @@ namespace AtLightsEnd
         }
         private void OnDestroy()
         {
+            if (context != null && context.Navigation != null) context.Navigation.ArrowRoomEntered -= ShowRoomTitle;
             if (equipmentHudSprite != null) Destroy(equipmentHudSprite);
+            if (notebookBadgeSprite != null)
+            {
+                Destroy(notebookBadgeSprite.texture);
+                Destroy(notebookBadgeSprite);
+            }
             PlayerSession.InventoryChanged -= RefreshInventory;
             PlayerSession.ItemAdded -= ShowItemAddedNotice;
             PlayerSession.InventoryOpen = false;

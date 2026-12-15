@@ -13,7 +13,8 @@ MonoBehaviour:
   m_Name: Amelia_Emma_Cafeteria_Day2
   m_EditorClassIdentifier: Assembly-CSharp::AtLightsEnd.DialogueAsset
   hintDialog: 1
-  hintText: The key with the green tag unlocks the boys' locker rooms.
+  hintNotes:
+  - The key with the green tag unlocks the boys' locker rooms.
   hasPortraitLayout: 0
   portraitLayout:
     twoPersonLeft:

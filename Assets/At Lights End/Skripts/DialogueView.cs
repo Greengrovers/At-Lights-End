@@ -224,14 +224,15 @@ namespace AtLightsEnd
             frame.anchorMin = bounds.min; frame.anchorMax = bounds.max;
             frame.offsetMin = frame.offsetMax = Vector2.zero;
         }
-        private Sprite MakeRoundedSprite()
+        internal static Sprite MakeRoundedSprite(float radius = 8f)
         {
             var texture = new Texture2D(32, 32, TextureFormat.RGBA32, false);
             texture.wrapMode = TextureWrapMode.Clamp;
+            float corner = 31f - radius;
             for (int y = 0; y < 32; y++) for (int x = 0; x < 32; x++)
             {
-                float dx = Mathf.Max(8 - x, 0, x - 23), dy = Mathf.Max(8 - y, 0, y - 23);
-                texture.SetPixel(x, y, new Color(1, 1, 1, Mathf.Clamp01(8.5f - Mathf.Sqrt(dx * dx + dy * dy))));
+                float dx = Mathf.Max(radius - x, 0, x - corner), dy = Mathf.Max(radius - y, 0, y - corner);
+                texture.SetPixel(x, y, new Color(1, 1, 1, Mathf.Clamp01(radius + 0.5f - Mathf.Sqrt(dx * dx + dy * dy))));
             }
             texture.Apply();
             return Sprite.Create(texture, new Rect(0, 0, 32, 32), new Vector2(0.5f, 0.5f), 100, 0, SpriteMeshType.FullRect, new Vector4(10, 10, 10, 10));

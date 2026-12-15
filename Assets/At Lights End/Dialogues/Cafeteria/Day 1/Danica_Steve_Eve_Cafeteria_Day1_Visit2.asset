@@ -13,7 +13,8 @@ MonoBehaviour:
   m_Name: Danica_Steve_Eve_Cafeteria_Day1_Visit2
   m_EditorClassIdentifier: Assembly-CSharp::AtLightsEnd.DialogueAsset
   hintDialog: 1
-  hintText: Lacey. The third of Bradley's bully friends.
+  hintNotes:
+  - Lacey. The third of Bradley's bully friends.
   hasPortraitLayout: 1
   portraitLayout:
     twoPersonLeft:

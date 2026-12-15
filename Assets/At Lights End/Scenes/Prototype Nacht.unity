@@ -3212,6 +3212,7 @@ MonoBehaviour:
   roomCamera: {fileID: 1182246275}
   rooms:
   - root: {fileID: 349097396}
+    displayName: Classroom
     background: {fileID: 1773793323}
     firstVisitDialogue: {fileID: 0}
     openingDialogue: {fileID: 0}
@@ -3220,6 +3221,7 @@ MonoBehaviour:
     progressGroup: 0
     isEndScreen: 0
   - root: {fileID: 360541972}
+    displayName: Cafeteria (Right)
     background: {fileID: 775392221}
     firstVisitDialogue: {fileID: 0}
     openingDialogue: {fileID: 0}
@@ -3228,6 +3230,7 @@ MonoBehaviour:
     progressGroup: 1
     isEndScreen: 0
   - root: {fileID: 1316487523}
+    displayName: Cafeteria (Left)
     background: {fileID: 336906298}
     firstVisitDialogue: {fileID: 0}
     openingDialogue: {fileID: 0}
@@ -3237,6 +3240,7 @@ MonoBehaviour:
     isEndScreen: 0
   openingRooms:
   - root: {fileID: 51302259}
+    displayName: Classroom
     background: {fileID: 503009459}
     firstVisitDialogue: {fileID: 0}
     openingDialogue: {fileID: 1369748830}
@@ -3245,6 +3249,7 @@ MonoBehaviour:
     progressGroup: 0
     isEndScreen: 0
   - root: {fileID: 542096863}
+    displayName: Dorm Room
     background: {fileID: 542096864}
     firstVisitDialogue: {fileID: 0}
     openingDialogue: {fileID: 523924771}
@@ -3254,6 +3259,7 @@ MonoBehaviour:
     isEndScreen: 0
   dayTwoRooms:
   - root: {fileID: 804613765}
+    displayName: Lockers
     background: {fileID: 440520702}
     firstVisitDialogue: {fileID: 0}
     openingDialogue: {fileID: 0}
@@ -3262,6 +3268,7 @@ MonoBehaviour:
     progressGroup: 0
     isEndScreen: 0
   - root: {fileID: 2126164601}
+    displayName: Bradley's Dorm Room
     background: {fileID: 1010793646}
     firstVisitDialogue: {fileID: 0}
     openingDialogue: {fileID: 0}
@@ -3271,6 +3278,7 @@ MonoBehaviour:
     isEndScreen: 0
   dayThreeRooms:
   - root: {fileID: 892284637}
+    displayName: Classroom
     background: {fileID: 1859426166}
     firstVisitDialogue: {fileID: 0}
     openingDialogue: {fileID: 0}
@@ -3279,6 +3287,7 @@ MonoBehaviour:
     progressGroup: 0
     isEndScreen: 0
   - root: {fileID: 1548743099}
+    displayName: Hallway
     background: {fileID: 412677743}
     firstVisitDialogue: {fileID: 0}
     openingDialogue: {fileID: 0}
@@ -3287,6 +3296,7 @@ MonoBehaviour:
     progressGroup: 1
     isEndScreen: 0
   - root: {fileID: 71316518}
+    displayName: Electrical Room
     background: {fileID: 1341247787}
     firstVisitDialogue: {fileID: 0}
     openingDialogue: {fileID: 0}

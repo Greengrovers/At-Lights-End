@@ -13,7 +13,8 @@ MonoBehaviour:
   m_Name: Steve_Eve_Class_Day2
   m_EditorClassIdentifier: Assembly-CSharp::AtLightsEnd.DialogueAsset
   hintDialog: 1
-  hintText: Veronica is still not answering her phone.
+  hintNotes:
+  - Veronica is still not answering her phone.
   hasPortraitLayout: 0
   portraitLayout:
     twoPersonLeft:

@@ -12,6 +12,8 @@ namespace AtLightsEnd
         public sealed class Room
         {
             public GameObject root;
+            [Tooltip("Room title shown briefly on arrival. Leave empty to use the room object's name.")]
+            public string displayName;
             [Tooltip("The background used to fit the camera, excluding props.")]
             public Renderer background;
             [Tooltip("Automatically played once when this room is first entered. Leave empty for no intro.")]
@@ -53,6 +55,10 @@ namespace AtLightsEnd
         private bool HasActiveRoom => ActiveRoomIndex >= 0 && ActiveRoomIndex < rooms.Length;
         public bool IsEndScreen => HasActiveRoom && rooms[ActiveRoomIndex].isEndScreen;
         internal GameObject ActiveRoomRoot => HasActiveRoom ? rooms[ActiveRoomIndex].root : null;
+        private string ActiveRoomTitle => HasActiveRoom && !IsEndScreen
+            ? (string.IsNullOrWhiteSpace(rooms[ActiveRoomIndex].displayName) ? ActiveRoomRoot.name.Trim() : rooms[ActiveRoomIndex].displayName)
+            : "";
+        internal event Action<string> ArrowRoomEntered;
         public DialogueActor ActiveRoomCompletionDialogue => HasActiveRoom ? rooms[ActiveRoomIndex].completionSource : null;
         public bool ActiveGroupCollected => GateNightRooms && HasActiveRoom &&
             GroupCollected(rooms[ActiveRoomIndex].progressGroup);
@@ -134,13 +140,14 @@ namespace AtLightsEnd
                 ApplyFraming();
         }
 
-        public void PreviousRoom() => GoToRoom(ActiveRoomIndex - 1);
-        public void NextRoom() => GoToRoom(ActiveRoomIndex + 1);
+        public void PreviousRoom() => GoToRoom(ActiveRoomIndex - 1, announce: true);
+        public void NextRoom() => GoToRoom(ActiveRoomIndex + 1, announce: true);
+        public void GoToRoom(int index) => GoToRoom(index, announce: false);
 
-        public void GoToRoom(int index)
+        private void GoToRoom(int index, bool announce)
         {
             if (IsOpening || PlayerSession.BlocksWorldInput || !CanGoTo(index)) return;
-            StartRoomTransition(index);
+            StartRoomTransition(index, announce);
         }
 
         private bool CanGoTo(int index)
@@ -180,11 +187,11 @@ namespace AtLightsEnd
             if (HasNextOpeningRoom) StartRoomTransition(ActiveRoomIndex + 1);
         }
 
-        private void StartRoomTransition(int index)
+        private void StartRoomTransition(int index, bool announce = false)
         {
             if (!isActiveAndEnabled || IsTransitioning || roomCamera == null ||
                 index < 0 || index >= rooms.Length || index == ActiveRoomIndex) return;
-            transition = StartCoroutine(ChangeRoom(index));
+            transition = StartCoroutine(ChangeRoom(index, announce));
         }
 
         public void ShowRoomImmediately(int index)
@@ -201,7 +208,7 @@ namespace AtLightsEnd
             RefreshButtons();
         }
 
-        private IEnumerator ChangeRoom(int index)
+        private IEnumerator ChangeRoom(int index, bool announce)
         {
             IsTransitioning = true;
             RefreshButtons();
@@ -239,6 +246,7 @@ namespace AtLightsEnd
             RestoreInspection();
             transition = null;
             RefreshButtons();
+            if (announce && !IsEndScreen) ArrowRoomEntered?.Invoke(ActiveRoomTitle);
         }
 
         private void ActivateOnly(int index)

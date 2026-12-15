@@ -3223,6 +3223,7 @@ MonoBehaviour:
   roomCamera: {fileID: 2030722119}
   rooms:
   - root: {fileID: 427665110}
+    displayName: Classroom
     background: {fileID: 673129835}
     firstVisitDialogue: {fileID: 11400000, guid: 3438f6886a06e384ebcaae15d10dc042, type: 2}
     openingDialogue: {fileID: 0}
@@ -3231,6 +3232,7 @@ MonoBehaviour:
     progressGroup: 0
     isEndScreen: 0
   - root: {fileID: 939327848}
+    displayName: Cafeteria (Left)
     background: {fileID: 1160956217}
     firstVisitDialogue: {fileID: 0}
     openingDialogue: {fileID: 0}
@@ -3239,6 +3241,7 @@ MonoBehaviour:
     progressGroup: 0
     isEndScreen: 0
   - root: {fileID: 1353499843}
+    displayName: Cafeteria (Right)
     background: {fileID: 388301125}
     firstVisitDialogue: {fileID: 0}
     openingDialogue: {fileID: 0}
@@ -3248,6 +3251,7 @@ MonoBehaviour:
     isEndScreen: 0
   openingRooms:
   - root: {fileID: 1521691724}
+    displayName: Classroom
     background: {fileID: 1821337540}
     firstVisitDialogue: {fileID: 0}
     openingDialogue: {fileID: 82373645}
@@ -3257,6 +3261,7 @@ MonoBehaviour:
     isEndScreen: 0
   dayTwoRooms:
   - root: {fileID: 775392219}
+    displayName: Classroom
     background: {fileID: 534514591}
     firstVisitDialogue: {fileID: 0}
     openingDialogue: {fileID: 0}
@@ -3265,6 +3270,7 @@ MonoBehaviour:
     progressGroup: 0
     isEndScreen: 0
   - root: {fileID: 184901339}
+    displayName: Cafeteria (Left)
     background: {fileID: 238297560}
     firstVisitDialogue: {fileID: 0}
     openingDialogue: {fileID: 0}
@@ -3273,6 +3279,7 @@ MonoBehaviour:
     progressGroup: 0
     isEndScreen: 0
   - root: {fileID: 1747434846}
+    displayName: Cafeteria (Right)
     background: {fileID: 1461937246}
     firstVisitDialogue: {fileID: 0}
     openingDialogue: {fileID: 0}
@@ -3282,6 +3289,7 @@ MonoBehaviour:
     isEndScreen: 0
   dayThreeRooms:
   - root: {fileID: 366144483}
+    displayName: Classroom
     background: {fileID: 1027492467}
     firstVisitDialogue: {fileID: 0}
     openingDialogue: {fileID: 0}
@@ -3290,6 +3298,7 @@ MonoBehaviour:
     progressGroup: 0
     isEndScreen: 0
   - root: {fileID: 1524050388}
+    displayName: Cafeteria
     background: {fileID: 996108970}
     firstVisitDialogue: {fileID: 0}
     openingDialogue: {fileID: 0}

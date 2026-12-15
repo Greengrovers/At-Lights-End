@@ -123,7 +123,7 @@ namespace AtLightsEnd
                 if (conversation != hintThought)
                 {
                     PlayerSession.CompleteDialogue(conversation);
-                    if (conversation.hintDialog && PlayerSession.RecordHint(conversation.hintText))
+                    if (conversation.RecordHints())
                     {
                         ShowHintThought();
                         return;

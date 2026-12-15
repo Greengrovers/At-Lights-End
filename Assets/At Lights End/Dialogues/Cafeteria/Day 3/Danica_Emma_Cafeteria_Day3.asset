@@ -13,7 +13,8 @@ MonoBehaviour:
   m_Name: Danica_Emma_Cafeteria_Day3
   m_EditorClassIdentifier: Assembly-CSharp::AtLightsEnd.DialogueAsset
   hintDialog: 1
-  hintText: There's a weird smell in the hallway of the second floor.
+  hintNotes:
+  - There's a weird smell in the hallway of the second floor.
   hasPortraitLayout: 0
   portraitLayout:
     twoPersonLeft:

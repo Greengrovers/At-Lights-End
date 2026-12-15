@@ -14,6 +14,7 @@ namespace AtLightsEnd
         }
         private static readonly List<InventoryEntry> inventory = new List<InventoryEntry>();
         private static readonly List<string> notebookHints = new List<string>();
+        private static int readNotebookHintCount;
         private static readonly HashSet<DialogueAsset> completedDialogues = new HashSet<DialogueAsset>();
         private static readonly HashSet<string> collected = new HashSet<string>();
         private static readonly HashSet<string> visited = new HashSet<string>();
@@ -27,6 +28,8 @@ namespace AtLightsEnd
         public static int RoomVisits(string id) => roomVisits.TryGetValue(id, out int count) ? count : 0;
         public static IReadOnlyList<InventoryEntry> Inventory => inventory;
         public static IReadOnlyList<string> NotebookHints => notebookHints;
+        internal static bool HasUnreadNotes => notebookHints.Count > readNotebookHintCount;
+        internal static void MarkNotesRead() => readNotebookHintCount = notebookHints.Count;
         public static string PlayerName { get; private set; } = "";
         public static bool HasPlayerName => !string.IsNullOrWhiteSpace(PlayerName);
         public static bool IsNight { get; internal set; }
@@ -47,6 +50,7 @@ namespace AtLightsEnd
         {
             inventory.Clear(); collected.Clear(); visited.Clear();
             notebookHints.Clear();
+            readNotebookHintCount = 0;
             EquipmentButtonSprite = null;
             RevealButtonSprite = null;
             completedDialogues.Clear();

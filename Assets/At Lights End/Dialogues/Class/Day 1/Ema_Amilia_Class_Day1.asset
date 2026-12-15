@@ -13,7 +13,8 @@ MonoBehaviour:
   m_Name: Ema_Amilia_Class_Day1
   m_EditorClassIdentifier: Assembly-CSharp::AtLightsEnd.DialogueAsset
   hintDialog: 1
-  hintText: 'Bradley. The biggest bully in school. '
+  hintNotes:
+  - 'Bradley. The biggest bully in school. '
   hasPortraitLayout: 1
   portraitLayout:
     twoPersonLeft:
