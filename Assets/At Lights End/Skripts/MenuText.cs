@@ -25,9 +25,16 @@ namespace AtLightsEnd
         public string equipmentButton = "Ghost Hunting Equipment";
         public string equipmentTitle = "Ghost Hunting Equipment";
         [TextArea] public string emptyInventory = "No equipment yet.\nPick up items in the room.";
-        [TextArea] public string inspectInstructions = "Select an item to inspect it. Press Esc to return it to your inventory.";
+        [TextArea] public string inspectInstructions = "Select an item to inspect it. Press I to return it to your bag.";
+        [TextArea] public string firstPickupHelp = "Press I to put it in your bag. Drag to inspect.";
         [Tooltip("Use {itemName} to insert the name of the item.")]
-        public string itemAddedMessage = "{itemName} added to inventory";
+        public string itemAddedMessage = "{itemName} put to bag";
+
+        [Header("Pause Menu")]
+        public string pauseTitle = "Paused";
+        public string resume = "Resume";
+        public string settings = "Settings";
+        public string mainMenu = "Main Menu";
 
         private static MenuText defaults;
 

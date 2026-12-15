@@ -6,6 +6,9 @@ EditorBuildSettings:
   serializedVersion: 2
   m_Scenes:
   - enabled: 1
+    path: Assets/At Lights End/Scenes/Main Menu.unity
+    guid: 0af24444472194c469f96b4f247ade7d
+  - enabled: 1
     path: Assets/At Lights End/Scenes/Shool Day.unity
     guid: 2370553f3af329a468935c62e74826d0
   - enabled: 1

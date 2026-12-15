@@ -1,15 +1,18 @@
 using TMPro;
 using UnityEngine;
+using UnityEngine.SceneManagement;
 #if ENABLE_INPUT_SYSTEM
 using UnityEngine.InputSystem;
 #endif
 
 namespace AtLightsEnd
 {
+    [DefaultExecutionOrder(-100)]
     public sealed class SessionUI : MonoBehaviour
     {
         [SerializeField] private GameSceneContext context;
         [SerializeField] private MenuText menuText;
+        [SerializeField] private MainMenuSettings settingsPrefab;
         [SerializeField] private TMP_FontAsset font;
         [SerializeField] private SpriteRenderer equipmentButtonArt;
         [SerializeField] private Sprite equipmentButtonSprite;
@@ -28,6 +31,8 @@ namespace AtLightsEnd
 
         private static readonly Vector2 PaperSize = new Vector2(760, 890);
         private static readonly Color Ink = new Color(0.20f, 0.16f, 0.15f);
+        private static readonly Color NoticePaper = new Color32(233, 209, 216, 240);
+        private static readonly Color NoticeInk = new Color32(67, 94, 74, 255);
         private RectTransform paper;
         private GameObject nameForm, profile;
         private CanvasGroup profileFade;
@@ -49,7 +54,12 @@ namespace AtLightsEnd
         private CanvasGroup roomTitleGroup;
         private float roomTitleUntil;
         private TMP_Text itemAddedText;
+        private GameObject pickupHelpPanel;
+        private InspectableObject guidedPickup;
         private float itemAddedUntil;
+        private GameObject pausePanel;
+        private MainMenuSettings pauseSettings;
+        private float timeScaleBeforePause;
         private UnityEngine.UI.Button inventoryButton, timeButton, confirmButton;
         private Sprite equipmentHudSprite;
         private TMP_InputField nameInput;
@@ -76,7 +86,8 @@ namespace AtLightsEnd
             equipmentCanvas.overrideSorting = true;
             equipmentCanvas.sortingOrder = DialogueView.SortingOrder - 1;
             equipmentLayer.gameObject.AddComponent<UnityEngine.UI.GraphicRaycaster>();
-            inventoryButton = Button("Equipment Button", equipmentLayer, Labels.equipmentButton, new Vector2(0.02f, 0.025f), new Vector2(0.27f, 0.095f), OpenInventory);
+            inventoryButton = CreateEquipmentButton(equipmentLayer);
+            inventoryButton.onClick.AddListener(OpenInventory);
             if (equipmentButtonArt != null && equipmentButtonArt.sprite != null)
                 PlayerSession.EquipmentButtonSprite = equipmentButtonArt.sprite;
             Sprite equipmentArt = PlayerSession.EquipmentButtonSprite;
@@ -90,8 +101,10 @@ namespace AtLightsEnd
             BuildInventory();
             BuildNotebook();
             BuildNamePrompt();
-            BuildItemAddedNotice();
+            itemAddedText = BuildItemNotice("Item Added Notice", "", 0.81f);
+            pickupHelpPanel = BuildItemNotice("First Pickup Help", Labels.firstPickupHelp, 0.07f).transform.parent.gameObject;
             BuildRoomTitle();
+            BuildPauseMenu();
             if (context.Navigation != null) context.Navigation.ArrowRoomEntered += ShowRoomTitle;
             inventoryPanel.SetActive(false);
             namePanel.SetActive(!PlayerSession.HasPlayerName);
@@ -103,7 +116,8 @@ namespace AtLightsEnd
         private void Start() { if (NamePromptVisible) nameInput.ActivateInputField(); }
         private void Update()
         {
-            bool ready = context != null && context.CanExplore && !PlayerSession.InventoryOpen && !PlayerSession.NotebookOpen;
+            HandlePauseInput();
+            bool ready = context != null && context.CanExplore && !PlayerSession.InventoryOpen && !PlayerSession.NotebookOpen && !PlayerSession.PauseMenuOpen;
             timeButton.gameObject.SetActive(context.CanSwitchTime);
             notebookButton.gameObject.SetActive(ready);
             notebookBadge.SetActive(ready && PlayerSession.HasUnreadNotes);
@@ -113,16 +127,8 @@ namespace AtLightsEnd
             if (NamePromptVisible) UpdatePaperZoom();
             if (itemAddedText.transform.parent.gameObject.activeSelf && (context.IsEndScreen || Time.unscaledTime >= itemAddedUntil))
                 itemAddedText.transform.parent.gameObject.SetActive(false);
+            UpdatePickupHelp();
             if (InventoryVisible && (!context.IsNight || !context.CanExplore)) CloseInventory();
-#if ENABLE_INPUT_SYSTEM
-            bool escape = Keyboard.current != null && Keyboard.current.escapeKey.wasPressedThisFrame;
-#elif ENABLE_LEGACY_INPUT_MANAGER
-            bool escape = Input.GetKeyDown(KeyCode.Escape);
-#else
-            bool escape = false;
-#endif
-            if (escape && InventoryVisible) CloseInventory();
-            if (escape && PlayerSession.NotebookOpen) CloseNotebook();
             if (InventoryVisible)
             {
                 float width = scroll.viewport.rect.width;
@@ -260,26 +266,39 @@ namespace AtLightsEnd
         private void FinishIntro()
         {
             if (!NamePromptVisible || reveal < 1f || !PlayerSession.SetPlayerName(pendingName)) return;
-            if (introAudio != null) introAudio.PlayOneShot(schoolBell);
+            if (introAudio != null) introAudio.PlayOneShot(schoolBell, MainMenuSettings.SoundEffectsVolume);
             namePanel.SetActive(false);
             UnityEngine.EventSystems.EventSystem.current?.SetSelectedGameObject(null);
         }
 
-        private void BuildItemAddedNotice()
+        private TMP_Text BuildItemNotice(string name, string message, float bottom)
         {
-            var panel = Image("Item Added Notice", canvas, new Vector2(0.26f, 0.88f), new Vector2(0.74f, 0.96f),
-                new Color(0.08f, 0.13f, 0.20f, 0.96f));
+            var panel = Image(name, canvas, new Vector2(0.26f, bottom), new Vector2(0.74f, bottom + 0.08f), NoticePaper);
             panel.raycastTarget = false;
-            itemAddedText = Text("Message", panel.transform, "", new Vector2(0.04f, 0.08f), new Vector2(0.96f, 0.92f), 30);
-            itemAddedText.enableAutoSizing = true;
-            itemAddedText.fontSizeMin = 17;
-            itemAddedText.fontSizeMax = 30;
-            itemAddedText.richText = false;
+            TMP_Text text = Text("Message", panel.transform, message, new Vector2(0.04f, 0.08f), new Vector2(0.96f, 0.92f), 30);
+            text.color = NoticeInk;
+            text.enableAutoSizing = true;
+            text.fontSizeMin = 17;
+            text.fontSizeMax = 30;
+            text.richText = false;
             panel.gameObject.SetActive(false);
+            return text;
+        }
+
+        private void UpdatePickupHelp()
+        {
+            if (context.IsNight && !PlayerSession.HasSeenPickupHelp && !PlayerSession.BlocksWorldInput)
+            {
+                guidedPickup = context.PickupBeingInspected;
+                PlayerSession.HasSeenPickupHelp = guidedPickup != null;
+            }
+            pickupHelpPanel.SetActive(guidedPickup != null && !PlayerSession.BlocksWorldInput &&
+                guidedPickup == context.PickupBeingInspected);
         }
 
         private void ShowItemAddedNotice(InventoryItem item)
         {
+            pickupHelpPanel.SetActive(false);
             string itemName = string.IsNullOrWhiteSpace(item.displayName) ? item.name : item.displayName;
             itemAddedText.text = (Labels.itemAddedMessage ?? "").Replace("{itemName}", itemName);
             itemAddedUntil = Time.unscaledTime + 2f;
@@ -289,12 +308,12 @@ namespace AtLightsEnd
         private void BuildRoomTitle()
         {
             var panel = Image("Room Arrival", canvas, new Vector2(0.30f, 0.90f), new Vector2(0.70f, 0.97f),
-                new Color32(233, 209, 216, 240));
+                NoticePaper);
             panel.raycastTarget = false;
             roomTitleGroup = panel.gameObject.AddComponent<CanvasGroup>();
             roomTitleGroup.blocksRaycasts = false;
             roomTitle = Text("Room Title", panel.transform, "", new Vector2(0.04f, 0.05f), new Vector2(0.96f, 0.95f), 38);
-            roomTitle.color = new Color32(67, 94, 74, 255);
+            roomTitle.color = NoticeInk;
             roomTitle.enableAutoSizing = true;
             roomTitle.fontSizeMin = 22f;
             roomTitle.fontSizeMax = 38f;
@@ -315,6 +334,87 @@ namespace AtLightsEnd
             float remaining = roomTitleUntil - Time.unscaledTime;
             roomTitleGroup.gameObject.SetActive(remaining > 0f && roomTitle.text.Length > 0);
             roomTitleGroup.alpha = Mathf.Clamp01(remaining / 0.4f);
+        }
+
+        private void BuildPauseMenu()
+        {
+            pausePanel = Image("Pause Menu", canvas, Vector2.zero, Vector2.one, new Color(0.06f, 0.05f, 0.07f, 0.90f)).gameObject;
+            Text("Title", pausePanel.transform, Labels.pauseTitle, new Vector2(0.28f, 0.67f), new Vector2(0.72f, 0.78f), 50);
+            AddPauseButton("Resume", Labels.resume, 0.57f, ResumeGame);
+            if (settingsPrefab != null) AddPauseButton("Settings", Labels.settings, 0.45f, OpenPauseSettings);
+            AddPauseButton("Main Menu", Labels.mainMenu, 0.33f, ReturnToMainMenu);
+            pausePanel.SetActive(false);
+        }
+
+        private void AddPauseButton(string name, string label, float bottom, UnityEngine.Events.UnityAction action)
+        {
+            var button = Button(name, pausePanel.transform, label, new Vector2(0.36f, bottom), new Vector2(0.64f, bottom + 0.085f), action);
+            button.targetGraphic.color = NoticePaper;
+            var text = button.GetComponentInChildren<TMP_Text>();
+            text.color = NoticeInk;
+            text.fontSize = 38f;
+        }
+
+        private void HandlePauseInput()
+        {
+#if ENABLE_INPUT_SYSTEM
+            bool escape = Keyboard.current != null && Keyboard.current.escapeKey.wasPressedThisFrame;
+#elif ENABLE_LEGACY_INPUT_MANAGER
+            bool escape = Input.GetKeyDown(KeyCode.Escape);
+#else
+            bool escape = false;
+#endif
+            if (!escape) return;
+            if (pauseSettings != null && pauseSettings.gameObject.activeSelf)
+            {
+                pauseSettings.OnBackButtonPressed();
+                return;
+            }
+            if (PlayerSession.PauseMenuOpen)
+            {
+                ResumeGame();
+                return;
+            }
+            if (NamePromptVisible || !PlayerSession.HasPlayerName || PlayerSession.IsLoading ||
+                PlayerSession.CinematicPlaying || (context.Navigation != null && context.Navigation.IsTransitioning)) return;
+            timeScaleBeforePause = Time.timeScale;
+            PlayerSession.PauseMenuOpen = true;
+            Time.timeScale = 0f;
+            UnityEngine.EventSystems.EventSystem.current?.SetSelectedGameObject(null);
+            ShowPausePanel();
+        }
+
+        private void ShowPausePanel() => pausePanel.SetActive(true);
+
+        private void ResumeGame()
+        {
+            Time.timeScale = timeScaleBeforePause;
+            PlayerSession.PauseMenuOpen = false;
+            if (pausePanel != null) pausePanel.SetActive(false);
+        }
+
+        private void OpenPauseSettings()
+        {
+            if (pauseSettings == null)
+            {
+                pauseSettings = Instantiate(settingsPrefab);
+                pauseSettings.GetComponent<Canvas>().sortingOrder = 600;
+                pauseSettings.Closed += ShowPausePanel;
+            }
+            pausePanel.SetActive(false);
+            pauseSettings.gameObject.SetActive(true);
+        }
+
+        private void ReturnToMainMenu()
+        {
+            if (!Application.CanStreamedLevelBeLoaded(MainMenu.ScenePath))
+            {
+                Debug.LogError("The main menu is missing from the build scene list.", this);
+                return;
+            }
+            PlayerSession.IsLoading = true;
+            ResumeGame();
+            SceneManager.LoadScene(MainMenu.ScenePath, LoadSceneMode.Single);
         }
 
         private void BuildNotebook()
@@ -448,6 +548,7 @@ namespace AtLightsEnd
         }
         private void OnDestroy()
         {
+            if (PlayerSession.PauseMenuOpen) ResumeGame();
             if (context != null && context.Navigation != null) context.Navigation.ArrowRoomEntered -= ShowRoomTitle;
             if (equipmentHudSprite != null) Destroy(equipmentHudSprite);
             if (notebookBadgeSprite != null)
@@ -468,13 +569,7 @@ namespace AtLightsEnd
                 return;
             }
             CloseInventory();
-            if (!context.InspectInventoryItem(item, () => StartCoroutine(ReturnAfterEscape()))) OpenInventory();
-        }
-        private System.Collections.IEnumerator ReturnAfterEscape()
-        {
-            // Wait until the Escape press has passed through this frame's UI Update.
-            yield return null;
-            OpenInventory();
+            if (!context.InspectInventoryItem(item, OpenInventory)) OpenInventory();
         }
         private RectTransform Rect(string name, Transform parent, Vector2 min, Vector2 max)
         {
@@ -488,7 +583,8 @@ namespace AtLightsEnd
         private TextMeshProUGUI Text(string name, Transform parent, string value, Vector2 min, Vector2 max, float size)
         {
             var text = Rect(name, parent, min, max).gameObject.AddComponent<TextMeshProUGUI>();
-            text.font = font; text.fontSize = size; text.text = value; text.color = Color.white;
+            text.font = font != null ? font : TMP_Settings.defaultFontAsset;
+            text.fontSize = size; text.text = value; text.color = Color.white;
             text.alignment = TextAlignmentOptions.Center; text.raycastTarget = false; return text;
         }
         private UnityEngine.UI.Button Button(string name, Transform parent, string value, Vector2 min, Vector2 max, UnityEngine.Events.UnityAction action)
@@ -496,11 +592,16 @@ namespace AtLightsEnd
             var image = Image(name, parent, min, max, new Color(0.17f, 0.32f, 0.48f, 1));
             var button = image.gameObject.AddComponent<UnityEngine.UI.Button>(); button.targetGraphic = image;
             var nav = button.navigation; nav.mode = UnityEngine.UI.Navigation.Mode.None; button.navigation = nav;
-            button.onClick.AddListener(action); Text("Label", image.transform, value, new Vector2(0.04f, 0.08f), new Vector2(0.96f, 0.92f), 26);
+            button.onClick.AddListener(GameAudio.PlayClick);
+            if (action != null) button.onClick.AddListener(action);
+            Text("Label", image.transform, value, new Vector2(0.04f, 0.08f), new Vector2(0.96f, 0.92f), 26);
             return button;
         }
 
-        internal static Sprite CreateHudSprite(Sprite source)
+        public UnityEngine.UI.Button CreateEquipmentButton(Transform parent) =>
+            Button("Equipment Button", parent, Labels.equipmentButton, new Vector2(0.02f, 0.025f), new Vector2(0.27f, 0.095f), null);
+
+        public static Sprite CreateHudSprite(Sprite source)
         {
             if (source == null || source.packed) return null;
 
@@ -510,7 +611,7 @@ namespace AtLightsEnd
                 0, SpriteMeshType.FullRect);
         }
 
-        internal static void ApplySpriteButton(UnityEngine.UI.Button button, Sprite sprite, HudButtonLayout layout, bool rightAligned)
+        public static void ApplySpriteButton(UnityEngine.UI.Button button, Sprite sprite, HudButtonLayout layout, bool rightAligned)
         {
             if (sprite == null || !(button.targetGraphic is UnityEngine.UI.Image image)) return;
             image.enabled = true;

@@ -25,5 +25,10 @@ MonoBehaviour:
   equipmentButton: Ghost Hunting Equipment
   equipmentTitle: Ghost Hunting Equipment
   emptyInventory: "No equipment yet.\nPick up items in the room."
-  inspectInstructions: Select an item to inspect it. Press Esc to return it to your inventory.
-  itemAddedMessage: "{itemName} added to inventory"
+  inspectInstructions: Select an item to inspect it. Press I to return it to your bag.
+  firstPickupHelp: Press I to put it in your bag. Drag to inspect.
+  itemAddedMessage: "{itemName} put to bag"
+  pauseTitle: Paused
+  resume: Resume
+  settings: Settings
+  mainMenu: Main Menu

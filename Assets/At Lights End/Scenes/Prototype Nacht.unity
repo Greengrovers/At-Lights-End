@@ -2026,6 +2026,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::AtLightsEnd.SessionUI
   context: {fileID: 782020911}
   menuText: {fileID: 11400000, guid: 30fa8934c20d49128f908ccd1e625827, type: 2}
+  settingsPrefab: {fileID: 628170937978546064, guid: 508703cf6f35f4dee88d0786d4d1d0ad, type: 3}
   font: {fileID: 0}
   equipmentButtonArt: {fileID: 0}
   equipmentButtonSprite: {fileID: -103624966313906768, guid: a625dcf6e787d7f45b9323526ccb1eca, type: 3}
@@ -3305,6 +3306,7 @@ MonoBehaviour:
     progressGroup: 2
     isEndScreen: 0
   - root: {fileID: 2144000710}
+    displayName: 
     background: {fileID: 2144000712}
     firstVisitDialogue: {fileID: 0}
     openingDialogue: {fileID: 0}
@@ -5153,7 +5155,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 1, y: 0}
   m_AnchorMax: {x: 1, y: 0}
-  m_AnchoredPosition: {x: -28, y: 28}
+  m_AnchoredPosition: {x: -60.1, y: 28}
   m_SizeDelta: {x: 200, y: 72}
   m_Pivot: {x: 1, y: 0}
 --- !u!114 &1550149370

@@ -4963,6 +4963,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 1ec24ed5b7442ab48ad0ffc810f11506, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::AtLightsEnd.SessionUI
+  settingsPrefab: {fileID: 628170937978546064, guid: 508703cf6f35f4dee88d0786d4d1d0ad, type: 3}
   context: {fileID: 782020911}
   menuText: {fileID: 0}
   font: {fileID: 0}

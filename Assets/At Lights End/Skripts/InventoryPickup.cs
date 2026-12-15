@@ -34,6 +34,7 @@ namespace AtLightsEnd
             var context = GameSceneContext.Current;
             if (context == null || !context.CanExplore) return false;
             if (!PlayerSession.Collect(item, quantity, SessionId)) return false;
+            GameAudio.PlayBag();
             gameObject.SetActive(false);
             return true;
         }

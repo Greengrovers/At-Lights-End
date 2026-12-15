@@ -22,6 +22,9 @@ namespace AtLightsEnd
 
         public InspectableObject CurrentObject { get; private set; }
         public bool IsInspecting => CurrentObject != null;
+        internal InspectableObject PickupBeingInspected => !inventoryPreview && CurrentObject != null &&
+            CurrentObject.TryGetComponent(out InventoryPickup pickup) && pickup.CountsForProgress && !pickup.IsCollected
+            ? CurrentObject : null;
 
         private Transform originalParent;
         private Vector3 originalLocalPosition, originalLocalScale;
@@ -61,18 +64,18 @@ namespace AtLightsEnd
         {
             if (inspectionRig != null && CurrentObject == null) EndInspection();
             if (inspectionCamera == null) { EndInspection(); return; }
-            ReadInput(out Vector2 pointer, out bool pressed, out bool held, out bool escape);
-            ProcessInput(pointer, pressed, held, escape);
+            ReadInput(out Vector2 pointer, out bool pressed, out bool held, out bool bag);
+            ProcessInput(pointer, pressed, held, bag);
         }
 
-        private void ProcessInput(Vector2 pointer, bool pressed, bool held, bool escape)
+        private void ProcessInput(Vector2 pointer, bool pressed, bool held, bool bag)
         {
-            if (PlayerSession.BlocksWorldInput) return;
+            if (PlayerSession.BlocksWorldInput) { dragging = false; return; }
             // Screen-space navigation must never click through to a scene prop.
             if (pressed && IsPointerOverUI(pointer)) pressed = false;
             if (IsInspecting)
             {
-                if (escape) { FinishInspection(true); return; }
+                if (bag) { FinishInspection(true); return; }
                 if (pressed) { dragging = true; previousPointer = pointer; }
                 if (!held) dragging = false;
                 if (dragging && CurrentObject.AllowRotation)
@@ -253,7 +256,11 @@ namespace AtLightsEnd
             if (preview)
             {
                 if (target != null) Destroy(target.gameObject);
-                if (confirmed) onReturn?.Invoke();
+                if (confirmed)
+                {
+                    GameAudio.PlayBag();
+                    onReturn?.Invoke();
+                }
             }
             else if (confirmed && target != null && PlayerSession.IsNight)
             {
@@ -264,22 +271,22 @@ namespace AtLightsEnd
 
         private void OnDisable() => EndInspection();
 
-        private static void ReadInput(out Vector2 pointer, out bool pressed, out bool held, out bool escape)
+        private static void ReadInput(out Vector2 pointer, out bool pressed, out bool held, out bool bag)
         {
 #if ENABLE_INPUT_SYSTEM
             Mouse mouse = Mouse.current;
             pointer = mouse != null ? mouse.position.ReadValue() : Vector2.zero;
             pressed = mouse != null && mouse.leftButton.wasPressedThisFrame;
             held = mouse != null && mouse.leftButton.isPressed;
-            escape = Keyboard.current != null && Keyboard.current.escapeKey.wasPressedThisFrame;
+            bag = Keyboard.current != null && Keyboard.current.iKey.wasPressedThisFrame;
 #elif ENABLE_LEGACY_INPUT_MANAGER
             pointer = Input.mousePosition;
             pressed = Input.GetMouseButtonDown(0);
             held = Input.GetMouseButton(0);
-            escape = Input.GetKeyDown(KeyCode.Escape);
+            bag = Input.GetKeyDown(KeyCode.I);
 #else
             pointer = Vector2.zero;
-            pressed = held = escape = false;
+            pressed = held = bag = false;
 #endif
         }
     }

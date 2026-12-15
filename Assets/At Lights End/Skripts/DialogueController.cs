@@ -43,11 +43,11 @@ namespace AtLightsEnd
         private void Update()
         {
             if (PlayerSession.BlocksWorldInput) return;
-            ReadInput(out Vector2 pointer, out bool clicked, out bool next, out bool close);
+            ReadInput(out Vector2 pointer, out bool clicked, out bool next);
             if (IsOpen)
             {
                 if (requiresActor && (actor == null || !actor.isActiveAndEnabled)) { End(); return; }
-                if (close) End(); else if (next) Advance();
+                if (next) Advance();
                 return;
             }
             if (GameSceneContext.Current != null && GameSceneContext.Current.IsOpening) return;
@@ -203,18 +203,17 @@ namespace AtLightsEnd
         {
             if (hintThought != null) Destroy(hintThought);
         }
-        private static void ReadInput(out Vector2 position, out bool click, out bool next, out bool close)
+        private static void ReadInput(out Vector2 position, out bool click, out bool next)
         {
 #if ENABLE_INPUT_SYSTEM
             position = Mouse.current != null ? Mouse.current.position.ReadValue() : Vector2.zero;
             click = Mouse.current != null && Mouse.current.leftButton.wasPressedThisFrame;
             next = Keyboard.current != null && (Keyboard.current.spaceKey.wasPressedThisFrame || Keyboard.current.enterKey.wasPressedThisFrame);
-            close = Keyboard.current != null && Keyboard.current.escapeKey.wasPressedThisFrame;
 #elif ENABLE_LEGACY_INPUT_MANAGER
             position = Input.mousePosition; click = Input.GetMouseButtonDown(0);
-            next = Input.GetKeyDown(KeyCode.Space) || Input.GetKeyDown(KeyCode.Return); close = Input.GetKeyDown(KeyCode.Escape);
+            next = Input.GetKeyDown(KeyCode.Space) || Input.GetKeyDown(KeyCode.Return);
 #else
-            position = Vector2.zero; click = next = close = false;
+            position = Vector2.zero; click = next = false;
 #endif
         }
     }

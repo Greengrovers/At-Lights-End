@@ -69,6 +69,7 @@ namespace AtLightsEnd
                         }
                         revealLayoutApplied = true;
                     }
+                    hintButton.onClick.AddListener(GameAudio.PlayClick);
                     hintButton.onClick.AddListener(RequestHint);
                 }
             }
@@ -76,6 +77,7 @@ namespace AtLightsEnd
             {
                 if (menuText != null && closeButton.GetComponentInChildren<TMPro.TMP_Text>(true) is TMPro.TMP_Text caption)
                     caption.text = menuText.closeHint;
+                closeButton.onClick.AddListener(GameAudio.PlayClick);
                 closeButton.onClick.AddListener(CloseDialogue);
             }
         }
@@ -175,8 +177,16 @@ namespace AtLightsEnd
 
         private void OnDisable()
         {
-            if (hintButton != null) hintButton.onClick.RemoveListener(RequestHint);
-            if (closeButton != null) closeButton.onClick.RemoveListener(CloseDialogue);
+            if (hintButton != null)
+            {
+                hintButton.onClick.RemoveListener(GameAudio.PlayClick);
+                hintButton.onClick.RemoveListener(RequestHint);
+            }
+            if (closeButton != null)
+            {
+                closeButton.onClick.RemoveListener(GameAudio.PlayClick);
+                closeButton.onClick.RemoveListener(CloseDialogue);
+            }
             CloseDialogue();
             ClearOutline();
         }

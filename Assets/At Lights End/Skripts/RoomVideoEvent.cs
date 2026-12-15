@@ -43,7 +43,7 @@ namespace AtLightsEnd
             player.loopPointReached += OnVideoFinished;
             audioSource = gameObject.AddComponent<AudioSource>();
             audioSource.playOnAwake = false; audioSource.loop = false;
-            audioSource.spatialBlend = 0; audioSource.volume = volume; audioSource.clip = sound;
+            audioSource.spatialBlend = 0; audioSource.clip = sound;
 
             overlay = new GameObject("Video Event Overlay", typeof(RectTransform), typeof(Canvas), typeof(UnityEngine.UI.GraphicRaycaster));
             overlay.transform.SetParent(transform, false);
@@ -106,7 +106,11 @@ namespace AtLightsEnd
             if (!firstFrame || failed) { Finish(false); yield break; }
             // Start the separate thunder on the first decoded video frame, not during preparation.
             overlay.SetActive(true);
-            if (sound != null) audioSource.Play();
+            if (sound != null)
+            {
+                audioSource.volume = volume * MainMenuSettings.SoundEffectsVolume;
+                audioSource.Play();
+            }
             PlayerSession.MarkVisited(VisitKey);
             deadline = Time.realtimeSinceStartup + Mathf.Max(10f, (float)player.length + 5f);
             while (!finished && !failed && Time.realtimeSinceStartup < deadline) yield return null;

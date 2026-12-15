@@ -37,16 +37,18 @@ namespace AtLightsEnd
         internal static Sprite EquipmentButtonSprite { get; set; }
         internal static Sprite RevealButtonSprite { get; set; }
         public static bool NotebookOpen { get; internal set; }
+        internal static bool PauseMenuOpen { get; set; }
+        internal static bool HasSeenPickupHelp { get; set; }
         public static bool IsLoading { get; internal set; }
         public static bool CinematicPlaying { get; internal set; }
         public static bool OpeningComplete { get; internal set; }
         public static int Day { get; private set; } = 1;
-        public static bool BlocksWorldInput => !HasPlayerName || InventoryOpen || NotebookOpen || IsLoading || CinematicPlaying;
+        public static bool BlocksWorldInput => !HasPlayerName || InventoryOpen || NotebookOpen || PauseMenuOpen || IsLoading || CinematicPlaying;
         public static event Action InventoryChanged;
         public static event Action<InventoryItem> ItemAdded;
 
         [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
-        private static void ResetRun()
+        internal static void ResetRun()
         {
             inventory.Clear(); collected.Clear(); visited.Clear();
             notebookHints.Clear();
@@ -59,6 +61,8 @@ namespace AtLightsEnd
             PlayerName = ""; IsNight = InventoryOpen = IsLoading = false;
             CinematicPlaying = false;
             NotebookOpen = false;
+            PauseMenuOpen = false;
+            HasSeenPickupHelp = false;
             OpeningComplete = false;
             InventoryChanged = null;
             ItemAdded = null;

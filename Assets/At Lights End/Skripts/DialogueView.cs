@@ -5,7 +5,7 @@ namespace AtLightsEnd
 {
     public sealed class DialogueView : MonoBehaviour
     {
-        internal const int SortingOrder = 300;
+        public const int SortingOrder = 300;
         public static readonly Rect PaperBounds = UnityEngine.Rect.MinMaxRect(0.06f, 0.045f, 0.94f, 0.31f);
         public static readonly Rect NameTabBounds = UnityEngine.Rect.MinMaxRect(0.08f, PaperBounds.yMax, 0.32f, 0.36f);
         public static readonly Color NarratorPaperColor = new Color32(218, 206, 231, 255);
@@ -367,6 +367,7 @@ namespace AtLightsEnd
             var bg = Image(name, parent, min, max, new Color(0.45f, 0.36f, 0.35f, 1), true);
             var button = bg.gameObject.AddComponent<UnityEngine.UI.Button>(); button.targetGraphic = bg;
             var navigation = button.navigation; navigation.mode = UnityEngine.UI.Navigation.Mode.None; button.navigation = navigation;
+            button.onClick.AddListener(GameAudio.PlayClick);
             button.onClick.AddListener(action);
             var label = Text("Label", bg.transform, value, Vector2.zero, Vector2.one, 23, TextAlignmentOptions.Center); label.color = paperColor;
             return label;

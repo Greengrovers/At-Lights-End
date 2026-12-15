@@ -28,6 +28,7 @@ namespace AtLightsEnd.Editor
         private Label status;
         private Button showButton;
         private Button alignButton;
+        private Button hudButton;
         private Button stopButton;
         private AnimationModeDriver driver;
         private AnimationClip activate;
@@ -36,16 +37,35 @@ namespace AtLightsEnd.Editor
         private PreviewRoom activeRoom;
         private float lastAspect;
         private Color previewBackgroundColor;
+        private NightHudScenePreview hudPreview;
+        private SessionUI nightSession;
+        private HintController nightHint;
+        private bool placeHud;
 
         [MenuItem("Tools/At Lights End/Raumvorschau")]
         private static void Open() => GetWindow<RoomPreviewWindow>("Raumvorschau");
+
+        internal static void OpenForHud(Scene scene)
+        {
+            var window = GetWindow<RoomPreviewWindow>("Raumvorschau");
+            window.rootVisualElement.schedule.Execute(() =>
+            {
+                if (window.navigation == null || window.navigation.gameObject.scene != scene)
+                {
+                    var controller = FindInScene<RoomNavigationController>(scene);
+                    if (controller == null) return;
+                    window.rootVisualElement.Q<ObjectField>("room-navigation").value = controller;
+                }
+                window.StartHudPlacement();
+            });
+        }
 
         public void CreateGUI()
         {
             var root = rootVisualElement;
             root.style.paddingLeft = root.style.paddingRight = 8;
             root.style.paddingTop = 8;
-            var controller = new ObjectField("Raumnavigation") { objectType = typeof(RoomNavigationController) };
+            var controller = new ObjectField("Raumnavigation") { name = "room-navigation", objectType = typeof(RoomNavigationController) };
             root.Add(controller);
             roomPicker = new PopupField<string>("Raum", new List<string> { "–" }, 0);
             visitPicker = new PopupField<string>("Besuch", new List<string> { "Erster Besuch", "Späterer Besuch" }, 0);
@@ -53,9 +73,11 @@ namespace AtLightsEnd.Editor
             root.Add(visitPicker);
             showButton = new Button(ShowSelected) { text = "Im Game View anzeigen" };
             alignButton = new Button(AlignSceneView) { text = "Scene View für die Platzierung ausrichten" };
+            hudButton = new Button(StartHudPlacement) { text = "Nacht-HUD in Scene View platzieren" };
             stopButton = new Button(StopPreview) { text = "Vorschau beenden" };
             root.Add(showButton);
             root.Add(alignButton);
+            root.Add(hudButton);
             root.Add(stopButton);
             status = new Label();
             status.style.whiteSpace = WhiteSpace.Normal;
@@ -115,8 +137,17 @@ namespace AtLightsEnd.Editor
             roomCamera = null;
             rooms.Clear();
             var labels = new List<string>();
+            nightSession = null;
+            nightHint = null;
             if (navigation != null)
             {
+                var scene = navigation.gameObject.scene;
+                var context = FindInScene<GameSceneContext>(scene);
+                if (context != null && context.IsNight)
+                {
+                    nightSession = FindInScene<SessionUI>(scene);
+                    nightHint = FindInScene<HintController>(scene);
+                }
                 var data = new SerializedObject(navigation);
                 roomCamera = data.FindProperty("roomCamera").objectReferenceValue as Camera;
                 foreach (var (field, prefix) in new[]
@@ -146,6 +177,7 @@ namespace AtLightsEnd.Editor
             roomPicker.choices = labels.Count > 0 ? labels : new List<string> { "–" };
             roomPicker.index = 0;
             showButton.SetEnabled(rooms.Count > 0 && roomCamera != null);
+            hudButton.SetEnabled(nightSession != null && nightHint != null && roomCamera != null);
             status.text = roomCamera == null ? "Wähle eine Raumnavigation mit zugewiesener Kamera." : "";
         }
 
@@ -189,10 +221,12 @@ namespace AtLightsEnd.Editor
             try
             {
                 ApplyPreview();
-                status.text = "Aktiv. Das Game View zeigt den Raum mit der Spielkamera. Speichern oder Play beendet die Vorschau.";
+                status.text = hudPreview != null
+                    ? "Die Scene View zeigt das Bild der Spielkamera. Ziehe Hint oder Equipment direkt im Bild."
+                    : "Aktiv. Das Game View zeigt den Raum mit der Spielkamera. Speichern oder Play beendet die Vorschau.";
                 alignButton.SetEnabled(true);
                 stopButton.SetEnabled(true);
-                GetWindow(typeof(EditorWindow).Assembly.GetType("UnityEditor.GameView"));
+                if (!placeHud) GetWindow(typeof(EditorWindow).Assembly.GetType("UnityEditor.GameView"));
             }
             catch (Exception exception)
             {
@@ -211,8 +245,49 @@ namespace AtLightsEnd.Editor
 
         private static AnimationCurve Constant(float value) => AnimationCurve.Constant(0f, 1f, value);
 
+        private static T FindInScene<T>(Scene scene) where T : Component
+        {
+            foreach (var component in FindObjectsByType<T>(FindObjectsInactive.Include, FindObjectsSortMode.None))
+                if (component.gameObject.scene == scene) return component;
+            return null;
+        }
+
+        private void StartHudPlacement()
+        {
+            if (nightSession == null || nightHint == null || roomCamera == null || rooms.Count == 0)
+            {
+                status.text = "Öffne Prototype Nacht für die HUD-Platzierung.";
+                return;
+            }
+            if (roomPicker.index >= 0 && (rooms[roomPicker.index].IsEndScreen ||
+                (activeRoom == null && rooms[roomPicker.index].IsOpening)))
+            {
+                int firstNightRoom = rooms.FindIndex(room => !room.IsOpening && !room.IsEndScreen);
+                if (firstNightRoom >= 0) roomPicker.index = firstNightRoom;
+            }
+            placeHud = true;
+            ShowSelected();
+            if (hudPreview != null)
+            {
+                var view = SceneView.lastActiveSceneView ?? GetWindow<SceneView>();
+                hudPreview.ShowIn(view);
+                view.Focus();
+            }
+        }
+
         private void ApplyPreview()
         {
+            if (placeHud && !activeRoom.IsEndScreen && hudPreview == null)
+            {
+                hudPreview = new NightHudScenePreview(roomCamera, nightSession, nightHint);
+                var sceneView = SceneView.lastActiveSceneView;
+                if (sceneView != null) hudPreview.ShowIn(sceneView);
+            }
+            else if (activeRoom.IsEndScreen && hudPreview != null)
+            {
+                hudPreview.Dispose();
+                hudPreview = null;
+            }
             AnimationMode.BeginSampling();
             try
             {
@@ -220,8 +295,10 @@ namespace AtLightsEnd.Editor
                     if (room.Root != null && room.Root != activeRoom.Root) SampleActive(room.Root, false);
                 SampleActive(activeRoom.Root, true);
                 SampleCast();
+                if (hudPreview != null) SampleActive(hudPreview.OriginalHint, false);
 
                 navigation.CalculateFraming(activeRoom.Background, roomCamera, out var position, out float size);
+                hudPreview?.SetFraming(position, size);
                 Transform parent = roomCamera.transform.parent;
                 Vector3 local = parent == null ? position : parent.InverseTransformPoint(position);
                 frame.SetCurve("", typeof(Transform), "m_LocalPosition.x", Constant(local.x));
@@ -239,6 +316,7 @@ namespace AtLightsEnd.Editor
             {
                 AnimationMode.EndSampling();
             }
+            hudPreview?.Refresh();
             SceneView.RepaintAll();
             EditorApplication.QueuePlayerLoopUpdate();
         }
@@ -280,12 +358,16 @@ namespace AtLightsEnd.Editor
                 return;
             }
             if (Mathf.Abs(roomCamera.aspect - lastAspect) > 0.0001f) ApplyPreview();
+            else hudPreview?.Refresh();
         }
 
         private void StopPreview()
         {
             bool wasActive = activeRoom != null;
             activeRoom = null;
+            placeHud = false;
+            hudPreview?.Dispose();
+            hudPreview = null;
             if (driver != null && AnimationMode.InAnimationMode(driver)) AnimationMode.StopAnimationMode(driver);
             alignButton?.SetEnabled(false);
             stopButton?.SetEnabled(false);

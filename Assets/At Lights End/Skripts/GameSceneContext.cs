@@ -24,6 +24,7 @@ namespace AtLightsEnd
         public bool IsOpening => navigation != null && navigation.IsOpening;
         internal bool IsEndScreen => navigation != null && navigation.IsEndScreen;
         internal RoomNavigationController Navigation => navigation;
+        internal InspectableObject PickupBeingInspected => inspection != null ? inspection.PickupBeingInspected : null;
         private int startedOpeningRoom = -1;
         private HashSet<DialogueAsset> requiredHints;
         public bool CanExplore => !IsOpening && !IsEndScreen && PlayerSession.HasPlayerName && !PlayerSession.IsLoading && !PlayerSession.CinematicPlaying &&
@@ -63,6 +64,8 @@ namespace AtLightsEnd
             PlayerSession.InventoryOpen = false;
             PlayerSession.IsLoading = false;
         }
+        private void Start() => GameAudio.PlaySceneMusic(night && !IsOpening);
+
         public void EndInspection() { if (inspection != null) inspection.EndInspection(); }
         private void LateUpdate()
         {

@@ -72,8 +72,16 @@ namespace AtLightsEnd
 
         private void OnEnable()
         {
-            if (previousButton != null) previousButton.onClick.AddListener(PreviousRoom);
-            if (nextButton != null) nextButton.onClick.AddListener(NextRoom);
+            if (previousButton != null)
+            {
+                previousButton.onClick.AddListener(GameAudio.PlayClick);
+                previousButton.onClick.AddListener(PreviousRoom);
+            }
+            if (nextButton != null)
+            {
+                nextButton.onClick.AddListener(GameAudio.PlayClick);
+                nextButton.onClick.AddListener(NextRoom);
+            }
         }
 
         private void Start()
@@ -333,8 +341,16 @@ namespace AtLightsEnd
 
         private void OnDisable()
         {
-            if (previousButton != null) previousButton.onClick.RemoveListener(PreviousRoom);
-            if (nextButton != null) nextButton.onClick.RemoveListener(NextRoom);
+            if (previousButton != null)
+            {
+                previousButton.onClick.RemoveListener(GameAudio.PlayClick);
+                previousButton.onClick.RemoveListener(PreviousRoom);
+            }
+            if (nextButton != null)
+            {
+                nextButton.onClick.RemoveListener(GameAudio.PlayClick);
+                nextButton.onClick.RemoveListener(NextRoom);
+            }
             if (transition != null) StopCoroutine(transition);
             transition = null;
             IsTransitioning = false;
