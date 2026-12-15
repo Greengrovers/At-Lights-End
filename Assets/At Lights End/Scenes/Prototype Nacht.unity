@@ -2031,8 +2031,8 @@ MonoBehaviour:
   equipmentButtonArt: {fileID: 0}
   equipmentButtonSprite: {fileID: -103624966313906768, guid: a625dcf6e787d7f45b9323526ccb1eca, type: 3}
   equipmentButtonLayout:
-    distanceFromSide: 224
-    distanceFromBottom: 26
+    distanceFromSide: 253.38495
+    distanceFromBottom: 23.328552
     spriteSize: 184
     fontSize: 36
   introFont: {fileID: 0}
@@ -4677,8 +4677,8 @@ MonoBehaviour:
   revealButtonSprite: {fileID: 5673734703012523363, guid: 3313d291006286049aafbd02795011ba, type: 3}
   revealButtonArt: {fileID: 0}
   hintButtonLayout:
-    distanceFromSide: 224
-    distanceFromBottom: 26
+    distanceFromSide: 259.6819
+    distanceFromBottom: 17.794708
     spriteSize: 160
     fontSize: 36
   closeButton: {fileID: 239932099}
@@ -5155,7 +5155,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 1, y: 0}
   m_AnchorMax: {x: 1, y: 0}
-  m_AnchoredPosition: {x: -60.1, y: 28}
+  m_AnchoredPosition: {x: -59.1, y: 28}
   m_SizeDelta: {x: 200, y: 72}
   m_Pivot: {x: 1, y: 0}
 --- !u!114 &1550149370
