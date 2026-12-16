@@ -14,7 +14,9 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::AtLightsEnd.DialogueCharacter
   displayName: Danica
   isPlayerCharacter: 0
-  portrait: {fileID: 5634668308610568872, guid: 65ecf12af7dc781439b3f23491e7bb94, type: 3}
+  portrait: {fileID: -8105299538053192987, guid: c417d457b4348034da0df2486d015755, type: 3}
+  autoPortraitRegion: 1
+  closeUpBottomCrop: 0.3
   portraitRegion:
     serializedVersion: 2
     x: 0.275
