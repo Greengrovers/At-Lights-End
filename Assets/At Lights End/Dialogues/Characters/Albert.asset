@@ -14,7 +14,9 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::AtLightsEnd.DialogueCharacter
   displayName: Albert
   isPlayerCharacter: 0
-  portrait: {fileID: 7686246584731468894, guid: 0035fd1a982aab94da269b94e89bdbe4, type: 3}
+  portrait: {fileID: -4495715300418570095, guid: f77c209dd662235459c3913513a3b7b4, type: 3}
+  autoPortraitRegion: 1
+  closeUpBottomCrop: 0.3
   portraitRegion:
     serializedVersion: 2
     x: 0.47395834

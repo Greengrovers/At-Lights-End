@@ -14,7 +14,9 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::AtLightsEnd.DialogueCharacter
   displayName: Steve
   isPlayerCharacter: 0
-  portrait: {fileID: 8418792827717123542, guid: 643c2b870d5b70d4880fa0fd33ae95d2, type: 3}
+  portrait: {fileID: 7239705179416014022, guid: 19abb2882e0ec3340a6eaa5e447f9b6c, type: 3}
+  autoPortraitRegion: 1
+  closeUpBottomCrop: 0.3
   portraitRegion:
     serializedVersion: 2
     x: 0.47395834

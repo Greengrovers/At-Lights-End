@@ -14,7 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::AtLightsEnd.DialogueCharacter
   displayName: Emma
   isPlayerCharacter: 0
-  portrait: {fileID: 8747146016033397046, guid: 100553534c6c0fb49a7ea81f270c4a5e, type: 3}
+  portrait: {fileID: -7958970732375791882, guid: 81e09bcb5df7cf14db395191145c8c25, type: 3}
   autoPortraitRegion: 1
   closeUpBottomCrop: 0.3
   portraitRegion:

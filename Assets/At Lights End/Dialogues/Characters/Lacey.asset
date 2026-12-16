@@ -14,7 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::AtLightsEnd.DialogueCharacter
   displayName: Lacey
   isPlayerCharacter: 0
-  portrait: {fileID: -2535045429657558052, guid: 1ddf43649b8524b4193151b6d6cba3d1, type: 3}
+  portrait: {fileID: -8979612688892474540, guid: ec21849e00c49c44f8f1436660a9e696, type: 3}
   autoPortraitRegion: 1
   closeUpBottomCrop: 0.3
   portraitRegion:

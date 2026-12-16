@@ -14,7 +14,9 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::AtLightsEnd.DialogueCharacter
   displayName: Fred
   isPlayerCharacter: 0
-  portrait: {fileID: -5616021209200547710, guid: 6f6359e86f741e9449fe0423ebb01112, type: 3}
+  portrait: {fileID: -7517839566292589163, guid: e14ec0b2a6438ab458da95bdb33fbf06, type: 3}
+  autoPortraitRegion: 1
+  closeUpBottomCrop: 0.3
   portraitRegion:
     serializedVersion: 2
     x: 0.47395834

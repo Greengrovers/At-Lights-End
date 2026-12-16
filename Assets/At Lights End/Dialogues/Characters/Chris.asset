@@ -14,7 +14,9 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::AtLightsEnd.DialogueCharacter
   displayName: Chris
   isPlayerCharacter: 0
-  portrait: {fileID: -4279176680660578766, guid: d61cba74a9554d24baa6707791e0578b, type: 3}
+  portrait: {fileID: -3533950136649113236, guid: 1d45c5895a99bca41afe2fa2355d722d, type: 3}
+  autoPortraitRegion: 1
+  closeUpBottomCrop: 0.3
   portraitRegion:
     serializedVersion: 2
     x: 0.47395834

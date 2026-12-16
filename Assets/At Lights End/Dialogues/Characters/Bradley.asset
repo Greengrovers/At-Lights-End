@@ -14,7 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::AtLightsEnd.DialogueCharacter
   displayName: Bradley
   isPlayerCharacter: 0
-  portrait: {fileID: 5994376215794813347, guid: 2172730b526586944b2505cecebb03bf, type: 3}
+  portrait: {fileID: -2762404322551363703, guid: 68ef95a1db2861a42945d6df85a14a7b, type: 3}
   autoPortraitRegion: 1
   closeUpBottomCrop: 0.3
   portraitRegion:

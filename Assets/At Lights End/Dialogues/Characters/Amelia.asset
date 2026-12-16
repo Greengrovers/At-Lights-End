@@ -14,7 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::AtLightsEnd.DialogueCharacter
   displayName: Amelia
   isPlayerCharacter: 0
-  portrait: {fileID: -3901075043145232935, guid: d46b773a334f2e640a9d7839418415d9, type: 3}
+  portrait: {fileID: -8634217193745049638, guid: f6f375a24f3e8104eb416819ba554510, type: 3}
   autoPortraitRegion: 1
   closeUpBottomCrop: 0.3
   portraitRegion:

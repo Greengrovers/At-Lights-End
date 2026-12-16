@@ -14,7 +14,9 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::AtLightsEnd.DialogueCharacter
   displayName: Sean
   isPlayerCharacter: 0
-  portrait: {fileID: -1256547764169911288, guid: 878fff68228f9794cb3db7a99f361209, type: 3}
+  portrait: {fileID: -3482510667567018463, guid: 4a25bbe7d9bf4414aa9979a88a9f2472, type: 3}
+  autoPortraitRegion: 1
+  closeUpBottomCrop: 0.3
   portraitRegion:
     serializedVersion: 2
     x: 0.47395834

@@ -14,7 +14,9 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::AtLightsEnd.DialogueCharacter
   displayName: Eve
   isPlayerCharacter: 0
-  portrait: {fileID: -504671282291087767, guid: d96e497ce47706d4e8174b82470c56dc, type: 3}
+  portrait: {fileID: 7963293212607383777, guid: 106295b9c1eabc947b7d6c9b76267d01, type: 3}
+  autoPortraitRegion: 1
+  closeUpBottomCrop: 0.3
   portraitRegion:
     serializedVersion: 2
     x: 0.275

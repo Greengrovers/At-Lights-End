@@ -14,7 +14,9 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::AtLightsEnd.DialogueCharacter
   displayName: Marcie
   isPlayerCharacter: 0
-  portrait: {fileID: 6927352653602301200, guid: 7bdc1ea4dd3f0a448a9730285b909eb3, type: 3}
+  portrait: {fileID: 999698152727717312, guid: 95e9e22adc6f23b4ab2d5a060c8d1004, type: 3}
+  autoPortraitRegion: 1
+  closeUpBottomCrop: 0.3
   portraitRegion:
     serializedVersion: 2
     x: 0.275
