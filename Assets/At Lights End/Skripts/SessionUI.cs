@@ -624,21 +624,21 @@ namespace AtLightsEnd
             var buttonRect = (RectTransform)button.transform;
             buttonRect.anchorMin = buttonRect.anchorMax = new Vector2(rightAligned ? 1f : 0f, 0f);
             buttonRect.pivot = new Vector2(0.5f, 0f);
-            buttonRect.anchoredPosition = new Vector2(icon.center.x, icon.yMin);
+            buttonRect.anchoredPosition = new Vector2(icon.center.x, icon.yMin) + layout.spriteOffset;
             buttonRect.sizeDelta = icon.size;
 
             var caption = button.GetComponentInChildren<TMP_Text>(true);
             if (caption == null) return;
-            caption.alignment = rightAligned ? TextAlignmentOptions.Right : TextAlignmentOptions.Left;
+            caption.alignment = rightAligned ? TextAlignmentOptions.Top : TextAlignmentOptions.TopLeft;
             caption.raycastTarget = false;
             caption.enableAutoSizing = true;
             caption.fontSizeMin = layout.fontSize * (21f / 36f);
             caption.fontSizeMax = layout.fontSize;
-            float captionEdge = rightAligned ? 1f : 0f;
+            float captionEdge = rightAligned ? 0.5f : 0f;
             var captionRect = caption.rectTransform;
             captionRect.anchorMin = captionRect.anchorMax = new Vector2(captionEdge, 0f);
             captionRect.pivot = new Vector2(captionEdge, 1f);
-            captionRect.anchoredPosition = new Vector2(0f, -HudButtonLayout.CaptionGap);
+            captionRect.anchoredPosition = new Vector2(0f, -HudButtonLayout.CaptionGap) + layout.captionOffset - layout.spriteOffset;
             captionRect.sizeDelta = layout.CaptionSize(rightAligned);
         }
     }

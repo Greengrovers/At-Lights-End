@@ -22,7 +22,7 @@ MonoBehaviour:
   notesButton: Notes
   notesTitle: Notes
   emptyNotes: No notes added yet.
-  equipmentButton: Ghost Hunting Equipment
+  equipmentButton: "Ghost hunting\nEquipment"
   equipmentTitle: Ghost Hunting Equipment
   emptyInventory: "No equipment yet.\nPick up items in the room."
   inspectInstructions: Select an item to inspect it. Press I to return it to your bag.

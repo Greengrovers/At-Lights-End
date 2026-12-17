@@ -22,7 +22,7 @@ namespace AtLightsEnd
         [TextArea] public string emptyNotes = "No notes added yet.";
 
         [Header("Inventory")]
-        public string equipmentButton = "Ghost Hunting Equipment";
+        [TextArea(2, 2)] public string equipmentButton = "Ghost hunting\nEquipment";
         public string equipmentTitle = "Ghost Hunting Equipment";
         [TextArea] public string emptyInventory = "No equipment yet.\nPick up items in the room.";
         [TextArea] public string inspectInstructions = "Select an item to inspect it. Press I to return it to your bag.";

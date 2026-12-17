@@ -18,6 +18,8 @@ namespace AtLightsEnd.Editor
             public Sprite Source;
             public Sprite Cropped;
             public Vector4 LastValues;
+            public Vector2 LastSpriteOffset;
+            public Vector2 LastCaptionOffset;
             public RectTransform Rect => (RectTransform)Button.transform;
             public SerializedProperty Layout => Settings.FindProperty(LayoutField);
         }
@@ -33,6 +35,7 @@ namespace AtLightsEnd.Editor
         private Vector3 framedPosition;
         private float framedSize;
         private Item dragged;
+        private string draggedOffset;
         private Vector2 dragStart;
         private Vector2 initialOffsets;
         private int undoGroup;
@@ -155,10 +158,13 @@ namespace AtLightsEnd.Editor
             string label = item.Caption != null ? item.Caption.text : "";
             string desiredLabel = menu == null ? label : item.RightAligned ? menu.hint : menu.equipmentButton;
             if (item.Caption != null && label != desiredLabel) item.Caption.text = desiredLabel;
-            bool layoutChanged = item.LastValues != values;
+            bool layoutChanged = item.LastValues != values || item.LastSpriteOffset != layout.spriteOffset ||
+                item.LastCaptionOffset != layout.captionOffset;
             if (source != null && (artChanged || layoutChanged))
                 SessionUI.ApplySpriteButton(item.Button, item.Cropped != null ? item.Cropped : source, layout, item.RightAligned);
             item.LastValues = values;
+            item.LastSpriteOffset = layout.spriteOffset;
+            item.LastCaptionOffset = layout.captionOffset;
             return artChanged || layoutChanged || label != desiredLabel;
         }
 
@@ -183,30 +189,27 @@ namespace AtLightsEnd.Editor
             if (evt.alt || (!gameFrame.Contains(evt.mousePosition) && dragged == null)) return;
             Vector2 point = PointerToCanvas(gameFrame, evt.mousePosition);
             Vector3 world = surface.TransformPoint(point);
-            var hit = Hit(hint, world) ? hint : Hit(equipment, world) ? equipment : null;
+            var hit = HitPart(hint, world, out string offset) ? hint :
+                HitPart(equipment, world, out offset) ? equipment : null;
             if (evt.type == EventType.Layout) HandleUtility.AddControl(control, 0f);
 
             if (evt.type == EventType.MouseDown && evt.button == 0 && hit != null && HandleUtility.nearestControl == control)
             {
                 Undo.IncrementCurrentGroup();
                 undoGroup = Undo.GetCurrentGroup();
-                Undo.SetCurrentGroupName("Move Night HUD Button");
+                Undo.SetCurrentGroupName(offset == "spriteOffset" ? "Move Night HUD Sprite" : "Move Night HUD Caption");
                 dragged = hit;
+                draggedOffset = offset;
                 capturedControl = control;
                 GUIUtility.hotControl = control;
                 dragStart = point;
-                var layout = (HudButtonLayout)hit.Layout.boxedValue;
-                initialOffsets = new Vector2(layout.distanceFromSide, layout.distanceFromBottom);
+                initialOffsets = hit.Layout.FindPropertyRelative(offset).vector2Value;
                 evt.Use();
             }
             else if (evt.type == EventType.MouseDrag && dragged != null && capturedControl == control && GUIUtility.hotControl == control)
             {
                 Vector2 delta = point - dragStart;
-                var layout = dragged.Layout;
-                layout.FindPropertyRelative("distanceFromSide").floatValue =
-                    Mathf.Clamp(initialOffsets.x + (dragged.RightAligned ? -delta.x : delta.x), 0f, 960f);
-                layout.FindPropertyRelative("distanceFromBottom").floatValue =
-                    Mathf.Clamp(initialOffsets.y + delta.y, 0f, 900f);
+                dragged.Layout.FindPropertyRelative(draggedOffset).vector2Value = initialOffsets + delta;
                 dragged.Settings.ApplyModifiedProperties();
                 Refresh();
                 evt.Use();
@@ -242,15 +245,43 @@ namespace AtLightsEnd.Editor
             {
                 EditorGUI.DrawRect(available, new Color(0.065f, 0.065f, 0.08f));
                 GUI.DrawTexture(frame, cameraImage, ScaleMode.StretchToFill, false);
+                DrawCaptionGuides(frame);
             }
             finally { Handles.EndGUI(); }
         }
 
-        private static bool Hit(Item item, Vector3 world)
+        private void DrawCaptionGuides(Rect frame)
         {
-            return item.Button.gameObject.activeSelf &&
-                (item.Rect.rect.Contains(item.Rect.InverseTransformPoint(world)) ||
-                    (item.Caption != null && item.Caption.rectTransform.rect.Contains(item.Caption.rectTransform.InverseTransformPoint(world))));
+            if (!TryCaptionLine(equipment, frame, out float equipmentY) ||
+                !TryCaptionLine(hint, frame, out float hintY)) return;
+            if (Mathf.Abs(equipmentY - hintY) < 0.75f)
+            {
+                EditorGUI.DrawRect(new Rect(frame.xMin, equipmentY, frame.width, 1f), new Color(0.55f, 0.95f, 0.63f, 0.85f));
+                return;
+            }
+            EditorGUI.DrawRect(new Rect(frame.xMin, equipmentY, frame.width, 1f), new Color(0.52f, 0.86f, 1f, 0.85f));
+            EditorGUI.DrawRect(new Rect(frame.xMin, hintY, frame.width, 1f), new Color(1f, 0.64f, 0.83f, 0.85f));
+        }
+
+        private bool TryCaptionLine(Item item, Rect frame, out float y)
+        {
+            y = 0f;
+            if (!item.Button.gameObject.activeSelf || item.Caption == null) return false;
+            var caption = item.Caption.rectTransform;
+            float top = surface.InverseTransformPoint(caption.TransformPoint(new Vector2(0f, caption.rect.yMax))).y;
+            y = frame.yMax - (top - surface.rect.yMin) / surface.rect.height * frame.height;
+            return y >= frame.yMin && y < frame.yMax;
+        }
+
+        private static bool HitPart(Item item, Vector3 world, out string offset)
+        {
+            offset = null;
+            if (!item.Button.gameObject.activeSelf) return false;
+            if (item.Rect.rect.Contains(item.Rect.InverseTransformPoint(world)))
+                offset = "spriteOffset";
+            else if (item.Caption != null && item.Caption.rectTransform.rect.Contains(item.Caption.rectTransform.InverseTransformPoint(world)))
+                offset = "captionOffset";
+            return offset != null;
         }
 
         private void FinishDrag()

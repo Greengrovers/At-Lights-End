@@ -222,7 +222,7 @@ namespace AtLightsEnd.Editor
             {
                 ApplyPreview();
                 status.text = hudPreview != null
-                    ? "Die Scene View zeigt das Bild der Spielkamera. Ziehe Hint oder Equipment direkt im Bild."
+                    ? "Ziehe Sprite und Text einzeln im Kamerabild. Die Linien zeigen die Oberkanten der Beschriftungen."
                     : "Aktiv. Das Game View zeigt den Raum mit der Spielkamera. Speichern oder Play beendet die Vorschau.";
                 alignButton.SetEnabled(true);
                 stopButton.SetEnabled(true);

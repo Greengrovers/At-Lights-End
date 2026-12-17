@@ -89,9 +89,9 @@ namespace AtLightsEnd
             }
 
             if (!pressed || !inspectionCamera.pixelRect.Contains(pointer)) return;
-            Ray ray = CreateInteractionRay(pointer);
+            Ray ray = CreateInteractionRay(pointer, out float range);
             // Only the nearest surface counts: hidden props cannot be clicked through walls.
-            if (Physics.Raycast(ray, out RaycastHit hit, interactionRange, raycastLayers, QueryTriggerInteraction.Ignore))
+            if (Physics.Raycast(ray, out RaycastHit hit, range, raycastLayers, QueryTriggerInteraction.Ignore))
             {
                 InventoryPickup pickup = hit.collider.GetComponentInParent<InventoryPickup>();
                 if (pickup != null)
@@ -104,18 +104,18 @@ namespace AtLightsEnd
             }
         }
 
-        private Ray CreateInteractionRay(Vector2 pointer)
+        private Ray CreateInteractionRay(Vector2 pointer, out float range)
         {
             Ray ray = inspectionCamera.ScreenPointToRay(pointer);
-            // ScreenPointToRay starts on the near clipping plane, which may be negative
-            // for orthographic backgrounds. Measure interaction range from the camera.
+            range = interactionRange;
             if (!inspectionCamera.orthographic)
                 return new Ray(inspectionCamera.transform.position, ray.direction);
-            float offset = Vector3.Dot(
-                inspectionCamera.transform.position - ray.origin,
-                inspectionCamera.transform.forward);
-            float forward = Vector3.Dot(ray.direction, inspectionCamera.transform.forward);
-            return new Ray(ray.GetPoint(offset / forward), ray.direction);
+
+            // Orthographic room cameras can render visible props behind the camera origin.
+            // Start at the rendered near plane and keep the range measured from the camera.
+            float endDepth = Mathf.Min(interactionRange, inspectionCamera.farClipPlane);
+            range = Mathf.Max(0f, endDepth - inspectionCamera.nearClipPlane);
+            return ray;
         }
 
         private void LateUpdate()

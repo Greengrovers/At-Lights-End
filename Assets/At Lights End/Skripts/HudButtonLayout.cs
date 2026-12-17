@@ -14,6 +14,10 @@ namespace AtLightsEnd
         [Range(24f, 600f)] public float spriteSize;
         [Tooltip("Caption size. Long labels can shrink to fit the available space.")]
         [Range(8f, 100f)] public float fontSize = 36f;
+        [Tooltip("Sprite position offset in canvas pixels. Positive values move right and up.")]
+        public Vector2 spriteOffset;
+        [Tooltip("Caption position offset in canvas pixels. Positive values move right and up.")]
+        public Vector2 captionOffset;
 
         public const float CaptionGap = 5f;
 
@@ -24,16 +28,18 @@ namespace AtLightsEnd
 
         public Vector2 CaptionSize(bool rightAligned)
         {
-            return new Vector2(rightAligned ? 204f : 420f, 48f) * (fontSize / 36f);
+            return new Vector2(rightAligned ? 204f : 420f, rightAligned ? 48f : 96f) * (fontSize / 36f);
         }
 
         public Rect IconRect(Vector2 spriteDimensions, bool rightAligned)
         {
             Vector2 size = spriteDimensions * (spriteSize / Mathf.Max(1f, spriteDimensions.x, spriteDimensions.y));
             float centerX = rightAligned ? -distanceFromSide : distanceFromSide;
-            float bottom = distanceFromBottom + CaptionSize(rightAligned).y + CaptionGap;
+            float bottom = CaptionTop + CaptionGap;
             return new Rect(centerX - size.x * 0.5f, bottom, size.x, size.y);
         }
+
+        public float CaptionTop => distanceFromBottom + 48f * (fontSize / 36f);
 
         public static Rect VisibleSpriteRect(Sprite source)
         {

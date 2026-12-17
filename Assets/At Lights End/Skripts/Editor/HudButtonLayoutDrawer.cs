@@ -15,7 +15,7 @@ namespace AtLightsEnd.Editor
             {
                 if (evt.target == foldout) property.isExpanded = evt.newValue;
             });
-            foreach (string field in new[] { "distanceFromSide", "distanceFromBottom", "spriteSize", "fontSize" })
+            foreach (string field in new[] { "distanceFromSide", "distanceFromBottom", "spriteSize", "fontSize", "spriteOffset", "captionOffset" })
                 foldout.Add(new PropertyField(property.FindPropertyRelative(field)));
 
             var owner = property.serializedObject.targetObject as Component;
