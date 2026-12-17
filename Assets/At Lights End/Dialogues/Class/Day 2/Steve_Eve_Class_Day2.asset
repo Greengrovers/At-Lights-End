@@ -15,38 +15,38 @@ MonoBehaviour:
   hintDialog: 1
   hintNotes:
   - Veronica is still not answering her phone.
-  hasPortraitLayout: 0
+  hasPortraitLayout: 1
   portraitLayout:
     twoPersonLeft:
       serializedVersion: 2
-      x: 0
-      y: 0
-      width: 0
-      height: 0
+      x: 0.04
+      y: 0.21
+      width: 0.44
+      height: 0.64
     twoPersonRight:
       serializedVersion: 2
-      x: 0
-      y: 0
-      width: 0
-      height: 0
+      x: 0.52
+      y: 0.21
+      width: 0.44
+      height: 0.64
     threePersonLeft:
       serializedVersion: 2
-      x: 0
-      y: 0
-      width: 0
-      height: 0
+      x: 0.04
+      y: 0.21
+      width: 0.304
+      height: 0.64
     threePersonMiddle:
       serializedVersion: 2
-      x: 0
-      y: 0
-      width: 0
-      height: 0
+      x: 0.345
+      y: 0.21
+      width: 0.31
+      height: 0.64
     threePersonRight:
       serializedVersion: 2
-      x: 0
-      y: 0
-      width: 0
-      height: 0
+      x: 0.665
+      y: 0.21
+      width: 0.31
+      height: 0.64
     twoPersonLeftScale: 1
     twoPersonRightScale: 1
     threePersonLeftScale: 1

@@ -10,6 +10,9 @@ namespace AtLightsEnd
     [DisallowMultipleComponent]
     public sealed class ObjectInspectionController : MonoBehaviour
     {
+        private const string PresentationLayer = "Item Inspection";
+        private const float ClipPadding = 0.1f;
+
         [SerializeField] private Camera inspectionCamera;
         [SerializeField, Min(0.1f)] private float interactionRange = 20f;
         [Tooltip("Include scenery too, so walls block clicks on hidden props.")]
@@ -31,7 +34,11 @@ namespace AtLightsEnd
         private Quaternion originalLocalRotation;
         private int originalSibling;
         private Transform inspectionRig;
+        private Camera presentationCamera;
+        private float inspectionRadius;
         private float inspectionDistance;
+        private int presentationMask;
+        private int originalPresentationMask;
         private Quaternion previousCameraRotation;
         private Vector2 previousPointer;
         private bool dragging;
@@ -41,6 +48,7 @@ namespace AtLightsEnd
         private bool previousCursorVisible;
         private readonly List<BodyState> bodies = new List<BodyState>();
         private readonly List<Behaviour> pausedBehaviours = new List<Behaviour>();
+        private readonly List<(GameObject Object, int Layer)> originalLayers = new List<(GameObject, int)>();
 
         private struct BodyState
         {
@@ -122,6 +130,7 @@ namespace AtLightsEnd
         {
             if (inspectionRig == null || inspectionCamera == null) return;
             Transform view = inspectionCamera.transform;
+            if (presentationCamera != null) UpdatePresentationFraming();
             inspectionRig.position = view.position + view.forward * inspectionDistance;
             inspectionRig.rotation = view.rotation * Quaternion.Inverse(previousCameraRotation) * inspectionRig.rotation;
             previousCameraRotation = view.rotation;
@@ -172,31 +181,115 @@ namespace AtLightsEnd
 
             Bounds bounds = target.GetBounds();
             Vector3 pivot = target.GetPivot();
-            float radius = Mathf.Max(0.05f, bounds.extents.magnitude + Vector3.Distance(bounds.center, pivot));
+            inspectionRadius = Mathf.Max(0.05f, bounds.extents.magnitude + Vector3.Distance(bounds.center, pivot));
             inspectionRig = new GameObject("Object Inspection Pivot (Runtime)").transform;
             inspectionRig.position = pivot;
             prop.SetParent(inspectionRig, true);
-            float distance = Mathf.Max(minimumInspectionDistance, radius + inspectionCamera.nearClipPlane + 0.1f);
+            if (PlayerSession.IsNight) BeginPresentation(prop);
+            if (presentationCamera != null) UpdatePresentationFraming();
+            else FitInRoomCamera();
+
+            inspectionRig.position = inspectionCamera.transform.position + inspectionCamera.transform.forward * inspectionDistance;
+            // Follow camera pose without inheriting its scale (which can even contain zero).
+            previousCameraRotation = inspectionCamera.transform.rotation;
+            dragging = false; // The click that selects a prop must not also rotate it.
+            target.OnInspectionStarted.Invoke();
+        }
+
+        private void FitInRoomCamera()
+        {
+            float radius = inspectionRadius;
+            float distance = Mathf.Max(minimumInspectionDistance, radius + inspectionCamera.nearClipPlane + ClipPadding);
             if (inspectionCamera.orthographic)
             {
                 float available = inspectionCamera.orthographicSize * Mathf.Min(1f, inspectionCamera.aspect) * screenFill;
                 // Moving closer does not enlarge objects in an orthographic camera.
                 inspectionRig.localScale = Vector3.one * (available / radius);
-                distance = Mathf.Max(distance, available + Mathf.Max(0f, inspectionCamera.nearClipPlane) + 0.1f);
+                distance = Mathf.Max(distance, available + Mathf.Max(0f, inspectionCamera.nearClipPlane) + ClipPadding);
             }
             else
             {
-                float halfVertical = inspectionCamera.fieldOfView * Mathf.Deg2Rad * 0.5f;
-                float halfHorizontal = Mathf.Atan(Mathf.Tan(halfVertical) * inspectionCamera.aspect);
-                float halfAngle = Mathf.Atan(Mathf.Tan(Mathf.Min(halfVertical, halfHorizontal)) * screenFill);
-                distance = Mathf.Max(distance, radius / Mathf.Sin(halfAngle));
+                distance = Mathf.Max(distance, PerspectiveFitDistance());
             }
-            inspectionRig.position = inspectionCamera.transform.position + inspectionCamera.transform.forward * distance;
-            // Follow camera pose without inheriting its scale (which can even contain zero).
             inspectionDistance = distance;
-            previousCameraRotation = inspectionCamera.transform.rotation;
-            dragging = false; // The click that selects a prop must not also rotate it.
-            target.OnInspectionStarted.Invoke();
+        }
+
+        private float PerspectiveFitDistance()
+        {
+            float halfVertical = inspectionCamera.fieldOfView * Mathf.Deg2Rad * 0.5f;
+            float halfHorizontal = Mathf.Atan(Mathf.Tan(halfVertical) * inspectionCamera.aspect);
+            float halfAngle = Mathf.Atan(Mathf.Tan(Mathf.Min(halfVertical, halfHorizontal)) * screenFill);
+            return inspectionRadius / Mathf.Sin(halfAngle);
+        }
+
+        private void BeginPresentation(Transform prop)
+        {
+            int layer = LayerMask.NameToLayer(PresentationLayer);
+            if (layer < 0)
+            {
+                Debug.LogError($"The {PresentationLayer} layer is missing from Project Settings.", this);
+                return;
+            }
+
+            foreach (var child in prop.GetComponentsInChildren<Transform>(true))
+            {
+                originalLayers.Add((child.gameObject, child.gameObject.layer));
+                child.gameObject.layer = layer;
+            }
+
+            presentationMask = 1 << layer;
+            originalPresentationMask = inspectionCamera.cullingMask & presentationMask;
+            inspectionCamera.cullingMask &= ~presentationMask;
+            presentationCamera = new GameObject("Item Inspection Camera (Runtime)").AddComponent<Camera>();
+            presentationCamera.CopyFrom(inspectionCamera);
+            presentationCamera.cullingMask = presentationMask;
+            presentationCamera.useOcclusionCulling = false;
+            // Keep the room's colors and discard its depth before drawing the item.
+            presentationCamera.clearFlags = CameraClearFlags.Depth;
+            presentationCamera.depth = inspectionCamera.depth + 1f;
+            presentationCamera.nearClipPlane = ClipPadding;
+        }
+
+        private void UpdatePresentationFraming()
+        {
+            Transform view = inspectionCamera.transform;
+            presentationCamera.transform.SetPositionAndRotation(view.position, view.rotation);
+            presentationCamera.rect = inspectionCamera.rect;
+            presentationCamera.aspect = inspectionCamera.aspect;
+            presentationCamera.orthographic = inspectionCamera.orthographic;
+            float visibleRadius = inspectionRadius;
+            if (inspectionCamera.orthographic)
+            {
+                presentationCamera.orthographicSize = inspectionCamera.orthographicSize;
+                visibleRadius = inspectionCamera.orthographicSize * Mathf.Min(1f, inspectionCamera.aspect) * screenFill;
+                inspectionRig.localScale = Vector3.one * (visibleRadius / inspectionRadius);
+            }
+            else
+            {
+                presentationCamera.fieldOfView = inspectionCamera.fieldOfView;
+                inspectionRig.localScale = Vector3.one;
+            }
+
+            inspectionDistance = Mathf.Max(minimumInspectionDistance, visibleRadius + 2f * ClipPadding);
+            if (!inspectionCamera.orthographic)
+                inspectionDistance = Mathf.Max(inspectionDistance, PerspectiveFitDistance());
+            presentationCamera.farClipPlane = inspectionDistance + visibleRadius + ClipPadding;
+        }
+
+        private void EndPresentation()
+        {
+            if (presentationCamera != null)
+            {
+                presentationCamera.enabled = false;
+                Destroy(presentationCamera.gameObject);
+                presentationCamera = null;
+            }
+            if (inspectionCamera != null && presentationMask != 0)
+                inspectionCamera.cullingMask = (inspectionCamera.cullingMask & ~presentationMask) | originalPresentationMask;
+            presentationMask = 0;
+            foreach (var entry in originalLayers)
+                if (entry.Object != null) entry.Object.layer = entry.Layer;
+            originalLayers.Clear();
         }
 
         public bool BeginInventoryInspection(InventoryItem item, System.Action onReturn)
@@ -224,6 +317,7 @@ namespace AtLightsEnd
             returnToInventory = null;
             CurrentObject = null;
             dragging = false;
+            EndPresentation();
             if (target != null)
             {
                 Transform prop = target.transform;

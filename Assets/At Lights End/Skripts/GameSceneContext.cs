@@ -20,6 +20,7 @@ namespace AtLightsEnd
         [SerializeField] private DialogueActor dayThreeCafeteriaFollowUp;
         public static GameSceneContext Current { get; private set; }
         public bool IsNight => night;
+        internal bool RequiresDayOneDialogues => !night && !IsOpening && PlayerSession.Day == 1;
         internal bool HasActiveDialogue => dialogue != null && dialogue.IsOpen;
         public bool IsOpening => navigation != null && navigation.IsOpening;
         internal bool IsEndScreen => navigation != null && navigation.IsEndScreen;
@@ -27,6 +28,7 @@ namespace AtLightsEnd
         internal InspectableObject PickupBeingInspected => inspection != null ? inspection.PickupBeingInspected : null;
         private int startedOpeningRoom = -1;
         private HashSet<DialogueAsset> requiredHints;
+        private HashSet<DialogueAsset> requiredDayOneDialogues;
         public bool CanExplore => !IsOpening && !IsEndScreen && PlayerSession.HasPlayerName && !PlayerSession.IsLoading && !PlayerSession.CinematicPlaying &&
             (dialogue == null || !dialogue.IsOpen) && (navigation == null || !navigation.IsTransitioning) &&
             (inspection == null || !inspection.IsInspecting);
@@ -37,7 +39,7 @@ namespace AtLightsEnd
                 if (!CanExplore || PlayerSession.BlocksWorldInput || navigation == null) return false;
                 if (night) return PlayerSession.Day < 3 && navigation.CanFinishNight;
                 var departure = DepartureDialogue();
-                return departure != null && AllHintsCompleted() && PlayerSession.HasCompletedDialogue(departure.conversation);
+                return departure != null && DayRequirementsCompleted() && PlayerSession.HasCompletedDialogue(departure.conversation);
             }
         }
 
@@ -82,7 +84,7 @@ namespace AtLightsEnd
                 if (navigation.ActiveGroupCollected) TryPlayOnce(navigation.ActiveRoomCompletionDialogue);
                 return;
             }
-            if (!AllHintsCompleted()) return;
+            if (!DayRequirementsCompleted()) return;
 
             if (PlayerSession.Day == 1)
                 TryPlayOnce(dayOneCluesThought);
@@ -94,6 +96,20 @@ namespace AtLightsEnd
             }
             else if (PlayerSession.Day == 3 && dayThreeCafeteriaFollowUp != null && dayThreeCafeteriaFollowUp.isActiveAndEnabled)
                 TryPlayOnce(dayThreeCafeteriaFollowUp);
+        }
+
+        private bool DayRequirementsCompleted()
+        {
+            if (!RequiresDayOneDialogues) return AllHintsCompleted();
+            if (navigation == null || navigation.ActiveRoomIndex < 0) return false;
+            if (requiredDayOneDialogues == null)
+            {
+                requiredDayOneDialogues = navigation.FindPlayableDialogues();
+                if (dayOneCluesThought != null) requiredDayOneDialogues.Remove(dayOneCluesThought.conversation);
+            }
+            foreach (var conversation in requiredDayOneDialogues)
+                if (!PlayerSession.HasCompletedDialogue(conversation)) return false;
+            return true;
         }
 
         private bool AllHintsCompleted()

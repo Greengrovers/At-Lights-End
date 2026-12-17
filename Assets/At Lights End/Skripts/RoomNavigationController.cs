@@ -25,6 +25,7 @@ namespace AtLightsEnd
             [Tooltip("Show the final artwork over black with exploration disabled.")]
             public bool isEndScreen;
             [NonSerialized] public InventoryPickup[] requiredPickups = Array.Empty<InventoryPickup>();
+            internal DialogueAsset EntryDialogue => firstVisitSource != null ? firstVisitSource.conversation : firstVisitDialogue;
         }
 
         [SerializeField] private Camera roomCamera;
@@ -48,9 +49,7 @@ namespace AtLightsEnd
             ? rooms[ActiveRoomIndex].openingDialogue : null;
         public bool HasNextOpeningRoom => IsOpening && ActiveRoomIndex + 1 < rooms.Length;
         public DialogueAsset ActiveRoomFirstVisitDialogue => !IsOpening && ActiveRoomIndex >= 0 && ActiveRoomIndex < rooms.Length
-            ? rooms[ActiveRoomIndex].firstVisitSource != null
-                ? rooms[ActiveRoomIndex].firstVisitSource.conversation : rooms[ActiveRoomIndex].firstVisitDialogue
-            : null;
+            ? rooms[ActiveRoomIndex].EntryDialogue : null;
         private bool GateNightRooms => PlayerSession.IsNight && !IsOpening;
         private bool HasActiveRoom => ActiveRoomIndex >= 0 && ActiveRoomIndex < rooms.Length;
         public bool IsEndScreen => HasActiveRoom && rooms[ActiveRoomIndex].isEndScreen;
@@ -120,11 +119,33 @@ namespace AtLightsEnd
                 if (room?.root != null) room.root.SetActive(false);
         }
 
-        private static bool IsEnabledInsideRoom(Transform child, Transform root)
+        private static bool IsEnabledInsideRoom(Transform child, Transform root, RoomVisitCast cast = null)
         {
             for (var current = child; current != root; current = current.parent)
-                if (!current.gameObject.activeSelf) return false;
+                if (!current.gameObject.activeSelf && (cast == null || !cast.Controls(current.gameObject))) return false;
             return true;
+        }
+
+        internal HashSet<DialogueAsset> FindPlayableDialogues()
+        {
+            var conversations = new HashSet<DialogueAsset>();
+            foreach (var room in rooms)
+            {
+                var intro = room.EntryDialogue;
+                if (intro != null && intro.IsValid) conversations.Add(intro);
+
+                var cast = room.root.GetComponent<RoomVisitCast>();
+                foreach (var actor in room.root.GetComponentsInChildren<DialogueActor>(true))
+                {
+                    if (!actor.enabled || actor.controller == null || actor.conversation == null || !actor.conversation.IsValid)
+                        continue;
+                    if (Array.Exists(actor.GetComponentsInChildren<Collider>(true), collider =>
+                        collider.enabled && !collider.isTrigger && collider.GetComponentInParent<DialogueActor>(true) == actor &&
+                        IsEnabledInsideRoom(collider.transform, room.root.transform, cast)))
+                        conversations.Add(actor.conversation);
+                }
+            }
+            return conversations;
         }
 
         internal HashSet<DialogueAsset> FindHintDialogues()

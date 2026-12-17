@@ -32,26 +32,26 @@ MonoBehaviour:
     threePersonLeft:
       serializedVersion: 2
       x: 0.04
-      y: 0.124
+      y: 0.21
       width: 0.304
-      height: 0.722
+      height: 0.64
     threePersonMiddle:
       serializedVersion: 2
       x: 0.345
-      y: 0.155
+      y: 0.21
       width: 0.31
-      height: 0.69
+      height: 0.64
     threePersonRight:
       serializedVersion: 2
       x: 0.665
-      y: 0.07
+      y: 0.21
       width: 0.31
-      height: 0.78
+      height: 0.64
     twoPersonLeftScale: 1
     twoPersonRightScale: 1
-    threePersonLeftScale: 1.25
-    threePersonMiddleScale: 1.25
-    threePersonRightScale: 1.25
+    threePersonLeftScale: 1
+    threePersonMiddleScale: 1
+    threePersonRightScale: 1
   leftCharacter: {fileID: 11400000, guid: bce291fb00386af4fbefcd7fdf5ad4c9, type: 2}
   rightCharacter: {fileID: 11400000, guid: 42846e5f573437e44bc0f0e3692fe7d5, type: 2}
   middleCharacter: {fileID: 11400000, guid: 68114dd70c4698842b14d0ce7d7e314b, type: 2}

@@ -23,8 +23,14 @@ namespace AtLightsEnd
             if (HasPlayed(roomIndex)) return;
             DialogueAsset intro = navigation.ActiveRoomFirstVisitDialogue;
             if (intro == null) return;
-            // Only consume the intro after the controller actually accepts it.
-            if (dialogue.TryBeginConversation(intro)) PlayerSession.MarkVisited(VisitId(roomIndex));
+            string visitId = VisitId(roomIndex);
+            if (GameSceneContext.Current != null && GameSceneContext.Current.RequiresDayOneDialogues)
+            {
+                if (PlayerSession.HasCompletedDialogue(intro)) PlayerSession.MarkVisited(visitId);
+                else dialogue.TryBeginConversation(intro, completed: () => PlayerSession.MarkVisited(visitId));
+                return;
+            }
+            if (dialogue.TryBeginConversation(intro)) PlayerSession.MarkVisited(visitId);
         }
     }
 }
