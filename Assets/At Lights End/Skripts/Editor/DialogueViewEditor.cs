@@ -11,6 +11,7 @@ namespace AtLightsEnd.Editor
     {
         private DialogueAsset conversation;
         private VisualElement preview;
+        private DialogueWriterPreview writing;
         private float aspect = 16f / 9f;
         private int lineIndex;
         private readonly List<System.Action> syncSliders = new List<System.Action>();
@@ -43,6 +44,11 @@ namespace AtLightsEnd.Editor
             preview.style.overflow = Overflow.Hidden;
             preview.RegisterCallback<GeometryChangedEvent>(_ => DrawPreview());
             root.Add(preview);
+            writing = new DialogueWriterPreview();
+            writing.NextLine = () => line.value++;
+            writing.TextChanged = DrawPreview;
+            root.Add(writing);
+            root.Add(new PropertyField(serializedObject.FindProperty("dialogueEvents"), "Dialogue Events"));
             root.Add(new Button(() => { View.ClearPortraitPreviewCache(); DrawPreview(); }) { text = "Vorschau aktualisieren" });
             root.Add(new HelpBox("X/Y verschieben den Platz. Breite/Höhe bestimmen die gemeinsame Ausgangsgröße. Sprite-Größe skaliert nur diese Figur: 1 = 100 %. Der untere Mittelpunkt bleibt fest. Große Figuren können sich überlappen oder über den Bildschirmrand reichen.", HelpBoxMessageType.None));
             AddSlot(root, "Zweierdialog – Links", "twoPersonLeft");
@@ -152,7 +158,11 @@ namespace AtLightsEnd.Editor
             float height = width / aspect;
             preview.style.height = height; preview.Clear();
             if (conversation == null || conversation.lines == null || conversation.lines.Length == 0)
-            { preview.Add(new Label("Einen Dialog für die Vorschau auswählen.")); return; }
+            {
+                writing?.SelectLine(null, 0, aspect, null, Color.clear);
+                preview.Add(new Label("Einen Dialog für die Vorschau auswählen."));
+                return;
+            }
             var line = conversation.lines[Mathf.Clamp(lineIndex, 0, conversation.lines.Length - 1)];
             bool thoughts = conversation.IsThought(line), narrator = conversation.IsNarrator(line);
             bool three = conversation.middleCharacter != null;
@@ -190,7 +200,9 @@ namespace AtLightsEnd.Editor
             paper.style.backgroundColor = thoughts ? new Color(0.73f, 0.85f, 0.95f)
                 : narrator ? DialogueView.NarratorPaperColor : serializedObject.FindProperty("paperColor").colorValue;
             Place(paper, DialogueView.PaperBounds, width, height);
-            var text = new Label(PlayerSession.ResolveText(line.text)); text.style.fontSize = Mathf.Max(8, width / 64);
+            writing?.SelectLine(conversation, Mathf.Clamp(lineIndex, 0, conversation.lines.Length - 1), aspect,
+                serializedObject.FindProperty("font").objectReferenceValue as TMPro.TMP_FontAsset, paper.style.backgroundColor.value);
+            var text = new Label(DialogueWriter.PlainText(line.text).Replace("{playerName}", "Spielername")); text.style.fontSize = Mathf.Max(8, width / 64);
             text.style.whiteSpace = WhiteSpace.Normal; text.style.color = thoughts ? new Color(0.39f, 0.20f, 0.55f) : new Color(0.2f, 0.15f, 0.14f);
             text.style.marginLeft = width * 0.025f; text.style.marginTop = 5; text.style.marginRight = 8;
             paper.style.overflow = Overflow.Hidden; paper.Add(text); preview.Add(paper);

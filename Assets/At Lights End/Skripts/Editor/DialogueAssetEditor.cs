@@ -35,6 +35,7 @@ namespace AtLightsEnd.Editor
             serializedObject.Update();
             EditorGUILayout.PropertyField(hintDialog);
             if (hintDialog.boolValue) notes.DoLayoutList();
+            EditorGUILayout.HelpBox(DialogueWriter.Help, MessageType.None);
             DrawPropertiesExcluding(serializedObject, "m_Script", "hintDialog", "hintNotes");
             serializedObject.ApplyModifiedProperties();
         }

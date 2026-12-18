@@ -58,12 +58,20 @@ MonoBehaviour:
   middleCharacter: {fileID: 11400000, guid: b75e22ed8b484b640b03673edd45bf23, type: 2}
   narrator: 0
   playerThoughts: 0
+  typewriter:
+    enabled: 1
+    charactersPerSecond: 35
+    sentencePause: 0.22
+    commaPause: 0.09
+    animationStrength: 3
+    animationSpeed: 1
+    typingSound: {fileID: 0}
   lines:
   - speaker: 1
     kind: 0
-    text: "yeah apparently she broke up with him after just a week of dating. Dude,
-      I tell you man she was such a baddie man! If I\u2019d have been the one to
-      fumble her, you\u2019d never have seen my face again man"
+    text: "[shake] yeah apparently she broke up with him after just a week of dating.[reset]
+      [wave] Dude, I tell you man she was such a baddie man! If I\u2019d have been
+      the one to fumble her, [reset]you\u2019d never have seen my face again man"
     videoEventId: 
   - speaker: 0
     kind: 0

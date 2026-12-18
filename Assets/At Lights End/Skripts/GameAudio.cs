@@ -93,7 +93,7 @@ namespace AtLightsEnd
             nightMusic.volume = level * nightMix;
         }
 
-        private static void PlayEffect(AudioClip clip)
+        internal static void PlayEffect(AudioClip clip)
         {
             if (clip == null) return;
             float volume = MainMenuSettings.SoundEffectsVolume;

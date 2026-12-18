@@ -51,6 +51,18 @@ namespace AtLightsEnd
             [Tooltip("Optional scene video event ID, e.g. cat-shadow. Plays when this line appears.")]
             public string videoEventId;
         }
+        [Serializable]
+        public sealed class Writing
+        {
+            public bool enabled = true;
+            [Range(1, 120)] public float charactersPerSecond = 35;
+            [Range(0, 2)] public float sentencePause = .22f;
+            [Range(0, 1)] public float commaPause = .09f;
+            [Range(0, 12)] public float animationStrength = 3;
+            [Range(.1f, 4)] public float animationSpeed = 1;
+            public AudioClip typingSound;
+        }
+        public Writing typewriter = new Writing();
         public Line[] lines = new Line[0];
         public DialogueCharacter CharacterFor(Speaker side) => side == Speaker.Left ? leftCharacter :
             side == Speaker.Right ? rightCharacter : middleCharacter;

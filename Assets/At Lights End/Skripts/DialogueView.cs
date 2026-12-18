@@ -10,6 +10,21 @@ namespace AtLightsEnd
         public static readonly Rect NameTabBounds = UnityEngine.Rect.MinMaxRect(0.08f, PaperBounds.yMax, 0.32f, 0.36f);
         public static readonly Color NarratorPaperColor = new Color32(218, 206, 231, 255);
         [SerializeField] private MenuText menuText;
+        [System.Serializable]
+        private sealed class DialogueHook
+        {
+            public string id;
+            public UnityEngine.Events.UnityEvent action = new UnityEngine.Events.UnityEvent();
+        }
+        [SerializeField] private DialogueHook[] dialogueEvents = System.Array.Empty<DialogueHook>();
+        private DialogueWriter writer;
+
+        private void TriggerCue(string id)
+        {
+            foreach (var hook in dialogueEvents)
+                if (hook != null && hook.id == id) { hook.action.Invoke(); return; }
+            RoomVideoEvent.Trigger(id);
+        }
         [SerializeField] private TMP_FontAsset font;
         [SerializeField] private Sprite paperSprite;
         [SerializeField] private Sprite thoughtSymbol;
@@ -112,6 +127,7 @@ namespace AtLightsEnd
         private void Update()
         {
             if (root == null || !root.activeSelf) return;
+            writer?.Tick(Time.unscaledDeltaTime);
             Color dim = new Color(inactiveBrightness, inactiveBrightness, inactiveBrightness, 1);
             float t = 1f - Mathf.Exp(-12f * Time.unscaledDeltaTime);
             left.color = Color.Lerp(left.color, speakingSide == DialogueAsset.Speaker.Left ? Color.white : dim, t);
@@ -173,9 +189,7 @@ namespace AtLightsEnd
             nextLabel = thoughts ? thoughtNext : paperNext;
             speakingSide = line.speaker;
             speaker.text = narration ? "Narrator" : thoughts ? PlayerSession.PlayerName : dialogue.CharacterFor(line.speaker).DisplayName;
-            string resolvedText = PlayerSession.ResolveText(line.text);
-            body.text = resolvedText;
-            body.pageToDisplay = 1;
+            writer?.Dispose();
             counter.text = (index + 1) + " / " + dialogue.lines.Length;
             nextLabel.text = index == dialogue.lines.Length - 1 ? Labels.end : Labels.next;
             if (!root.activeSelf)
@@ -186,6 +200,8 @@ namespace AtLightsEnd
                 middle.color = speakingSide == DialogueAsset.Speaker.Middle ? Color.white : dim;
             }
             root.SetActive(true);
+            Canvas.ForceUpdateCanvases();
+            writer = new DialogueWriter(body, dialogue.typewriter, line.text, PlayerSession.PlayerName, TriggerCue);
         }
         private void InitializeThoughtBubble(DialogueController controller)
         {
@@ -239,16 +255,16 @@ namespace AtLightsEnd
         }
         private void OnDestroy()
         {
+            writer?.Dispose();
             if (roundedSprite != null) { Destroy(roundedSprite.texture); Destroy(roundedSprite); }
         }
-        public void Hide() { if (root != null) root.SetActive(false); }
-        public bool TryAdvancePage()
+        public void Hide()
         {
-            body.ForceMeshUpdate();
-            if (body.pageToDisplay >= body.textInfo.pageCount) return false;
-            body.pageToDisplay++;
-            return true;
+            writer?.Dispose();
+            writer = null;
+            if (root != null) root.SetActive(false);
         }
+        public bool TryAdvancePage() => writer != null && writer.Advance();
         private void SetPortrait(UnityEngine.UI.RawImage image, DialogueCharacter character)
         {
             if (character == null || character.isPlayerCharacter)
