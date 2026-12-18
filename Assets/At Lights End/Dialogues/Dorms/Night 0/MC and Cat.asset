@@ -13,7 +13,8 @@ MonoBehaviour:
   m_Name: MC and Cat
   m_EditorClassIdentifier: Assembly-CSharp::AtLightsEnd.DialogueAsset
   hintDialog: 0
-  hintText: 
+  hintNotes: []
+  legacyHintText: 
   hasPortraitLayout: 1
   portraitLayout:
     twoPersonLeft:
@@ -75,16 +76,19 @@ MonoBehaviour:
     videoEventId: 
   - speaker: 0
     kind: 2
-    text: "Gingerly, you approach the cat like one would a dangerous wild animal.
-      The cat does not move, only continues to stare at you with unimpressed feline
-      eyes. Once you get close enough you notice a sheet of paper under its paw.
-      Letting out a curious noise, you slowly reach out a hand, grasping the edge
-      of the foreign note and carefully attempt to dislodge it from underneath the
-      cat\u2019s paw. "
+    text: 'Gingerly, you approach the cat like one would a dangerous wild animal. '
+    videoEventId: 
+  - speaker: 0
+    kind: 2
+    text: "The cat does not move, only continues to stare at you with unimpressed
+      feline eyes. Once you get close enough you notice a sheet of paper under its
+      paw. \nLetting out a curious noise, you slowly reach out a hand, grasping the
+      edge of the foreign note and carefully attempt to dislodge it from underneath
+      the cat\u2019s paw. "
     videoEventId: 
   - speaker: 1
     kind: 0
-    text: I do not recall giving you permission to touch, human.
+    text: This one does not recall giving you permission to touch, human.
     videoEventId: 
   - speaker: 0
     kind: 2
@@ -110,9 +114,9 @@ MonoBehaviour:
     videoEventId: 
   - speaker: 0
     kind: 2
-    text: The voice had taken on an exasperated tone, and you slowly turn your sight
-      toward it to... the cat? Indeed, the cat sitting on your desk in front of you
-      nods its head as if satisfied. What the fuck??
+    text: "The voice had taken on an exasperated tone, and you slowly turn your sight
+      toward it to... the cat? \nIndeed, the cat sitting on your desk in front of
+      you nods its head as if satisfied. What the fuck??"
     videoEventId: 
   - speaker: 1
     kind: 0
@@ -122,7 +126,7 @@ MonoBehaviour:
   - speaker: 0
     kind: 0
     text: "This \u2018little freakout\u2019 is far from over, thank you! How the
-      fuck are you talking? Talking cats don\u2019t exist! *muble* No wait, maybe
+      fuck are you talking? Talking cats don\u2019t exist! \n*mumble* No wait, maybe
       it\u2019s one of those lifelike robots? Is this a prank? *loudly* Haha, good
       one guys! You really got me! You can come out now! \u2026Guys?"
     videoEventId: 
@@ -141,27 +145,27 @@ MonoBehaviour:
     videoEventId: 
   - speaker: 0
     kind: 2
-    text: "The cat\u2019s eyes sharpen into an expression of slyness"
+    text: The cats' eyes sharpen into an expression of slyness.
     videoEventId: 
   - speaker: 1
     kind: 0
-    text: "Hmm, if I\u2019d known you are this doubting of the supernatural, I would
-      have found another human to quest with aiding this ghost. Truly a shame.. But
-      this one supposes she will have to search for another."
+    text: Hmm, if this cat had known you are this doubting of the supernatural, I
+      would have found another human to quest with aiding this ghost. Truly a shame..
+      But this one supposes she will have to search for another.
     videoEventId: 
   - speaker: 0
     kind: 2
     text: "The word \u2018ghost\u2019 makes you freeze where you stand. A ghost?
-      An actual real life ghost? As in dead soul, trapped and unable to move on ghost?
-      That was.. so cool! A ghosthunting quest!- A chuckle interrupts your train
-      of thought, and as you look at the feline, it looked like the cat that got
-      the cream. Ah, had you said all that out loud?"
+      An actual real-life ghost? As in dead soul, trapped and unable to move on ghost?\nThat
+      was.. so cool! A ghosthunting quest!- A chuckle interrupts your train of thought,
+      and as you look at the feline, it looked like the cat that got the cream. Ah,
+      had you said all that out loud?"
     videoEventId: 
   - speaker: 1
     kind: 0
-    text: Ah yes, this is more the reaction this one expected when she heard that
-      you are fond of ghost stories. But well, you have already made it clear that
-      you do not wish to lend your aid in this matter, so this one will leave now.
+    text: Hmm, if this cat had known you are this doubting of the supernatural, this
+      one would have found another human to quest with aiding this ghost. Truly a
+      shame.. But this one supposes she will have to search for another.
     videoEventId: 
   - speaker: 0
     kind: 2

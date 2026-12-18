@@ -13,7 +13,8 @@ MonoBehaviour:
   m_Name: Danica_Class_Day1_Phone
   m_EditorClassIdentifier: Assembly-CSharp::AtLightsEnd.DialogueAsset
   hintDialog: 0
-  hintText: 
+  hintNotes: []
+  legacyHintText: 
   hasPortraitLayout: 1
   portraitLayout:
     twoPersonLeft:
@@ -59,8 +60,8 @@ MonoBehaviour:
   lines:
   - speaker: 0
     kind: 0
-    text: " -yeah and then I told him to buzz off. You should\u2019ve seen the look
-      on his face, it was priceless. "
+    text: " ... yeah and then I told him to buzz off. You should\u2019ve seen the
+      look on his face, it was priceless. "
     videoEventId: 
   - speaker: 1
     kind: 0
