@@ -31,8 +31,8 @@ namespace AtLightsEnd
 
         private static readonly Vector2 PaperSize = new Vector2(760, 890);
         private static readonly Color Ink = new Color(0.20f, 0.16f, 0.15f);
-        private static readonly Color NoticePaper = new Color32(233, 209, 216, 240);
-        private static readonly Color NoticeInk = new Color32(67, 94, 74, 255);
+        internal static readonly Color NoticePaper = new Color32(233, 209, 216, 240);
+        internal static readonly Color NoticeInk = new Color32(67, 94, 74, 255);
         private RectTransform paper;
         private GameObject nameForm, profile;
         private CanvasGroup profileFade;

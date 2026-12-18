@@ -13,6 +13,7 @@ GameObject:
   - component: {fileID: 1318289880297384196}
   - component: {fileID: 5883401098699843824}
   - component: {fileID: 7038337269841813836}
+  - component: {fileID: 7038337269841813837}
   m_Layer: 0
   m_Name: Cracked Phone with Key Inspection
   m_TagString: Untagged
@@ -133,3 +134,26 @@ BoxCollider:
   serializedVersion: 3
   m_Size: {x: 0.0010498894, y: 0.0019382308, z: 0.00010486656}
   m_Center: {x: -9.895302e-10, y: -0.0000000010477379, z: 0.000044129458}
+--- !u!114 &7038337269841813837
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1806102723510525863}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b1d057f19f404f52ba92c799e33430dc, type: 3}
+  m_Name:
+  m_EditorClassIdentifier: Assembly-CSharp::AtLightsEnd.PhoneInspection
+  messages:
+  - sender: Steve
+    text: Test.
+  - sender: Danica
+    text: Test.
+  - sender: Bradley
+    text: Test.
+  photos:
+  - {fileID: 21300000, guid: 3a1c150885044ebf8eaf2b6e22f7f27b, type: 3}
+  - {fileID: 21300000, guid: 9185de09062943fdb3b3460ef487c4c9, type: 3}
+  screenOnPositiveZ: 1

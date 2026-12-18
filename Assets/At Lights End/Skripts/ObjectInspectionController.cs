@@ -34,6 +34,7 @@ namespace AtLightsEnd
         private Quaternion originalLocalRotation;
         private int originalSibling;
         private Transform inspectionRig;
+        private PhoneInspection inspectedPhone;
         private Camera presentationCamera;
         private float inspectionRadius;
         private float inspectionDistance;
@@ -72,6 +73,11 @@ namespace AtLightsEnd
         {
             if (inspectionRig != null && CurrentObject == null) EndInspection();
             if (inspectionCamera == null) { EndInspection(); return; }
+            if (inspectedPhone != null && inspectedPhone.HandleInput())
+            {
+                dragging = false;
+                return;
+            }
             ReadInput(out Vector2 pointer, out bool pressed, out bool held, out bool bag);
             ProcessInput(pointer, pressed, held, bag);
         }
@@ -193,6 +199,10 @@ namespace AtLightsEnd
             // Follow camera pose without inheriting its scale (which can even contain zero).
             previousCameraRotation = inspectionCamera.transform.rotation;
             dragging = false; // The click that selects a prop must not also rotate it.
+            if (target.TryGetComponent(out inspectedPhone) && inspectedPhone.isActiveAndEnabled)
+                inspectedPhone.BeginInspection();
+            else
+                inspectedPhone = null;
             target.OnInspectionStarted.Invoke();
         }
 
@@ -317,6 +327,8 @@ namespace AtLightsEnd
             returnToInventory = null;
             CurrentObject = null;
             dragging = false;
+            if (inspectedPhone != null) inspectedPhone.EndInspection();
+            inspectedPhone = null;
             EndPresentation();
             if (target != null)
             {

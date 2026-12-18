@@ -4037,7 +4037,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: e59ff7e5386591a429cc8e0492ddf490, type: 3}
-  m_Name:
+  m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::AtLightsEnd.DialogueActor
   conversation: {fileID: 11400000, guid: 91711bb994627e54b885a596f62efed9, type: 2}
   controller: {fileID: 398429810}
@@ -7448,8 +7448,8 @@ Transform:
   m_GameObject: {fileID: 987775122}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 7.521918, y: -2.5458205, z: -1}
-  m_LocalScale: {x: 0.45405242, y: 0.45405242, z: 0.45405242}
+  m_LocalPosition: {x: 5.521918, y: -1.5458205, z: -1}
+  m_LocalScale: {x: 0.5, y: 0.5, z: 0.5}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 902981190}
@@ -7953,7 +7953,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: e59ff7e5386591a429cc8e0492ddf490, type: 3}
-  m_Name:
+  m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::AtLightsEnd.DialogueActor
   conversation: {fileID: 11400000, guid: 80412cb92aaab8b45882984e4a3c79ad, type: 2}
   controller: {fileID: 398429810}
@@ -8001,7 +8001,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: e59ff7e5386591a429cc8e0492ddf490, type: 3}
-  m_Name:
+  m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::AtLightsEnd.DialogueActor
   conversation: {fileID: 11400000, guid: 0c36379be43d7e44ab21bbfc0a32d66a, type: 2}
   controller: {fileID: 398429810}
@@ -9473,8 +9473,8 @@ Transform:
   m_GameObject: {fileID: 1220668382}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: -4.5360594, y: -2.4749565, z: -1}
-  m_LocalScale: {x: 0.44091356, y: 0.44091356, z: 0.44091356}
+  m_LocalPosition: {x: -5.5360594, y: -0.4749565, z: -1}
+  m_LocalScale: {x: 0.5, y: 0.5, z: 0.5}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 1308840575}
@@ -10191,8 +10191,8 @@ Transform:
   m_GameObject: {fileID: 1343872828}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: -16.486881, y: -2.852325, z: -1}
-  m_LocalScale: {x: 0.4199063, y: 0.4199063, z: 0.4199063}
+  m_LocalPosition: {x: -1.4868813, y: -1.852325, z: -1}
+  m_LocalScale: {x: 0.5, y: 0.5, z: 0.5}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 1308840575}
@@ -10435,7 +10435,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 0
+  m_IsActive: 1
 --- !u!4 &1353499844
 Transform:
   m_ObjectHideFlags: 0
@@ -11022,7 +11022,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: e59ff7e5386591a429cc8e0492ddf490, type: 3}
-  m_Name:
+  m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::AtLightsEnd.DialogueActor
   conversation: {fileID: 11400000, guid: 392693cd181e8294d98791dc8959f981, type: 2}
   controller: {fileID: 398429810}
@@ -11322,7 +11322,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!4 &1521691725
 Transform:
   m_ObjectHideFlags: 0
@@ -11547,7 +11547,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: e59ff7e5386591a429cc8e0492ddf490, type: 3}
-  m_Name:
+  m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::AtLightsEnd.DialogueActor
   conversation: {fileID: 11400000, guid: 5349dcbd5acf92247922f5aa5c7369f4, type: 2}
   controller: {fileID: 398429810}
@@ -12159,8 +12159,8 @@ Transform:
   m_GameObject: {fileID: 1749414269}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: -11.306534, y: -3.0169487, z: -1}
-  m_LocalScale: {x: 0.44016284, y: 0.44016284, z: 0.44016284}
+  m_LocalPosition: {x: -10.306534, y: -2.0169487, z: -1}
+  m_LocalScale: {x: 0.5, y: 0.5, z: 0.5}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 1308840575}
@@ -13122,7 +13122,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: fe87c0e1cc204ed48ad3b37840f39efc, type: 3}
-  m_Name:
+  m_Name: 
   m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Image
   m_Material: {fileID: 0}
   m_Color: {r: 0.04, g: 0.05, b: 0.07, a: 0.97}
@@ -13995,8 +13995,8 @@ Transform:
   m_GameObject: {fileID: 2053916039}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 13.747622, y: -2.2069817, z: -1}
-  m_LocalScale: {x: 0.44228813, y: 0.44228813, z: 0.44228813}
+  m_LocalPosition: {x: 9.747622, y: -2.2069817, z: -1}
+  m_LocalScale: {x: 0.5, y: 0.5, z: 0.5}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 902981190}
