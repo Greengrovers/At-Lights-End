@@ -13,7 +13,8 @@ MonoBehaviour:
   m_Name: Fred_Albert_Cafeteria_Day1_Visit2
   m_EditorClassIdentifier: Assembly-CSharp::AtLightsEnd.DialogueAsset
   hintDialog: 0
-  hintText: 
+  hintNotes: []
+  legacyHintText: 
   hasPortraitLayout: 1
   portraitLayout:
     twoPersonLeft:
@@ -51,36 +52,36 @@ MonoBehaviour:
     threePersonLeftScale: 0.825
     threePersonMiddleScale: 1.053
     threePersonRightScale: 1.094
-  leftCharacter: {fileID: 11400000, guid: b5e3f9ae8b94b0a43adf914e7e68cbb3, type: 2}
-  rightCharacter: {fileID: 11400000, guid: 7ff3770d89d6fa84cb00f612d22cc128, type: 2}
+  leftCharacter: {fileID: 11400000, guid: 7ff3770d89d6fa84cb00f612d22cc128, type: 2}
+  rightCharacter: {fileID: 11400000, guid: b5e3f9ae8b94b0a43adf914e7e68cbb3, type: 2}
   middleCharacter: {fileID: 0}
   narrator: 0
   playerThoughts: 0
   lines:
-  - speaker: 0
+  - speaker: 1
     kind: 0
     text: Aww man, they put eggs in my sandwich. I told them I wanted it without.
     videoEventId: 
-  - speaker: 1
+  - speaker: 0
     kind: 0
     text: "You can just give them to me; I\u2019ll eat them if you won\u2019t."
     videoEventId: 
-  - speaker: 0
+  - speaker: 1
     kind: 0
     text: "That\u2019d be cool yeah, wouldn\u2019t want to throw them away. Oh, right,
       what\u2019d you get for question number seven by the way? I think I fucked
       up the formula on that one\u2026"
     videoEventId: 
-  - speaker: 1
+  - speaker: 0
     kind: 0
     text: "I\u2019ve got 120.39."
     videoEventId: 
-  - speaker: 0
+  - speaker: 1
     kind: 0
     text: "Ah shit, I somehow ended up with 56.70. Oh well, there goes my A. And
       I even studied a lot this time\u2026 "
     videoEventId: 
-  - speaker: 1
+  - speaker: 0
     kind: 0
     text: 'If you want, I can help you a bit after school, we could so a little study-hangout.  '
     videoEventId: 

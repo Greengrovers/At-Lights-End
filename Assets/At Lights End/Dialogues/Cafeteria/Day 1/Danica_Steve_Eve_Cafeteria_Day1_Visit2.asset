@@ -15,6 +15,7 @@ MonoBehaviour:
   hintDialog: 1
   hintNotes:
   - Lacey. The third of Bradley's bully friends.
+  legacyHintText: 
   hasPortraitLayout: 1
   portraitLayout:
     twoPersonLeft:
@@ -53,8 +54,8 @@ MonoBehaviour:
     threePersonMiddleScale: 1
     threePersonRightScale: 1
   leftCharacter: {fileID: 11400000, guid: bce291fb00386af4fbefcd7fdf5ad4c9, type: 2}
-  rightCharacter: {fileID: 11400000, guid: 42846e5f573437e44bc0f0e3692fe7d5, type: 2}
-  middleCharacter: {fileID: 11400000, guid: 68114dd70c4698842b14d0ce7d7e314b, type: 2}
+  rightCharacter: {fileID: 11400000, guid: 68114dd70c4698842b14d0ce7d7e314b, type: 2}
+  middleCharacter: {fileID: 11400000, guid: 42846e5f573437e44bc0f0e3692fe7d5, type: 2}
   narrator: 0
   playerThoughts: 0
   lines:
@@ -62,12 +63,12 @@ MonoBehaviour:
     kind: 0
     text: Omg so they actually fought fought? Like not just verbally?
     videoEventId: 
-  - speaker: 2
+  - speaker: 1
     kind: 0
     text: 'Yeah girl, Dee deadass ripped a few of Veronicas fresh braids out. It
       was absolutely wild. '
     videoEventId: 
-  - speaker: 1
+  - speaker: 2
     kind: 0
     text: 'Veronica got her ass back for it though, she headbutted her so hard Dee
       broke her nose. Was a shitton of blood, let me tell you. '
@@ -77,7 +78,7 @@ MonoBehaviour:
     text: "That\u2019s insane. I still don\u2019t get why they fought like that though,
       weren\u2019t they friends?"
     videoEventId: 
-  - speaker: 1
+  - speaker: 2
     kind: 0
     text: "You don\u2019t know yet? I figured by now everyone must\u2019ve heard
       it, even if they\u2019re tryna keep it under wraps. You remember that party
@@ -87,18 +88,18 @@ MonoBehaviour:
     kind: 0
     text: 'Yeah? '
     videoEventId: 
-  - speaker: 2
+  - speaker: 1
     kind: 0
     text: "Well, apparently Veronica caught Dee cheating on her boyfriend and tattled
       on her. And he obviously didn\u2019t like that, and they got into an argument
       and broke up within the hour."
     videoEventId: 
-  - speaker: 1
+  - speaker: 2
     kind: 0
     text: 'Dee found out she told him and got angry at Veronica. So, shitfaced drunk
       as she was, she thought it was a good idea to get revenge for that- '
     videoEventId: 
-  - speaker: 2
+  - speaker: 1
     kind: 0
     text: ' -and set Veronica up with a hookup a few days later and leaked her sex-tape'
     videoEventId: 
@@ -106,13 +107,13 @@ MonoBehaviour:
     kind: 0
     text: "WHAT?! That\u2019s insane! That could\u2019ve destroyed her future!"
     videoEventId: 
-  - speaker: 1
+  - speaker: 2
     kind: 0
     text: "Apparently Veronica figured so too, she\u2019s only been to school to
       give Dee that beatdown, and after that she disappeared. Haven\u2019t seen her
       since yesterday. She\u2019s not answering her phone either. "
     videoEventId: 
-  - speaker: 2
+  - speaker: 1
     kind: 0
     text: "It\u2019s really fucked up, especially since Lacey also got her hands
       on it. And you know how that goes, once Lacey knows everyone in that group
@@ -123,7 +124,7 @@ MonoBehaviour:
     text: "Shit, I don\u2019t even wanna know what kinda shit Lucas is gonna get
       up to with that sort of ammunition\u2026"
     videoEventId: 
-  - speaker: 1
+  - speaker: 2
     kind: 0
     text: Not like he has much room to talk, I heard his girlfriend broke up with
       him.
