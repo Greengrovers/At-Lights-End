@@ -5712,7 +5712,7 @@ MonoBehaviour:
   equipmentButtonLayout:
     distanceFromSide: 224
     distanceFromBottom: 26
-    spriteSize: 184
+    spriteSize: 128.8
     fontSize: 36
     spriteOffset: {x: 0, y: 0}
     captionOffset: {x: 0, y: 0}

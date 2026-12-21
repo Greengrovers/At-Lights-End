@@ -93,7 +93,6 @@ namespace AtLightsEnd
             requiresActor = source != null;
             conversation = dialogue;
             onCompleted = completed;
-            view.SetCloseVisible(completed == null);
             lineIndex = 0;
             if (hovered != null) hovered.SetHighlighted(false);
             hovered = null;

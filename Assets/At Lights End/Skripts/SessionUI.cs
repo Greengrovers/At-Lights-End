@@ -16,7 +16,7 @@ namespace AtLightsEnd
         [SerializeField] private TMP_FontAsset font;
         [SerializeField] private SpriteRenderer equipmentButtonArt;
         [SerializeField] private Sprite equipmentButtonSprite;
-        [SerializeField] private HudButtonLayout equipmentButtonLayout = new HudButtonLayout(184f);
+        [SerializeField] private HudButtonLayout equipmentButtonLayout = new HudButtonLayout(128.8f);
         [Header("Paper Intro")]
         [SerializeField] private TMP_FontAsset introFont;
         [SerializeField] private string paperTitle = "STUDENT PROFILE";

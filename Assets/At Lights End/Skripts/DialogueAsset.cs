@@ -54,7 +54,10 @@ namespace AtLightsEnd
         [Serializable]
         public sealed class Writing
         {
-            public bool enabled = true;
+            [InspectorName("Typewriter Enabled")] public bool enabled = true;
+            [InspectorName("Animations & Markup")]
+            [Tooltip("Aus zeigt den Text im Standardtempo ohne Inline-Befehle, inklusive Pause, Wait und Event.")]
+            public bool animationsEnabled = true;
             [Range(1, 120)] public float charactersPerSecond = 35;
             [Range(0, 2)] public float sentencePause = .22f;
             [Range(0, 1)] public float commaPause = .09f;

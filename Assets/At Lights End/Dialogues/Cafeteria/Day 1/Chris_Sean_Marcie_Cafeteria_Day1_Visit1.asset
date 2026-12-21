@@ -60,6 +60,7 @@ MonoBehaviour:
   playerThoughts: 0
   typewriter:
     enabled: 1
+    animationsEnabled: 1
     charactersPerSecond: 35
     sentencePause: 0.22
     commaPause: 0.09
@@ -69,9 +70,10 @@ MonoBehaviour:
   lines:
   - speaker: 1
     kind: 0
-    text: "[shake] yeah apparently she broke up with him after just a week of dating.[reset]
-      [wave] Dude, I tell you man she was such a baddie man! If I\u2019d have been
-      the one to fumble her, [reset]you\u2019d never have seen my face again man"
+    text: "yeah apparently she broke up with him after just a week of dating.\\\n[pause=0.25]Dude,[pause=0,3]
+      I tell you man she was such a [speed=19]baddie[reset] man!\\\n[speed=43]If
+      I\u2019d have been the one to fumble her,\\\n[pause=0.25][speed=28]you\u2019d
+      [speed=16]never[reset] have seen my face again man."
     videoEventId: 
   - speaker: 0
     kind: 0

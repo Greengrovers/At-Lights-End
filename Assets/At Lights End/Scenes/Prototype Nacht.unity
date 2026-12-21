@@ -2436,7 +2436,7 @@ MonoBehaviour:
   equipmentButtonLayout:
     distanceFromSide: 244.48425
     distanceFromBottom: 46
-    spriteSize: 184
+    spriteSize: 128.8
     fontSize: 36
     spriteOffset: {x: -110.83789, y: 1.421051}
     captionOffset: {x: -115.10089, y: -2.8419495}
