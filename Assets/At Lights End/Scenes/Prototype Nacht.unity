@@ -2438,7 +2438,7 @@ MonoBehaviour:
     distanceFromBottom: 46
     spriteSize: 128.8
     fontSize: 36
-    spriteOffset: {x: -110.83789, y: 1.421051}
+    spriteOffset: {x: -65.41449, y: -0.8501282}
     captionOffset: {x: -115.10089, y: -2.8419495}
   introFont: {fileID: 0}
   paperTitle: STUDENT PROFILE
@@ -2520,6 +2520,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::AtLightsEnd.DialogueView
   menuText: {fileID: 11400000, guid: 30fa8934c20d49128f908ccd1e625827, type: 2}
+  dialogueEvents: []
   font: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
   paperSprite: {fileID: 0}
   thoughtSymbol: {fileID: 21300000, guid: e92efbcb75f62214f8f1f8a9731b3891, type: 3}
