@@ -1,0 +1,108 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c232303a28eea7c4fb0f4e865b577cb4, type: 3}
+  m_Name: Night1
+  m_EditorClassIdentifier: Assembly-CSharp::AtLightsEnd.ClueBoardData
+  seconds: 60
+  required: 5
+  openAreas: 01000000
+  requireLinks: 0
+  successThought: {fileID: 11400000, guid: 643355012ffeb0d4292899771518c9e1, type: 2}
+  timeoutThought: {fileID: 0}
+  readBook: {fileID: 0}
+  cluebook: {fileID: 0}
+  heading: Suicide suspects
+  notes:
+  - text: Suicide?
+    picture: {fileID: 0}
+    start: {x: -0.35147056, y: 0.155}
+    target: 1
+    mandatory: 1
+  - text: "Dee\u2019s braids"
+    picture: {fileID: 0}
+    start: {x: -0.12499999, y: 0.155}
+    target: 0
+  - text: A helicopter
+    picture: {fileID: 0}
+    start: {x: -0.35147056, y: 0.302}
+    target: 0
+  - text: Broken phone
+    picture: {fileID: 0}
+    start: {x: -0.12499999, y: 0.302}
+    target: 1
+  - text: Classbook
+    picture: {fileID: 0}
+    start: {x: -0.35147056, y: 0.449}
+    target: 0
+  - text: 'Lacey: a bully?'
+    picture: {fileID: 0}
+    start: {x: -0.12499999, y: 0.449}
+    target: 1
+  - text: Was Lucas one of the bullies?
+    picture: {fileID: 0}
+    start: {x: -0.35147056, y: 0.596}
+    target: 1
+  - text: 'Bradley: the main bully?'
+    picture: {fileID: 0}
+    start: {x: -0.12499999, y: 0.596}
+    target: 1
+  - text: Sasquatch was here?
+    picture: {fileID: 0}
+    start: {x: -0.35147056, y: 0.74300003}
+    target: 0
+  - text: "Dee\u2019s braids were ripped off."
+    picture: {fileID: 0}
+    start: {x: -0.12499999, y: 0.74300003}
+    target: 1
+  - text: "Dee\u2019s braids were super glossy that day."
+    picture: {fileID: 0}
+    start: {x: -0.35147056, y: 0.89}
+    target: 0
+  people:
+  - character: {fileID: 11400000, guid: 42fc1afbb4f39144ea55199d3a6dd931, type: 2}
+    photo: {fileID: 0}
+    name: 
+    crop:
+      serializedVersion: 2
+      x: 0.28
+      y: 0.76
+      width: 0.28
+      height: 0.19457628
+  - character: {fileID: 11400000, guid: 6ba625ff0c6d6a24ba80294220bcf86a, type: 2}
+    photo: {fileID: 0}
+    name: 
+    crop:
+      serializedVersion: 2
+      x: 0.36
+      y: 0.79
+      width: 0.28
+      height: 0.19457628
+  - character: {fileID: 11400000, guid: ac6a99fa4b652a94baca4e530feb73a0, type: 2}
+    photo: {fileID: 0}
+    name: 
+    crop:
+      serializedVersion: 2
+      x: 0.257
+      y: 0.8
+      width: 0.283
+      height: 0.19666101
+  solution:
+  - a: 5
+    b: 4
+  - a: 3
+    b: 4
+  - a: 1
+    b: 4
+  - a: 7
+    b: 4
+  checkNames: 0
+  crossed: 

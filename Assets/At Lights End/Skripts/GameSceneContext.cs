@@ -20,6 +20,10 @@ namespace AtLightsEnd
         [SerializeField] private DialogueActor dayThreeCafeteriaFollowUp;
         public static GameSceneContext Current { get; private set; }
         public bool IsNight => night;
+#if UNITY_EDITOR
+        public const string BoardTestKey="AtLightsEnd.ClueBoard.StartNight";
+        public bool BoardTest { get; private set; }
+#endif
         internal bool RequiresDayOneDialogues => !night && !IsOpening && PlayerSession.Day == 1;
         internal bool HasActiveDialogue => dialogue != null && dialogue.IsOpen;
         public bool IsOpening => navigation != null && navigation.IsOpening;
@@ -29,7 +33,7 @@ namespace AtLightsEnd
         private int startedOpeningRoom = -1;
         private HashSet<DialogueAsset> requiredHints;
         private HashSet<DialogueAsset> requiredDayOneDialogues;
-        public bool CanExplore => !IsOpening && !IsEndScreen && PlayerSession.HasPlayerName && !PlayerSession.IsLoading && !PlayerSession.CinematicPlaying &&
+        public bool CanExplore => !ClueBoard.Open && !IsOpening && !IsEndScreen && PlayerSession.HasPlayerName && !PlayerSession.IsLoading && !PlayerSession.CinematicPlaying &&
             (dialogue == null || !dialogue.IsOpen) && (navigation == null || !navigation.IsTransitioning) &&
             (inspection == null || !inspection.IsInspecting);
         public bool CanSwitchTime
@@ -62,6 +66,17 @@ namespace AtLightsEnd
         private void Awake()
         {
             Current = this;
+#if UNITY_EDITOR
+            int requested = UnityEditor.SessionState.GetInt(BoardTestKey,0);
+            if (night && requested >= 1 && requested <= 3)
+            {
+                UnityEditor.SessionState.EraseInt(BoardTestKey);
+                BoardTest = true;
+                PlayerSession.OpeningComplete = true;
+                PlayerSession.SetPlayerName("Test");
+                while (PlayerSession.Day < requested) PlayerSession.AdvanceDay();
+            }
+#endif
             PlayerSession.IsNight = night;
             PlayerSession.InventoryOpen = false;
             // Keep the opening dialogue blocked until the night classroom is visible.
@@ -70,6 +85,10 @@ namespace AtLightsEnd
         private void Start() => GameAudio.PlaySceneMusic(night && !IsOpening);
 
         public void EndInspection() { if (inspection != null) inspection.EndInspection(); }
+        internal void BoardThought(DialogueAsset thought, System.Action after)
+        {
+            if (thought == null || !dialogue.TryBeginConversation(thought, null, after)) after?.Invoke();
+        }
         private void LateUpdate()
         {
             if (IsOpening)
@@ -164,8 +183,11 @@ namespace AtLightsEnd
         public void SwitchTimeOfDay()
         {
             if (!CanSwitchTime) return;
-            if (TryLoadOtherScene() && night) PlayerSession.AdvanceDay();
+            if (night) ShowNightBoard();
+            else TryLoadOtherScene();
         }
+
+        internal void ShowNightBoard() => ClueBoard.Show(() => { if (TryLoadOtherScene()) PlayerSession.AdvanceDay(); });
 
         private bool TryLoadOtherScene()
         {

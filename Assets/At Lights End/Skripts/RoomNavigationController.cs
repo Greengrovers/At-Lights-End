@@ -103,6 +103,24 @@ namespace AtLightsEnd
                 foreach (var room in rooms)
                     room.requiredPickups = Array.FindAll(room.root.GetComponentsInChildren<InventoryPickup>(true),
                         pickup => pickup.CountsForProgress && IsEnabledInsideRoom(pickup.transform, room.root.transform));
+#if UNITY_EDITOR
+            var context=GameSceneContext.Current;
+            if (context && context.BoardTest && context.Navigation==this)
+            {
+                int last=rooms.Length-1;
+                if (rooms[last].isEndScreen)
+                {
+                    ShowRoomImmediately(last-1);
+                    ClueBoard.Show(()=>StartRoomTransition(last));
+                }
+                else
+                {
+                    ShowRoomImmediately(last);
+                    context.ShowNightBoard();
+                }
+                return;
+            }
+#endif
             ShowRoomImmediately(IsOpening || GateNightRooms ? 0 : Mathf.Clamp(startingRoom, 0, rooms.Length - 1));
             if (IsOpening && PlayerSession.IsNight && PlayerSession.IsLoading)
                 StartCoroutine(RevealOpeningClassroom());
@@ -136,7 +154,20 @@ namespace AtLightsEnd
         {
             if (IsOpening) return openingRooms;
             if (PlayerSession.Day == 2 && dayTwoRooms.Length > 0) return dayTwoRooms;
-            if (PlayerSession.Day == 3 && dayThreeRooms.Length > 0) return dayThreeRooms;
+            if (PlayerSession.Day == 3 && dayThreeRooms.Length > 0)
+            {
+                int last=dayThreeRooms.Length-1;
+                if (!GateNightRooms || last<2 || !dayThreeRooms[last].isEndScreen) return dayThreeRooms;
+                // Revisit the classroom before the board without replaying the opening conversation.
+                var result=new Room[last+2];
+                Array.Copy(dayThreeRooms,result,last);
+                var classroom=dayThreeRooms[0];
+                result[last]=new Room { root=classroom.root, background=classroom.background,
+                    displayName=classroom.displayName, progressGroup=dayThreeRooms[last-1].progressGroup+1 };
+                result[last+1]=dayThreeRooms[last];
+                result[last+1].progressGroup=result[last].progressGroup+1;
+                return result;
+            }
             return rooms;
         }
 
@@ -203,17 +234,63 @@ namespace AtLightsEnd
         private void GoToRoom(int index, bool announce)
         {
             if (IsOpening || PlayerSession.BlocksWorldInput || !CanGoTo(index)) return;
+            if (GateNightRooms && rooms[index].isEndScreen)
+            {
+                if (!IsTransitioning && GameSceneContext.Current != null && GameSceneContext.Current.CanExplore)
+                    ClueBoard.Show(() => StartRoomTransition(index, announce));
+                return;
+            }
             StartRoomTransition(index, announce);
         }
 
         private bool CanGoTo(int index)
         {
+            if (lookingForBook) return false;
             if (index < 0 || index >= rooms.Length || ActiveRoomIndex < 0) return false;
             if (!GateNightRooms) return true;
             if (Mathf.Abs(index - ActiveRoomIndex) != 1) return false;
             int current = rooms[ActiveRoomIndex].progressGroup;
             int target = rooms[index].progressGroup;
             return target == current || (target == current + 1 && GroupComplete(current));
+        }
+
+        private bool lookingForBook;
+        private InspectableObject cluebook;
+        internal void ReturnForCluebook(ClueBoardData board, Action onSolved)
+        {
+            lookingForBook=true;
+            RefreshButtons();
+            GameSceneContext.Current.BoardThought(board.timeoutThought, () =>
+            {
+                if (!cluebook && board.cluebook && board.cluebook.inspectionPrefab)
+                {
+                    cluebook=Instantiate(board.cluebook.inspectionPrefab);
+                    cluebook.name="Cluebook";
+                    var t=cluebook.transform;
+                    t.rotation=roomCamera.transform.rotation * Quaternion.Euler(67,0,-12);
+                    var mesh=cluebook.GetComponent<MeshRenderer>();
+                    var bounds=ActiveBackground.bounds;
+                    t.localScale*=bounds.size.y*.125f/Mathf.Max(.001f,mesh.bounds.size.x);
+                    var desk=bounds.center-roomCamera.transform.up*bounds.size.y*.25f;
+                    var screen=roomCamera.WorldToViewportPoint(desk);
+                    screen.z=5;
+                    t.position=roomCamera.ViewportToWorldPoint(screen)-(mesh.bounds.center-t.position);
+                    t.SetParent(ActiveRoomRoot.transform,true);
+                    cluebook.gameObject.AddComponent<InventoryPickup>().ConfigureCluebook(board.cluebook,"night3-cluebook");
+                }
+                StartCoroutine(WaitForBook(board,onSolved));
+            });
+        }
+        private IEnumerator WaitForBook(ClueBoardData board,Action onSolved)
+        {
+            var pickup=cluebook ? cluebook.GetComponent<InventoryPickup>() : null;
+            yield return null;
+            while ((pickup && !pickup.IsCollected) || PlayerSession.BlocksWorldInput || !GameSceneContext.Current.CanExplore) yield return null;
+            GameSceneContext.Current.BoardThought(board.readBook,() =>
+            {
+                lookingForBook=false;
+                ClueBoard.Show(onSolved);
+            });
         }
 
         private bool GroupComplete(int group)
@@ -376,7 +453,7 @@ namespace AtLightsEnd
             }
             if (nextButton != null)
             {
-                nextButton.gameObject.SetActive(!IsOpening && ActiveRoomIndex >= 0 && ActiveRoomIndex < rooms.Length - 1);
+                nextButton.gameObject.SetActive(!lookingForBook && !IsOpening && ActiveRoomIndex >= 0 && ActiveRoomIndex < rooms.Length - 1);
                 nextButton.interactable = !IsTransitioning && CanGoTo(ActiveRoomIndex + 1);
             }
         }

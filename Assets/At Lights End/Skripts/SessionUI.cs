@@ -357,6 +357,7 @@ namespace AtLightsEnd
 
         private void HandlePauseInput()
         {
+            if (ClueBoard.Open) return;
 #if ENABLE_INPUT_SYSTEM
             bool escape = Keyboard.current != null && Keyboard.current.escapeKey.wasPressedThisFrame;
 #elif ENABLE_LEGACY_INPUT_MANAGER

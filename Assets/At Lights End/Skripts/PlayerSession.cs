@@ -43,13 +43,14 @@ namespace AtLightsEnd
         public static bool CinematicPlaying { get; internal set; }
         public static bool OpeningComplete { get; internal set; }
         public static int Day { get; private set; } = 1;
-        public static bool BlocksWorldInput => !HasPlayerName || InventoryOpen || NotebookOpen || PauseMenuOpen || IsLoading || CinematicPlaying;
+        public static bool BlocksWorldInput => ClueBoard.Open || !HasPlayerName || InventoryOpen || NotebookOpen || PauseMenuOpen || IsLoading || CinematicPlaying;
         public static event Action InventoryChanged;
         public static event Action<InventoryItem> ItemAdded;
 
         [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
         internal static void ResetRun()
         {
+            ClueBoard.ClearHistory();
             inventory.Clear(); collected.Clear(); visited.Clear();
             notebookHints.Clear();
             readNotebookHintCount = 0;
