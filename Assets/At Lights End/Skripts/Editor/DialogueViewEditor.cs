@@ -11,6 +11,7 @@ namespace AtLightsEnd.Editor
     {
         private DialogueAsset conversation;
         private VisualElement preview;
+        private VisualElement roomLayer;
         private DialogueWriterPreview writing;
         private float aspect = 16f / 9f;
         private int lineIndex;
@@ -45,11 +46,17 @@ namespace AtLightsEnd.Editor
             preview.RegisterCallback<GeometryChangedEvent>(_ => DrawPreview());
             root.Add(preview);
             writing = new DialogueWriterPreview();
+            zoom = new DialogueZoomControls(preview);
+            zoom.StopPlayback = writing.Stop;
+            zoom.Paused = () => writing.Paused;
+            writing.MoveRoom = zoom.Shake;
+            writing.ZoomRoom = zoom.Aim;
+            root.Add(zoom);
             writing.NextLine = () => line.value++;
             writing.TextChanged = DrawPreview;
             root.Add(writing);
             root.Add(new PropertyField(serializedObject.FindProperty("dialogueEvents"), "Dialogue Events"));
-            root.Add(new Button(() => { View.ClearPortraitPreviewCache(); DrawPreview(); }) { text = "Vorschau aktualisieren" });
+            root.Add(new Button(() => { backdrop = null; View.ClearPortraitPreviewCache(); DrawPreview(); }) { text = "Vorschau aktualisieren" });
             root.Add(new HelpBox("X/Y verschieben den Platz. Breite/Höhe bestimmen die gemeinsame Ausgangsgröße. Sprite-Größe skaliert nur diese Figur: 1 = 100 %. Der untere Mittelpunkt bleibt fest. Große Figuren können sich überlappen oder über den Bildschirmrand reichen.", HelpBoxMessageType.None));
             AddSlot(root, "Zweierdialog – Links", "twoPersonLeft");
             AddSlot(root, "Zweierdialog – Rechts", "twoPersonRight");
@@ -150,21 +157,59 @@ namespace AtLightsEnd.Editor
             element.style.width = normalized.width * width; element.style.height = normalized.height * height;
         }
 
+        private DialogueBackdrop backdrop;
+        private DialogueAsset backdropAsset;
+        private DialogueZoomControls zoom;
+
+        private void AddBackdrop(float width, float height, bool dim)
+        {
+            roomLayer = new VisualElement { pickingMode = PickingMode.Ignore };
+            Place(roomLayer, new Rect(0, 0, 1, 1), width, height);
+            preview.Add(roomLayer);
+            if (backdrop == null || backdropAsset != conversation)
+            {
+                backdropAsset = conversation;
+                backdrop = new DialogueBackdrop(View.gameObject.scene, conversation);
+            }
+            if (backdrop.Found)
+            {
+                backdrop.Draw(roomLayer, aspect, dim);
+                return;
+            }
+            // A dialogue from another scene still needs a visible reference for motion.
+            roomLayer.generateVisualContent += ctx =>
+            {
+                var pen = ctx.painter2D;
+                pen.strokeColor = new Color(.34f, .4f, .5f);
+                pen.lineWidth = 1;
+                pen.BeginPath();
+                float step = Mathf.Max(12, height / 8);
+                for (float x = step; x < width; x += step)
+                { pen.MoveTo(new Vector2(x, 0)); pen.LineTo(new Vector2(x, height)); }
+                for (float y = step; y < height; y += step)
+                { pen.MoveTo(new Vector2(0, y)); pen.LineTo(new Vector2(width, y)); }
+                pen.Stroke();
+            };
+        }
+
         private void DrawPreview()
         {
             if (preview == null || target == null) return;
             float width = preview.resolvedStyle.width;
             if (float.IsNaN(width) || width < 1) return;
             float height = width / aspect;
-            preview.style.height = height; preview.Clear();
+            preview.style.height = height; preview.Clear(); roomLayer = null;
             if (conversation == null || conversation.lines == null || conversation.lines.Length == 0)
             {
                 writing?.SelectLine(null, 0, aspect, null, Color.clear);
+                zoom?.Bind(null, 0, null, Vector2.one, null);
                 preview.Add(new Label("Einen Dialog für die Vorschau auswählen."));
                 return;
             }
             var line = conversation.lines[Mathf.Clamp(lineIndex, 0, conversation.lines.Length - 1)];
             bool thoughts = conversation.IsThought(line), narrator = conversation.IsNarrator(line);
+            AddBackdrop(width, height, !thoughts && !narrator);
+            zoom?.Bind(conversation, Mathf.Clamp(lineIndex, 0, conversation.lines.Length - 1), roomLayer, backdrop.Frame(aspect), backdrop.Name);
             bool three = conversation.middleCharacter != null;
             var sides = new[] { DialogueAsset.Speaker.Left, DialogueAsset.Speaker.Middle, DialogueAsset.Speaker.Right };
             float sharedHeight = float.MaxValue;

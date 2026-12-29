@@ -109,7 +109,7 @@ namespace AtLightsEnd
             inventoryPanel.SetActive(false);
             namePanel.SetActive(!PlayerSession.HasPlayerName);
             if (NamePromptVisible) UpdatePaperZoom();
-            inventoryButton.gameObject.SetActive(context.IsNight && PlayerSession.HasPlayerName && !context.HasActiveDialogue);
+            inventoryButton.gameObject.SetActive(context.IsNight && !PlayerSession.IsLoading && PlayerSession.HasPlayerName && !context.HasActiveDialogue);
             PlayerSession.InventoryChanged += RefreshInventory;
             PlayerSession.ItemAdded += ShowItemAddedNotice;
         }
@@ -122,7 +122,7 @@ namespace AtLightsEnd
             notebookButton.gameObject.SetActive(ready);
             notebookBadge.SetActive(ready && PlayerSession.HasUnreadNotes);
             UpdateRoomTitle();
-            inventoryButton.gameObject.SetActive(context.IsNight && !context.IsEndScreen && PlayerSession.HasPlayerName && !context.HasActiveDialogue);
+            inventoryButton.gameObject.SetActive(context.IsNight && !PlayerSession.IsLoading && !context.IsEndScreen && PlayerSession.HasPlayerName && !context.HasActiveDialogue);
             inventoryButton.interactable = ready;
             if (NamePromptVisible) UpdatePaperZoom();
             if (itemAddedText.transform.parent.gameObject.activeSelf && (context.IsEndScreen || Time.unscaledTime >= itemAddedUntil))

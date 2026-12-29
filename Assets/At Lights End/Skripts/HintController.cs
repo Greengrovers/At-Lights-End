@@ -137,6 +137,8 @@ namespace AtLightsEnd
 
         private void Update()
         {
+            if (hintButton != null && PlayerSession.IsNight && navigation != null && navigation.IsOpening)
+                hintButton.gameObject.SetActive(!PlayerSession.IsLoading);
             if (hintButton != null && navigation != null && navigation.IsEndScreen)
                 hintButton.gameObject.SetActive(false);
             InspectableObject target = GetAvailableTarget();

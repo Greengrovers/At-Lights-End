@@ -48,8 +48,11 @@ namespace AtLightsEnd
             public Speaker speaker;
             public LineKind kind;
             [TextArea(3, 10)] public string text;
-            [Tooltip("Optional scene video event ID, e.g. cat-shadow. Plays when this line appears.")]
+            [Tooltip("Event at line start, e.g. cat-shadow or Screenshake 2 length=3 (levels 1–5, seconds).")]
             public string videoEventId;
+            [Range(100, 400), Tooltip("100 = no new zoom. Select the target in Dialogue View.")]
+            public float zoomPercent = 100;
+            [HideInInspector] public Vector2 zoomCenter = new Vector2(.5f, .5f);
         }
         [Serializable]
         public sealed class Writing

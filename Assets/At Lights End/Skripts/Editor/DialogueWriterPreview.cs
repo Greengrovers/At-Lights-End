@@ -27,6 +27,13 @@ namespace AtLightsEnd.Editor
         private bool paused;
         private double last;
         private string eventId;
+        private DialogueScreenShake.Motion shake;
+        private float shakeTime;
+        public System.Action<Vector2> MoveRoom;
+        public System.Action<bool> ZoomRoom;
+        public bool Paused => paused;
+        private bool continuing;
+        private bool Shaking => shakeTime < shake.Duration;
         public System.Action NextLine;
         public System.Action TextChanged;
 
@@ -48,7 +55,7 @@ namespace AtLightsEnd.Editor
             Add(status);
             Add(new IMGUIContainer(Edit));
             var help = new Foldout { text = "Befehle im Dialogtext", value = false };
-            help.Add(new HelpBox(DialogueWriter.Help + "\nDie Vorschau zeigt Events nur an und bleibt stumm.", HelpBoxMessageType.None));
+            help.Add(new HelpBox(DialogueWriter.Help + "\nScreenshake bewegt den Vorschauhintergrund. Andere Events werden nur angezeigt.", HelpBoxMessageType.None));
             Add(help);
             RegisterCallback<DetachFromPanelEvent>(_ => Stop());
             Stop();
@@ -65,10 +72,12 @@ namespace AtLightsEnd.Editor
             paper = color;
             data?.Dispose();
             data = asset ? new SerializedObject(asset) : null;
+            next.SetEnabled(HasNextLine);
             MarkDirtyRepaint();
         }
 
         private bool Valid => asset && asset.lines != null && index >= 0 && index < asset.lines.Length && asset.lines[index] != null;
+        private bool HasNextLine => Valid && index + 1 < asset.lines.Length;
 
         private void Edit()
         {
@@ -77,6 +86,7 @@ namespace AtLightsEnd.Editor
             EditorGUILayout.PropertyField(data.FindProperty("typewriter"), new GUIContent("Typewriter für diesen Dialog"), true);
             var line = data.FindProperty("lines").GetArrayElementAtIndex(index);
             EditorGUILayout.PropertyField(line.FindPropertyRelative("text"), new GUIContent("Text der Zeile " + (index + 1)));
+            EditorGUILayout.PropertyField(line.FindPropertyRelative("videoEventId"), new GUIContent("Event bei Zeilenstart"));
             if (data.ApplyModifiedProperties())
             {
                 restart?.Pause();
@@ -92,13 +102,18 @@ namespace AtLightsEnd.Editor
 
         private void Advance()
         {
-            if (writer == null) return;
+            if (writer == null)
+            {
+                if (HasNextLine) NextLine?.Invoke();
+                return;
+            }
             last = EditorApplication.timeSinceStartup;
             if (writer.Advance()) Refresh();
-            else if (index + 1 < asset.lines.Length)
+            else if (HasNextLine)
             {
-                NextLine?.Invoke();
-                Play();
+                continuing = true;
+                try { NextLine?.Invoke(); Play(); }
+                finally { continuing = false; }
             }
         }
 
@@ -142,7 +157,9 @@ namespace AtLightsEnd.Editor
             image.image = texture;
             image.style.display = DisplayStyle.Flex;
             image.style.backgroundColor = paper;
-            writer = new DialogueWriter(label, asset.typewriter, line.text, "Spielername", id => eventId = id, true);
+            writer = new DialogueWriter(label, asset.typewriter, line.text, "Spielername", PreviewEvent, true,
+                active => { if (!active || line.zoomPercent > 100) ZoomRoom?.Invoke(active); });
+            if (!string.IsNullOrWhiteSpace(line.videoEventId)) PreviewEvent(line.videoEventId);
             last = EditorApplication.timeSinceStartup;
             EditorApplication.update += Step;
             AssemblyReloadEvents.beforeAssemblyReload += Stop;
@@ -153,13 +170,29 @@ namespace AtLightsEnd.Editor
 
         private void ModeChanged(PlayModeStateChange change) => Stop();
 
+        private void PreviewEvent(string id)
+        {
+            eventId = id;
+            if (!DialogueScreenShake.TryParse(id, out var motion)) return;
+            shake = motion;
+            shakeTime = 0;
+            MoveRoom?.Invoke(shake.Sample(0));
+        }
+
         private void Step()
         {
             if (!Valid || !camera || panel == null) { Stop(); return; }
             double now = EditorApplication.timeSinceStartup;
-            if (paused || now - last < 1d / 30 || ((writer.Complete || writer.Waiting) && !writer.Animated)) return;
-            writer.Tick((float)(now - last));
+            if (paused || now - last < 1d / (Shaking ? 60 : 30)) return;
+            float dt = (float)(now - last);
             last = now;
+            if (Shaking)
+            {
+                shakeTime += dt;
+                MoveRoom?.Invoke(shake.Sample(shakeTime));
+            }
+            if ((writer.Complete || writer.Waiting) && !writer.Animated) return;
+            writer.Tick(dt);
             Refresh();
         }
 
@@ -171,7 +204,7 @@ namespace AtLightsEnd.Editor
             image.MarkDirtyRepaint();
             pause.SetEnabled(true);
             pause.text = paused ? "Fortsetzen" : "Pause";
-            next.SetEnabled(!writer.Complete || writer.Page < writer.Pages || writer.Fading || index + 1 < asset.lines.Length);
+            next.SetEnabled(!writer.Complete || writer.Page < writer.Pages || writer.Fading || HasNextLine);
             string state = paused ? "Pause" : writer.Waiting ? "Wartet auf Weiter" : writer.Complete ? "Fertig" : "Schreibt …";
             status.text = $"Zeile {index + 1}/{asset.lines.Length} · Seite {writer.Page}/{writer.Pages} · {state}" + (eventId == null ? "" : " · Event " + eventId);
         }
@@ -183,6 +216,10 @@ namespace AtLightsEnd.Editor
             EditorApplication.playModeStateChanged -= ModeChanged;
             writer?.Dispose();
             writer = null;
+            shake = default;
+            shakeTime = 0;
+            MoveRoom?.Invoke(Vector2.zero);
+            if (!continuing) ZoomRoom?.Invoke(false);
             eventId = null;
             paused = false;
             image.image = null;
@@ -192,7 +229,7 @@ namespace AtLightsEnd.Editor
             if (scene.IsValid()) EditorSceneManager.ClosePreviewScene(scene);
             pause.SetEnabled(false);
             pause.text = "Pause";
-            next.SetEnabled(false);
+            next.SetEnabled(HasNextLine);
             status.text = "Vorschau der ausgewählten Zeile";
         }
     }

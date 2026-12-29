@@ -110,7 +110,6 @@ namespace AtLightsEnd
                 explorationUI.alpha = 0; explorationUI.interactable = false; explorationUI.blocksRaycasts = false;
             }
             PresentLine();
-            RoomVideoEvent.Trigger(conversation.lines[lineIndex].videoEventId);
             return true;
         }
         public void Advance()
@@ -135,7 +134,6 @@ namespace AtLightsEnd
             else
             {
                 PresentLine();
-                RoomVideoEvent.Trigger(conversation.lines[lineIndex].videoEventId);
             }
         }
         private void ShowHintThought()
@@ -164,6 +162,7 @@ namespace AtLightsEnd
         private void ClearConversation()
         {
             if (!IsOpen) return;
+            ZoomRoom(null);
             onCompleted = null;
             conversation = null; actor = null;
             requiresActor = false;
@@ -192,6 +191,23 @@ namespace AtLightsEnd
                     if (renderer != null && renderer.enabled) { hiddenActors.Add(renderer); renderer.enabled = false; }
                 }
             view.Show(conversation, lineIndex);
+            TriggerSceneEvent(line.videoEventId);
+        }
+        internal void TriggerSceneEvent(string id)
+        {
+            if (!DialogueScreenShake.TryPlay(sceneCamera, id)) RoomVideoEvent.Trigger(id);
+        }
+        internal void ZoomRoom(DialogueAsset.Line line)
+        {
+            if (!sceneCamera || (line != null && line.zoomPercent <= 100)) return;
+            var background = navigation ? navigation.ActiveBackground : null;
+            Vector2 frame = Vector2.one;
+            if (background && sceneCamera.orthographic)
+            {
+                var size = background.bounds.size;
+                frame = new Vector2(size.x / sceneCamera.aspect, size.y) / (2 * sceneCamera.orthographicSize);
+            }
+            DialogueScreenShake.SetZoom(sceneCamera, line, frame);
         }
         private void OnDisable()
         {

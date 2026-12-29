@@ -64,7 +64,8 @@ namespace AtLightsEnd
             Current = this;
             PlayerSession.IsNight = night;
             PlayerSession.InventoryOpen = false;
-            PlayerSession.IsLoading = false;
+            // Keep the opening dialogue blocked until the night classroom is visible.
+            PlayerSession.IsLoading = PlayerSession.IsLoading && night && IsOpening;
         }
         private void Start() => GameAudio.PlaySceneMusic(night && !IsOpening);
 
@@ -181,8 +182,19 @@ namespace AtLightsEnd
         }
         private IEnumerator Load(string destination)
         {
+            bool openingNight = !night && IsOpening;
+            if (openingNight)
+            {
+                yield return navigation.FadeOpeningClassroom(toBlack: true);
+                yield return new WaitForSecondsRealtime(.18f);
+            }
             var operation = SceneManager.LoadSceneAsync(destination, LoadSceneMode.Single);
-            if (operation == null) { PlayerSession.IsLoading = false; yield break; }
+            if (operation == null)
+            {
+                if (openingNight) yield return navigation.FadeOpeningClassroom(toBlack: false);
+                PlayerSession.IsLoading = false;
+                yield break;
+            }
             while (!operation.isDone) yield return null;
         }
         private void OnDestroy() { if (Current == this) Current = null; }

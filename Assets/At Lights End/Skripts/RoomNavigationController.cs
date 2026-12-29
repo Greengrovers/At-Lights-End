@@ -54,6 +54,7 @@ namespace AtLightsEnd
         private bool HasActiveRoom => ActiveRoomIndex >= 0 && ActiveRoomIndex < rooms.Length;
         public bool IsEndScreen => HasActiveRoom && rooms[ActiveRoomIndex].isEndScreen;
         internal GameObject ActiveRoomRoot => HasActiveRoom ? rooms[ActiveRoomIndex].root : null;
+        internal Renderer ActiveBackground => HasActiveRoom ? rooms[ActiveRoomIndex].background : null;
         private string ActiveRoomTitle => HasActiveRoom && !IsEndScreen
             ? (string.IsNullOrWhiteSpace(rooms[ActiveRoomIndex].displayName) ? ActiveRoomRoot.name.Trim() : rooms[ActiveRoomIndex].displayName)
             : "";
@@ -103,6 +104,32 @@ namespace AtLightsEnd
                     room.requiredPickups = Array.FindAll(room.root.GetComponentsInChildren<InventoryPickup>(true),
                         pickup => pickup.CountsForProgress && IsEnabledInsideRoom(pickup.transform, room.root.transform));
             ShowRoomImmediately(IsOpening || GateNightRooms ? 0 : Mathf.Clamp(startingRoom, 0, rooms.Length - 1));
+            if (IsOpening && PlayerSession.IsNight && PlayerSession.IsLoading)
+                StartCoroutine(RevealOpeningClassroom());
+        }
+
+        private IEnumerator RevealOpeningClassroom()
+        {
+            yield return FadeOpeningClassroom(toBlack: false);
+            PlayerSession.IsLoading = false;
+        }
+
+        internal IEnumerator FadeOpeningClassroom(bool toBlack)
+        {
+            if (!transitionCover || !transitionCover.TryGetComponent<UnityEngine.UI.Image>(out var image)) yield break;
+            Color original = image.color;
+            image.color = Color.black;
+            float duration = toBlack ? 1.5f : 1.2f;
+            transitionCover.blocksRaycasts = true;
+            for (float elapsed = 0; elapsed < duration; elapsed += Time.unscaledDeltaTime)
+            {
+                float t = Mathf.SmoothStep(0f, 1f, elapsed / duration);
+                transitionCover.alpha = toBlack ? t : 1f - t;
+                yield return null;
+            }
+            transitionCover.alpha = toBlack ? 1f : 0f;
+            transitionCover.blocksRaycasts = toBlack;
+            if (!toBlack) image.color = original;
         }
 
         private Room[] GetRoomsForRun()

@@ -18,12 +18,13 @@ namespace AtLightsEnd
         }
         [SerializeField] private DialogueHook[] dialogueEvents = System.Array.Empty<DialogueHook>();
         private DialogueWriter writer;
+        private DialogueController dialogueController;
 
         private void TriggerCue(string id)
         {
             foreach (var hook in dialogueEvents)
                 if (hook != null && hook.id == id) { hook.action.Invoke(); return; }
-            RoomVideoEvent.Trigger(id);
+            dialogueController.TriggerSceneEvent(id);
         }
         [SerializeField] private TMP_FontAsset font;
         [SerializeField] private Sprite paperSprite;
@@ -84,6 +85,7 @@ namespace AtLightsEnd
 
         public void Initialize(DialogueController controller)
         {
+            dialogueController = controller;
             if (root != null) return;
             if (font == null) font = TMP_Settings.defaultFontAsset;
             root = new GameObject("Dialogue Overlay", typeof(RectTransform), typeof(Canvas), typeof(UnityEngine.UI.CanvasScaler), typeof(UnityEngine.UI.GraphicRaycaster));
@@ -198,7 +200,8 @@ namespace AtLightsEnd
             }
             root.SetActive(true);
             Canvas.ForceUpdateCanvases();
-            writer = new DialogueWriter(body, dialogue.typewriter, line.text, PlayerSession.PlayerName, TriggerCue);
+            writer = new DialogueWriter(body, dialogue.typewriter, line.text, PlayerSession.PlayerName, TriggerCue,
+                onZoom: zoom => dialogueController.ZoomRoom(zoom ? line : null));
         }
         private void InitializeThoughtBubble(DialogueController controller)
         {

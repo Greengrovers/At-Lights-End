@@ -14,17 +14,19 @@ namespace AtLightsEnd
     {
         public const string Help = "[speed=30] Zeichen/s   [pause=1.5] Sekunden   [wait] bis Weiter\n" +
             "[wave] Welle   [shake] Zittern   [fade] Einblenden\n" +
-            "[reset] Standardtempo und Effekte zurücksetzen\n[event=Thunder] Szenenaktion oder Video-ID\n" +
+            "[zoom] Zoom der Zeile starten (sonst am Anfang)   [reset] weich auszoomen und Texteffekte zurücksetzen\n[event=Thunder] Szenenaktion oder Video-ID\n" +
+            "[event=Screenshake 2 length=3] Stufe 1–5, Länge in Sekunden (Standard 1 s)\n" +
             "\\ am Zeilenende + Enter ergibt im Spiel ein Leerzeichen. Enter allein bleibt ein Umbruch.";
         private static readonly Regex SoftBreak = new Regex(@"[ \t]*\\[ \t]*(?:\r\n?|\n)[ \t]*");
         private static string JoinLines(string source) => SoftBreak.Replace(source ?? "", " ");
         private static readonly Regex Commands = new Regex(
-            @"\[(?:(speed|pause)=(\d+(?:[.,]\d+)?)|(event)=([^\]\r\n]+)|(wait|shake|wave|fade|reset))\]",
+            @"\[(?:(speed|pause)=(\d+(?:[.,]\d+)?)|(event)=([^\]\r\n]+)|(wait|shake|wave|fade|zoom|reset))\]",
             RegexOptions.IgnoreCase | RegexOptions.CultureInvariant);
         private readonly List<(int offset, string command, string value)> cues = new();
         private readonly TMP_Text body;
         private readonly DialogueAsset.Writing settings;
         private readonly Action<string> trigger;
+        private readonly Action<bool> zoom;
         private readonly bool preview;
         private readonly string[] effects;
         private readonly float[] appeared;
@@ -45,11 +47,12 @@ namespace AtLightsEnd
         public static string PlainText(string source) => Commands.Replace(JoinLines(source), "");
 
         public DialogueWriter(TMP_Text label, DialogueAsset.Writing options, string source,
-            string player, Action<string> onEvent, bool isPreview = false)
+            string player, Action<string> onEvent, bool isPreview = false, Action<bool> onZoom = null)
         {
             body = label;
             settings = options ?? new DialogueAsset.Writing();
             trigger = onEvent;
+            zoom = onZoom;
             preview = isPreview;
             rate = settings.charactersPerSecond;
             var text = new StringBuilder();
@@ -72,6 +75,8 @@ namespace AtLightsEnd
             appeared = new float[effects.Length];
             body.OnPreRenderText += Animate;
             SetPageEnd();
+            if (!animations) zoom?.Invoke(false);
+            else if (!cues.Exists(c => c.command == "zoom")) zoom?.Invoke(true);
         }
 
         private void SetPageEnd()
@@ -121,6 +126,7 @@ namespace AtLightsEnd
                     Waiting = motion = false;
                     effect = null;
                     Array.Clear(effects, 0, cursor);
+                    zoom?.Invoke(false);
                 }
                 body.SetVerticesDirty();
             }
@@ -153,7 +159,8 @@ namespace AtLightsEnd
                         case "speed": rate = Mathf.Clamp(value, 1, 1000); break;
                         case "pause": if (!instant) delay += value; break;
                         case "wait": if (!instant) { Waiting = true; return; } break;
-                        case "reset": rate = settings.charactersPerSecond; effect = null; break;
+                        case "zoom": zoom?.Invoke(true); break;
+                        case "reset": rate = settings.charactersPerSecond; effect = null; zoom?.Invoke(false); break;
                         default: effect = c.command; break;
                     }
                     if (!instant && delay > 0) return;

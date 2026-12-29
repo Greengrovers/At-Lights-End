@@ -2655,6 +2655,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::AtLightsEnd.DialogueView
   menuText: {fileID: 0}
+  dialogueEvents: []
   font: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
   paperSprite: {fileID: 0}
   thoughtSymbol: {fileID: 21300000, guid: e92efbcb75f62214f8f1f8a9731b3891, type: 3}
